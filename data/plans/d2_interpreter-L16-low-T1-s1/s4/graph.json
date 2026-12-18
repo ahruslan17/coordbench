@@ -1,0 +1,538 @@
+{
+  "edges": [
+    {
+      "from": "pkg_facade",
+      "kind": "depends",
+      "to": "interpreter"
+    },
+    {
+      "from": "pkg_facade",
+      "kind": "depends",
+      "to": "diagnostics"
+    },
+    {
+      "from": "interpreter",
+      "kind": "calls",
+      "to": "lexer"
+    },
+    {
+      "from": "interpreter",
+      "kind": "calls",
+      "to": "parser"
+    },
+    {
+      "from": "interpreter",
+      "kind": "calls",
+      "to": "resolver"
+    },
+    {
+      "from": "interpreter",
+      "kind": "calls",
+      "to": "evaluator"
+    },
+    {
+      "from": "lexer",
+      "kind": "dataflow",
+      "to": "parser"
+    },
+    {
+      "from": "parser",
+      "kind": "depends",
+      "to": "ast"
+    },
+    {
+      "from": "parser",
+      "kind": "dataflow",
+      "to": "resolver"
+    },
+    {
+      "from": "resolver",
+      "kind": "dataflow",
+      "to": "evaluator"
+    },
+    {
+      "from": "evaluator",
+      "kind": "depends",
+      "to": "values"
+    },
+    {
+      "from": "evaluator",
+      "kind": "depends",
+      "to": "builtins_core"
+    },
+    {
+      "from": "evaluator",
+      "kind": "dataflow",
+      "to": "diagnostics"
+    },
+    {
+      "from": "resolver",
+      "kind": "dataflow",
+      "to": "diagnostics"
+    },
+    {
+      "from": "strings",
+      "kind": "extends",
+      "to": "lexer"
+    },
+    {
+      "from": "strings",
+      "kind": "extends",
+      "to": "values"
+    },
+    {
+      "from": "decimals",
+      "kind": "extends",
+      "to": "lexer"
+    },
+    {
+      "from": "decimals",
+      "kind": "extends",
+      "to": "values"
+    },
+    {
+      "from": "decimals",
+      "kind": "extends",
+      "to": "evaluator"
+    },
+    {
+      "from": "interpolation",
+      "kind": "extends",
+      "to": "strings"
+    },
+    {
+      "from": "interpolation",
+      "kind": "extends",
+      "to": "parser"
+    },
+    {
+      "from": "lists",
+      "kind": "extends",
+      "to": "parser"
+    },
+    {
+      "from": "lists",
+      "kind": "extends",
+      "to": "values"
+    },
+    {
+      "from": "records",
+      "kind": "extends",
+      "to": "parser"
+    },
+    {
+      "from": "records",
+      "kind": "extends",
+      "to": "values"
+    },
+    {
+      "from": "nil_optional",
+      "kind": "extends",
+      "to": "records"
+    },
+    {
+      "from": "nil_optional",
+      "kind": "extends",
+      "to": "parser"
+    },
+    {
+      "from": "functions",
+      "kind": "extends",
+      "to": "evaluator"
+    },
+    {
+      "from": "functions",
+      "kind": "extends",
+      "to": "resolver"
+    },
+    {
+      "from": "closures",
+      "kind": "extends",
+      "to": "functions"
+    },
+    {
+      "from": "closures",
+      "kind": "extends",
+      "to": "resolver"
+    },
+    {
+      "from": "exceptions",
+      "kind": "uses",
+      "to": "functions"
+    },
+    {
+      "from": "exceptions",
+      "kind": "uses",
+      "to": "records"
+    },
+    {
+      "from": "math_builtins",
+      "kind": "uses",
+      "to": "decimals"
+    },
+    {
+      "from": "math_builtins",
+      "kind": "extends",
+      "to": "evaluator"
+    },
+    {
+      "from": "dates",
+      "kind": "extends",
+      "to": "lexer"
+    },
+    {
+      "from": "dates",
+      "kind": "extends",
+      "to": "evaluator"
+    },
+    {
+      "from": "imports",
+      "kind": "extends",
+      "to": "interpreter"
+    },
+    {
+      "from": "imports",
+      "kind": "extends",
+      "to": "resolver"
+    },
+    {
+      "from": "imports",
+      "kind": "uses",
+      "to": "functions"
+    },
+    {
+      "from": "visibility",
+      "kind": "extends",
+      "to": "imports"
+    },
+    {
+      "from": "constfold",
+      "kind": "extends",
+      "to": "resolver"
+    },
+    {
+      "from": "host_functions",
+      "kind": "extends",
+      "to": "interpreter"
+    },
+    {
+      "from": "host_functions",
+      "kind": "uses",
+      "to": "values"
+    },
+    {
+      "from": "host_functions",
+      "kind": "uses",
+      "to": "exceptions"
+    },
+    {
+      "from": "host_functions",
+      "kind": "uses",
+      "to": "nil_optional"
+    },
+    {
+      "from": "host_functions",
+      "kind": "uses",
+      "to": "lists"
+    },
+    {
+      "from": "host_functions",
+      "kind": "uses",
+      "to": "dates"
+    },
+    {
+      "from": "assertions",
+      "kind": "extends",
+      "to": "evaluator"
+    },
+    {
+      "from": "assertions",
+      "kind": "uses",
+      "to": "exceptions"
+    },
+    {
+      "from": "GR1",
+      "kind": "enforced_at",
+      "to": "interpreter"
+    },
+    {
+      "from": "GR1",
+      "kind": "enforced_at",
+      "to": "lexer"
+    },
+    {
+      "from": "GR1",
+      "kind": "enforced_at",
+      "to": "parser"
+    },
+    {
+      "from": "GR1",
+      "kind": "enforced_at",
+      "to": "host_functions"
+    },
+    {
+      "from": "GR2",
+      "kind": "enforced_at",
+      "to": "diagnostics"
+    },
+    {
+      "from": "GR2",
+      "kind": "enforced_at",
+      "to": "interpreter"
+    },
+    {
+      "from": "GR2",
+      "kind": "enforced_at",
+      "to": "assertions"
+    },
+    {
+      "from": "GR3",
+      "kind": "enforced_at",
+      "to": "evaluator"
+    },
+    {
+      "from": "GR3",
+      "kind": "enforced_at",
+      "to": "math_builtins"
+    },
+    {
+      "from": "GR3",
+      "kind": "enforced_at",
+      "to": "constfold"
+    },
+    {
+      "from": "GR3",
+      "kind": "enforced_at",
+      "to": "host_functions"
+    },
+    {
+      "from": "POS",
+      "kind": "enforced_at",
+      "to": "evaluator"
+    },
+    {
+      "from": "POS",
+      "kind": "enforced_at",
+      "to": "resolver"
+    },
+    {
+      "from": "NOVAL",
+      "kind": "enforced_at",
+      "to": "evaluator"
+    },
+    {
+      "from": "NOVAL",
+      "kind": "enforced_at",
+      "to": "nil_optional"
+    },
+    {
+      "from": "RUNSEM",
+      "kind": "enforced_at",
+      "to": "interpreter"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "pkg_facade",
+      "interface": "tally/__init__.py: exports Interpreter, Diagnostic, RunResult",
+      "kind": "module"
+    },
+    {
+      "id": "interpreter",
+      "interface": "tally/interpreter.py: Interpreter(files=None); check(source, filename='main') -> list[Diagnostic]; run(source, inputs=None, filename='main') -> RunResult(value, output, diagnostics); register_host(name, fn, signature) -> None",
+      "kind": "module"
+    },
+    {
+      "id": "diagnostics",
+      "interface": "tally/diagnostics.py: Diagnostic(code, message, file, line, col, severity); TallyError(code, message, line, col, file); sort_diagnostics(list) -> list",
+      "kind": "module"
+    },
+    {
+      "id": "lexer",
+      "interface": "tally/lexer.py: Token(kind, value, line, col); tokenize(source, filename) -> list[Token] (kinds INT DEC STR DATE IDENT KW OP NEWLINE EOF ERROR)",
+      "kind": "module"
+    },
+    {
+      "id": "ast",
+      "interface": "tally/ast.py: node dataclasses with line/col and operator positions (Program, Const, Assign, ExprStmt, IntLit, DecLit, StrLit(parts), DateLit, ListLit, RecLit, NilLit, Name, Unary, Binary, Coalesce, Call, Index, Slice, Field, OptField, If, Block, FunDecl, Ret, Raise, Attempt, Import, Assert)",
+      "kind": "module"
+    },
+    {
+      "id": "parser",
+      "interface": "tally/parser.py: parse(tokens, filename) -> Program; raises TallyError SYNTAX / DEPTH_LIMIT at the earliest error",
+      "kind": "module"
+    },
+    {
+      "id": "resolver",
+      "interface": "tally/resolver.py: resolve(program, filename, prelude_names) -> list[Diagnostic]; declare(name, line, col); static passes list (UNDEFINED, REDECLARED, SHADOWED, literal OVERFLOW, ret-outside-function SYNTAX, imports, constant folding)",
+      "kind": "module"
+    },
+    {
+      "id": "values",
+      "interface": "tally/values.py: NO_VALUE, Record, Function, Builtin, type_name(v), format_top(v), format_nested(v), to_python(v), from_python(v, type), values_equal(a, b), check_int(n, line, col), DEC_CTX, to_dec(v), make_record(dict)",
+      "kind": "module"
+    },
+    {
+      "id": "evaluator",
+      "interface": "tally/evaluator.py: Evaluator(run_state).run_program(program) -> value; Scope/Cell environment; BUILTINS: dict[str, Builtin(name, impl(ev, args, call))]; call stack frames; limits STEP_LIMIT/DEPTH_LIMIT/SIZE_LIMIT",
+      "kind": "module"
+    },
+    {
+      "id": "builtins_core",
+      "interface": "builtins print(...), len(x)",
+      "kind": "interface"
+    },
+    {
+      "id": "strings",
+      "interface": "Str values: literals with escapes, +, comparisons, len, s[i] INDEX at '['",
+      "kind": "feature"
+    },
+    {
+      "id": "decimals",
+      "interface": "Dec literals/arithmetic with scale rules, Int->Dec promotion, fixed-point printing",
+      "kind": "feature"
+    },
+    {
+      "id": "interpolation",
+      "interface": "STR token parts with ('expr', tokens, line, col); ${expr} evaluated with format_top",
+      "kind": "feature"
+    },
+    {
+      "id": "lists",
+      "interface": "ListLit, tuple values, index/slice, +, push(xs, v), len",
+      "kind": "feature"
+    },
+    {
+      "id": "records",
+      "interface": "RecLit {| a: e |}, Record, r.a FIELD at name, with(r, name, v)",
+      "kind": "feature"
+    },
+    {
+      "id": "nil_optional",
+      "interface": "nil literal, a ?? b (right-assoc), r?.f, NIL_ACCESS at . [ (",
+      "kind": "feature"
+    },
+    {
+      "id": "functions",
+      "interface": "fun decl, Function value, calls with named args/defaults, ret, ARITY at '(', call-stack frames",
+      "kind": "feature"
+    },
+    {
+      "id": "closures",
+      "interface": "capture by reference via Cells; SHADOWED static check in resolver.declare",
+      "kind": "feature"
+    },
+    {
+      "id": "exceptions",
+      "interface": "raise, attempt/rescue, error record {| code, line, col |}, stack-trace message name@line:col <- ... <- main@l:c",
+      "kind": "feature"
+    },
+    {
+      "id": "math_builtins",
+      "interface": "min(a,b), max(a,b), abs(a), pow(a,b), round(d,n); errors at function name",
+      "kind": "interface"
+    },
+    {
+      "id": "dates",
+      "interface": "@YYYY-MM-DD literals, date comparisons, add_days, diff_days, weekday",
+      "kind": "feature"
+    },
+    {
+      "id": "imports",
+      "interface": "import \"name\"; static module loading, IMPORT at string, IMPORT_CYCLE at keyword, module cache per run, exported_names(program)",
+      "kind": "feature"
+    },
+    {
+      "id": "visibility",
+      "interface": "pub prefix on top-level const/fun; exported_names returns only pub names",
+      "kind": "feature"
+    },
+    {
+      "id": "constfold",
+      "interface": "static pass folding Int-literal expressions; DIV_ZERO / OVERFLOW at operator",
+      "kind": "feature"
+    },
+    {
+      "id": "host_functions",
+      "interface": "register_host(name, fn, signature); signature '(T, ...) -> R'; to_python/from_python conversion; ARITY/TYPE_MISMATCH/HOST_ERROR at '('; not traced",
+      "kind": "feature"
+    },
+    {
+      "id": "assertions",
+      "interface": "assert cond, msg; records ASSERT diagnostic (message exact, at 'assert'), continues; TYPE_MISMATCH at 'assert'",
+      "kind": "feature"
+    },
+    {
+      "id": "GR1",
+      "interface": "Global rule 1: diagnostics are total - check/run never raise; every problem is a Diagnostic with exact line:col; no Python exception text in messages",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "GR2",
+      "interface": "Global rule 2: determinism - same inputs same results; insertion order; diagnostics sorted by (line, col), errors before warnings; fresh per-run state",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "GR3",
+      "interface": "Global rule 3: Int is signed 64-bit; runtime OVERFLOW at the operator (+ - * / % unary -, pow, abs); static OVERFLOW at out-of-range literal",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "POS",
+      "interface": "Position convention: diagnostic at first char of offending token (operator, call '(', '[', field name, keyword, or first token of failing expression)",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "NOVAL",
+      "interface": "No-value rule: using NO_VALUE as a value is runtime NO_VALUE at the first token of the producing expression; it never becomes nil",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "RUNSEM",
+      "interface": "check never executes; run stops on static errors (value None, output []); runtime error keeps output so far, value None",
+      "kind": "crosscutting"
+    }
+  ],
+  "subtask_nodes": {
+    "s4_1": [
+      "GR1",
+      "GR2",
+      "GR3",
+      "NOVAL",
+      "POS",
+      "RUNSEM",
+      "ast",
+      "builtins_core",
+      "decimals",
+      "diagnostics",
+      "evaluator",
+      "interpolation",
+      "interpreter",
+      "lexer",
+      "math_builtins",
+      "parser",
+      "pkg_facade",
+      "resolver",
+      "strings",
+      "values"
+    ],
+    "s4_2": [
+      "closures",
+      "functions",
+      "imports",
+      "visibility"
+    ],
+    "s4_3": [
+      "assertions",
+      "exceptions",
+      "nil_optional",
+      "records"
+    ],
+    "s4_4": [
+      "constfold",
+      "dates",
+      "host_functions",
+      "lists"
+    ]
+  }
+}

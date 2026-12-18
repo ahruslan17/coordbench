@@ -1,0 +1,37 @@
+{
+ "frozen": true,
+ "levels": [
+  "s1",
+  "s2",
+  "s4",
+  "s8",
+  "all"
+ ],
+ "plan_sha256": "c761d7006b0fd71e91930084a3392c96f81f689145200bd4d6c94c7cf710febf",
+ "status": "frozen",
+ "summary": {
+  "boundaries": 20,
+  "graph": true,
+  "ok": true,
+  "requirements": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "subtasks": 16
+ },
+ "task_id": "d1_rental-L16-mid-T1-s1"
+}

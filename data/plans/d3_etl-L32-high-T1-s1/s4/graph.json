@@ -1,0 +1,912 @@
+{
+  "edges": [
+    {
+      "from": "m.init",
+      "kind": "depends",
+      "to": "m.engine"
+    },
+    {
+      "from": "m.init",
+      "kind": "depends",
+      "to": "m.model"
+    },
+    {
+      "from": "m.engine",
+      "kind": "depends",
+      "to": "m.model"
+    },
+    {
+      "from": "m.engine",
+      "kind": "depends",
+      "to": "m.registry"
+    },
+    {
+      "from": "m.engine",
+      "kind": "depends",
+      "to": "m.values"
+    },
+    {
+      "from": "m.readers",
+      "kind": "depends",
+      "to": "m.values"
+    },
+    {
+      "from": "m.readers",
+      "kind": "depends",
+      "to": "m.csvio"
+    },
+    {
+      "from": "m.readers",
+      "kind": "depends",
+      "to": "m.registry"
+    },
+    {
+      "from": "m.writers",
+      "kind": "depends",
+      "to": "m.values"
+    },
+    {
+      "from": "m.writers",
+      "kind": "depends",
+      "to": "m.csvio"
+    },
+    {
+      "from": "m.conditions",
+      "kind": "depends",
+      "to": "m.values"
+    },
+    {
+      "from": "m.expressions",
+      "kind": "depends",
+      "to": "m.values"
+    },
+    {
+      "from": "m.expressions",
+      "kind": "depends",
+      "to": "m.conditions"
+    },
+    {
+      "from": "if.validate",
+      "kind": "implemented_by",
+      "to": "m.engine"
+    },
+    {
+      "from": "if.run",
+      "kind": "implemented_by",
+      "to": "m.engine"
+    },
+    {
+      "from": "if.explain",
+      "kind": "implemented_by",
+      "to": "m.engine"
+    },
+    {
+      "from": "if.explain",
+      "kind": "depends",
+      "to": "if.validate"
+    },
+    {
+      "from": "if.run",
+      "kind": "depends",
+      "to": "if.validate"
+    },
+    {
+      "from": "op.read_csv",
+      "kind": "depends",
+      "to": "m.readers"
+    },
+    {
+      "from": "op.read_jsonl",
+      "kind": "depends",
+      "to": "m.readers"
+    },
+    {
+      "from": "op.read_fixed",
+      "kind": "depends",
+      "to": "m.readers"
+    },
+    {
+      "from": "op.filter",
+      "kind": "depends",
+      "to": "m.conditions"
+    },
+    {
+      "from": "op.compute",
+      "kind": "depends",
+      "to": "m.expressions"
+    },
+    {
+      "from": "op.write_csv",
+      "kind": "depends",
+      "to": "m.writers"
+    },
+    {
+      "from": "op.write_jsonl",
+      "kind": "depends",
+      "to": "m.writers"
+    },
+    {
+      "from": "op.unpivot",
+      "kind": "depends",
+      "to": "f.new_columns"
+    },
+    {
+      "from": "op.lookup",
+      "kind": "depends",
+      "to": "f.new_columns"
+    },
+    {
+      "from": "op.split",
+      "kind": "depends",
+      "to": "f.new_columns"
+    },
+    {
+      "from": "f.dialects",
+      "kind": "extends",
+      "to": "op.read_csv"
+    },
+    {
+      "from": "f.glob",
+      "kind": "extends",
+      "to": "m.engine"
+    },
+    {
+      "from": "f.glob",
+      "kind": "extends",
+      "to": "m.readers"
+    },
+    {
+      "from": "f.type_formats",
+      "kind": "extends",
+      "to": "m.values"
+    },
+    {
+      "from": "f.schema_evolution",
+      "kind": "extends",
+      "to": "m.readers"
+    },
+    {
+      "from": "f.allowed",
+      "kind": "extends",
+      "to": "m.values"
+    },
+    {
+      "from": "f.allowed",
+      "kind": "extends",
+      "to": "m.readers"
+    },
+    {
+      "from": "f.keys",
+      "kind": "extends",
+      "to": "m.readers"
+    },
+    {
+      "from": "f.incremental",
+      "kind": "extends",
+      "to": "m.readers"
+    },
+    {
+      "from": "f.incremental",
+      "kind": "extends",
+      "to": "m.engine"
+    },
+    {
+      "from": "f.grace",
+      "kind": "extends",
+      "to": "f.incremental"
+    },
+    {
+      "from": "f.threshold",
+      "kind": "extends",
+      "to": "m.engine"
+    },
+    {
+      "from": "f.quality",
+      "kind": "extends",
+      "to": "m.engine"
+    },
+    {
+      "from": "f.csv_options",
+      "kind": "extends",
+      "to": "op.write_csv"
+    },
+    {
+      "from": "f.partition",
+      "kind": "extends",
+      "to": "m.writers"
+    },
+    {
+      "from": "f.merge",
+      "kind": "extends",
+      "to": "m.writers"
+    },
+    {
+      "from": "f.merge",
+      "kind": "depends",
+      "to": "f.partition"
+    },
+    {
+      "from": "f.toposort",
+      "kind": "extends",
+      "to": "m.engine"
+    },
+    {
+      "from": "op.read_csv",
+      "kind": "produces",
+      "to": "d.rows"
+    },
+    {
+      "from": "op.read_jsonl",
+      "kind": "produces",
+      "to": "d.rows"
+    },
+    {
+      "from": "op.read_fixed",
+      "kind": "produces",
+      "to": "d.rows"
+    },
+    {
+      "from": "d.rows",
+      "kind": "dataflow",
+      "to": "op.select"
+    },
+    {
+      "from": "d.rows",
+      "kind": "dataflow",
+      "to": "op.filter"
+    },
+    {
+      "from": "d.rows",
+      "kind": "dataflow",
+      "to": "op.compute"
+    },
+    {
+      "from": "d.rows",
+      "kind": "dataflow",
+      "to": "op.group"
+    },
+    {
+      "from": "d.rows",
+      "kind": "dataflow",
+      "to": "op.join"
+    },
+    {
+      "from": "d.rows",
+      "kind": "dataflow",
+      "to": "op.window"
+    },
+    {
+      "from": "d.rows",
+      "kind": "dataflow",
+      "to": "op.dedupe"
+    },
+    {
+      "from": "d.rows",
+      "kind": "dataflow",
+      "to": "op.pivot"
+    },
+    {
+      "from": "d.rows",
+      "kind": "dataflow",
+      "to": "op.unpivot"
+    },
+    {
+      "from": "d.rows",
+      "kind": "dataflow",
+      "to": "op.bucket"
+    },
+    {
+      "from": "d.rows",
+      "kind": "dataflow",
+      "to": "op.convert"
+    },
+    {
+      "from": "d.rows",
+      "kind": "dataflow",
+      "to": "op.scd2"
+    },
+    {
+      "from": "d.rows",
+      "kind": "dataflow",
+      "to": "op.normalize"
+    },
+    {
+      "from": "d.rows",
+      "kind": "dataflow",
+      "to": "op.lookup"
+    },
+    {
+      "from": "d.rows",
+      "kind": "dataflow",
+      "to": "op.split"
+    },
+    {
+      "from": "d.rows",
+      "kind": "dataflow",
+      "to": "op.explode"
+    },
+    {
+      "from": "d.rows",
+      "kind": "dataflow",
+      "to": "op.check"
+    },
+    {
+      "from": "d.rows",
+      "kind": "dataflow",
+      "to": "op.top"
+    },
+    {
+      "from": "d.rows",
+      "kind": "dataflow",
+      "to": "op.write_csv"
+    },
+    {
+      "from": "d.rows",
+      "kind": "dataflow",
+      "to": "op.write_jsonl"
+    },
+    {
+      "from": "op.write_csv",
+      "kind": "produces",
+      "to": "d.outputs"
+    },
+    {
+      "from": "op.write_jsonl",
+      "kind": "produces",
+      "to": "d.outputs"
+    },
+    {
+      "from": "m.engine",
+      "kind": "produces",
+      "to": "d.rejects"
+    },
+    {
+      "from": "m.engine",
+      "kind": "produces",
+      "to": "d.report"
+    },
+    {
+      "from": "op.check",
+      "kind": "produces",
+      "to": "d.warnings"
+    },
+    {
+      "from": "d.state",
+      "kind": "dataflow",
+      "to": "f.incremental"
+    },
+    {
+      "from": "f.incremental",
+      "kind": "dataflow",
+      "to": "d.state"
+    },
+    {
+      "from": "d.rejects",
+      "kind": "dataflow",
+      "to": "f.threshold"
+    },
+    {
+      "from": "d.report",
+      "kind": "dataflow",
+      "to": "f.threshold"
+    },
+    {
+      "from": "d.rejects",
+      "kind": "dataflow",
+      "to": "f.quality"
+    },
+    {
+      "from": "cc.G1",
+      "kind": "crosscut",
+      "to": "m.values"
+    },
+    {
+      "from": "cc.G1",
+      "kind": "crosscut",
+      "to": "op.bucket"
+    },
+    {
+      "from": "cc.G1",
+      "kind": "crosscut",
+      "to": "op.convert"
+    },
+    {
+      "from": "cc.G1",
+      "kind": "crosscut",
+      "to": "op.scd2"
+    },
+    {
+      "from": "cc.G1",
+      "kind": "crosscut",
+      "to": "m.writers"
+    },
+    {
+      "from": "cc.G1",
+      "kind": "crosscut",
+      "to": "f.partition"
+    },
+    {
+      "from": "cc.G1",
+      "kind": "crosscut",
+      "to": "f.incremental"
+    },
+    {
+      "from": "cc.G1",
+      "kind": "crosscut",
+      "to": "f.grace"
+    },
+    {
+      "from": "cc.G2",
+      "kind": "crosscut",
+      "to": "m.engine"
+    },
+    {
+      "from": "cc.G2",
+      "kind": "crosscut",
+      "to": "m.readers"
+    },
+    {
+      "from": "cc.G2",
+      "kind": "crosscut",
+      "to": "d.rejects"
+    },
+    {
+      "from": "cc.G2",
+      "kind": "crosscut",
+      "to": "op.compute"
+    },
+    {
+      "from": "cc.G2",
+      "kind": "crosscut",
+      "to": "op.convert"
+    },
+    {
+      "from": "cc.G2",
+      "kind": "crosscut",
+      "to": "op.check"
+    },
+    {
+      "from": "cc.G3",
+      "kind": "crosscut",
+      "to": "d.report"
+    },
+    {
+      "from": "cc.G3",
+      "kind": "crosscut",
+      "to": "m.engine"
+    },
+    {
+      "from": "cc.G3",
+      "kind": "crosscut",
+      "to": "f.keys"
+    },
+    {
+      "from": "cc.G3",
+      "kind": "crosscut",
+      "to": "op.join"
+    },
+    {
+      "from": "cc.G3",
+      "kind": "crosscut",
+      "to": "op.group"
+    },
+    {
+      "from": "cc.G3",
+      "kind": "crosscut",
+      "to": "op.pivot"
+    },
+    {
+      "from": "cc.G3",
+      "kind": "crosscut",
+      "to": "op.scd2"
+    },
+    {
+      "from": "cc.G3",
+      "kind": "crosscut",
+      "to": "op.explode"
+    },
+    {
+      "from": "cc.G3",
+      "kind": "crosscut",
+      "to": "op.top"
+    },
+    {
+      "from": "cc.G3",
+      "kind": "crosscut",
+      "to": "f.incremental"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "m.init",
+      "interface": "sensorium/__init__.py: exports Pipeline, PipelineError, Issue, Reject, StepReport, PlanStep, RunResult, CheckWarning",
+      "kind": "module"
+    },
+    {
+      "id": "m.model",
+      "interface": "sensorium/model.py: Issue(code, step, message); Reject(step, source, line, code, detail); StepReport(step, rows_in, rows_out, rows_used, filtered, rejected); PlanStep(step, op, inputs, columns); CheckWarning(step, source, line, rule, col, message); RunResult(outputs, rejects, report, warnings, quality, quality_total); PipelineError(issues, result=None); REJECT_CODES",
+      "kind": "module"
+    },
+    {
+      "id": "m.values",
+      "interface": "sensorium/values.py: TypeSpec(type, options); parse_typespec(entry)->TypeSpec; parse_value(text, spec)->value; format_value(value)->str; parse_literal(lit, spec)->value; quantize(d, scale)->Decimal; value_sort_key(value, desc=False, nulls_last=True)",
+      "kind": "module"
+    },
+    {
+      "id": "m.csvio",
+      "interface": "sensorium/csvio.py: iter_csv_records(text, delimiter)->iter[(line_no, fields|None, error)]; format_csv_line(fields, delimiter, quote_all=False)->str",
+      "kind": "module"
+    },
+    {
+      "id": "m.conditions",
+      "interface": "sensorium/conditions.py: check_condition(cond, schema)->list[(code,msg)]; eval_condition(cond, values)->bool",
+      "kind": "module"
+    },
+    {
+      "id": "m.registry",
+      "interface": "sensorium/registry.py: OpSpec(name, is_reader, required, optional, refs, check, run); register(spec); get_op(name); Schema(columns, open); Stream(columns, rows); Row(values, source, line); StepResult(stream, rows_in, rows_used, filtered, rejects, outputs, warnings); check_new_columns(step_id, schema, names)->list[Issue]",
+      "kind": "module"
+    },
+    {
+      "id": "m.engine",
+      "interface": "sensorium/engine.py: Pipeline(definition, clock, state=None); execution_order(steps)->(order, issues); resolve_paths(inputs, path)->list[str]; RunContext(clock, inputs, reject, guard, warn, pending_state); validation context",
+      "kind": "module"
+    },
+    {
+      "id": "m.readers",
+      "interface": "sensorium/readers.py: ParsedRecord(source, line, raw, header, error_code, detail); finalize_reader(step, schema, records, ctx)->StepResult with ordered row stages and whole-output stages",
+      "kind": "module"
+    },
+    {
+      "id": "m.writers",
+      "interface": "sensorium/writers.py: format_cell(value, options)->str; CSV/JSONL rendering, partitioning, merge",
+      "kind": "module"
+    },
+    {
+      "id": "m.expressions",
+      "interface": "sensorium/expressions.py: check_expr(expr, schema)->(type_name, issues); eval_expr(expr, values)->value",
+      "kind": "module"
+    },
+    {
+      "id": "if.validate",
+      "interface": "Pipeline.validate() -> list[Issue]; never raises; codes DUPLICATE_ID, BAD_STEP, UNKNOWN_STEP, UNKNOWN_COLUMN, BAD_TYPE, CYCLE",
+      "kind": "interface"
+    },
+    {
+      "id": "if.run",
+      "interface": "Pipeline.run(inputs: dict[str, str|bytes]) -> RunResult; raises PipelineError(issues) on validation issues, MISSING_INPUT, TOO_MANY_REJECTS (with result)",
+      "kind": "interface"
+    },
+    {
+      "id": "if.explain",
+      "interface": "Pipeline.explain() -> list[PlanStep(step, op, inputs, columns)]; raises PipelineError like run",
+      "kind": "interface"
+    },
+    {
+      "id": "op.read_csv",
+      "interface": "read_csv(path, schema, delimiter, encoding, defaults, on_extra, key, on_duplicate, incremental, grace)",
+      "kind": "op"
+    },
+    {
+      "id": "op.read_jsonl",
+      "interface": "read_jsonl(path, schema, defaults, on_extra, key, on_duplicate, incremental, grace)",
+      "kind": "op"
+    },
+    {
+      "id": "op.read_fixed",
+      "interface": "read_fixed(path, fields[{name,start,width,type}], key, on_duplicate, incremental, grace; defaults/on_extra ignored)",
+      "kind": "op"
+    },
+    {
+      "id": "op.select",
+      "interface": "select(columns, rename)",
+      "kind": "op"
+    },
+    {
+      "id": "op.filter",
+      "interface": "filter(where: condition)",
+      "kind": "op"
+    },
+    {
+      "id": "op.write_csv",
+      "interface": "write_csv(path, columns, delimiter, quoting, decimal_sep, date_format, null, partition_by, mode, key)",
+      "kind": "op"
+    },
+    {
+      "id": "op.write_jsonl",
+      "interface": "write_jsonl(path, columns, nest, partition_by, mode, key)",
+      "kind": "op"
+    },
+    {
+      "id": "op.compute",
+      "interface": "compute(columns: {name: expr})",
+      "kind": "op"
+    },
+    {
+      "id": "op.group",
+      "interface": "group(by, aggs: {out: {fn, col}})",
+      "kind": "op"
+    },
+    {
+      "id": "op.join",
+      "interface": "join(right, on, how, suffix='_r'); refs=('right',)",
+      "kind": "op"
+    },
+    {
+      "id": "op.window",
+      "interface": "window(partition, order, fns)",
+      "kind": "op"
+    },
+    {
+      "id": "op.dedupe",
+      "interface": "dedupe(key, keep)",
+      "kind": "op"
+    },
+    {
+      "id": "op.pivot",
+      "interface": "pivot(index, column, value, agg); Schema.open=True",
+      "kind": "op"
+    },
+    {
+      "id": "op.unpivot",
+      "interface": "unpivot(keep, columns, name_col, value_col)",
+      "kind": "op"
+    },
+    {
+      "id": "op.bucket",
+      "interface": "bucket(ts, size) -> appends bucket_start",
+      "kind": "op"
+    },
+    {
+      "id": "op.convert",
+      "interface": "convert(amount, currency, at, rates, target) -> appends amount_eur; refs=('rates',)",
+      "kind": "op"
+    },
+    {
+      "id": "op.scd2",
+      "interface": "scd2(key, tracked, current); refs=('current',)",
+      "kind": "op"
+    },
+    {
+      "id": "op.normalize",
+      "interface": "normalize(columns: {col: [ops]})",
+      "kind": "op"
+    },
+    {
+      "id": "op.lookup",
+      "interface": "lookup(table, column, output, default); refs=('table',)",
+      "kind": "op"
+    },
+    {
+      "id": "op.split",
+      "interface": "split(column, sep, into)",
+      "kind": "op"
+    },
+    {
+      "id": "op.explode",
+      "interface": "explode(column, sep)",
+      "kind": "op"
+    },
+    {
+      "id": "op.check",
+      "interface": "check(rules: [{col, rule, min, max, pattern, level}])",
+      "kind": "op"
+    },
+    {
+      "id": "op.top",
+      "interface": "top(by, n=5, desc=True, group)",
+      "kind": "op"
+    },
+    {
+      "id": "f.dialects",
+      "interface": "read_csv delimiter/encoding, BOM, bytes decoding -> BAD_ROW",
+      "kind": "feature"
+    },
+    {
+      "id": "f.glob",
+      "interface": "resolve_paths glob '*' (no '/'), ascending code-point order, per-file header/lines",
+      "kind": "feature"
+    },
+    {
+      "id": "f.type_formats",
+      "interface": "TypeSpec dict entries: decimal_sep, date type, format codes",
+      "kind": "feature"
+    },
+    {
+      "id": "f.schema_evolution",
+      "interface": "reader stage: defaults fill, on_extra ignore|error -> EXTRA_COLUMN",
+      "kind": "feature"
+    },
+    {
+      "id": "f.allowed",
+      "interface": "reader stage: allowed / ignore_case -> NOT_ALLOWED",
+      "kind": "feature"
+    },
+    {
+      "id": "f.keys",
+      "interface": "reader whole-output stage: NULL_KEY, DUPLICATE_KEY, first/last filtered",
+      "kind": "feature"
+    },
+    {
+      "id": "f.new_columns",
+      "interface": "check_new_columns(step_id, schema, names) -> BAD_STEP issues",
+      "kind": "helper"
+    },
+    {
+      "id": "f.threshold",
+      "interface": "max_reject_ratio (default 0.2) -> PipelineError TOO_MANY_REJECTS with result",
+      "kind": "feature"
+    },
+    {
+      "id": "f.quality",
+      "interface": "RunResult.quality {step: {code: n}}, quality_total {code: n}",
+      "kind": "feature"
+    },
+    {
+      "id": "f.csv_options",
+      "interface": "write_csv delimiter, quoting, decimal_sep, date_format, null; format_cell",
+      "kind": "feature"
+    },
+    {
+      "id": "f.partition",
+      "interface": "partition_by -> <dir>/<col>=<value>/part.csv|part.jsonl, __null__ last",
+      "kind": "feature"
+    },
+    {
+      "id": "f.incremental",
+      "interface": "reader incremental {column}; state key 'sensorium:watermark:<step>'; commit only on success",
+      "kind": "feature"
+    },
+    {
+      "id": "f.merge",
+      "interface": "writer mode='merge' + key; replace in place, append new; idempotent",
+      "kind": "feature"
+    },
+    {
+      "id": "f.grace",
+      "interface": "reader grace '<n>m|h|d': re-emit watermark-grace < ts <= watermark",
+      "kind": "feature"
+    },
+    {
+      "id": "f.toposort",
+      "interface": "execution_order: Kahn + list-index heap; CYCLE issue (step None, message = ids in list order)",
+      "kind": "feature"
+    },
+    {
+      "id": "d.rows",
+      "interface": "Stream(columns, rows[Row(values, source, line)]) from step to step",
+      "kind": "dataflow"
+    },
+    {
+      "id": "d.rejects",
+      "interface": "Reject records from every step into RunResult.rejects in execution order",
+      "kind": "dataflow"
+    },
+    {
+      "id": "d.report",
+      "interface": "StepReport per executed step into RunResult.report",
+      "kind": "dataflow"
+    },
+    {
+      "id": "d.outputs",
+      "interface": "writer files into RunResult.outputs (path -> str)",
+      "kind": "dataflow"
+    },
+    {
+      "id": "d.warnings",
+      "interface": "CheckWarning from check step into RunResult.warnings",
+      "kind": "dataflow"
+    },
+    {
+      "id": "d.state",
+      "interface": "watermark state read at reader start, pending updates committed after successful run",
+      "kind": "dataflow"
+    },
+    {
+      "id": "cc.G1",
+      "interface": "Global rule 1 Time: timestamps to UTC on read, no-offset = America/New_York (fold=0, gap -> BAD_VALUE), all logic UTC, written YYYY-MM-DDTHH:MM:SSZ",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "cc.G2",
+      "interface": "Global rule 2 No crash, no silent loss: every non-emitted row is filtered or rejected with a closed-list code, source and original line; exceptions -> rejects",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "cc.G3",
+      "interface": "Global rule 3 Reconciliation: rows_in = rows_used + filtered + rejected per step; every input line accounted for",
+      "kind": "crosscutting"
+    }
+  ],
+  "subtask_nodes": {
+    "s4_1": [
+      "cc.G1",
+      "cc.G2",
+      "cc.G3",
+      "d.outputs",
+      "d.rejects",
+      "d.report",
+      "d.rows",
+      "f.dialects",
+      "f.glob",
+      "if.run",
+      "if.validate",
+      "m.conditions",
+      "m.csvio",
+      "m.engine",
+      "m.init",
+      "m.model",
+      "m.readers",
+      "m.registry",
+      "m.values",
+      "m.writers",
+      "op.filter",
+      "op.read_csv",
+      "op.read_fixed",
+      "op.read_jsonl",
+      "op.select",
+      "op.write_csv"
+    ],
+    "s4_2": [
+      "cc.G1",
+      "cc.G3",
+      "f.allowed",
+      "f.keys",
+      "f.schema_evolution",
+      "f.type_formats",
+      "m.readers",
+      "m.values"
+    ],
+    "s4_3": [
+      "cc.G1",
+      "cc.G2",
+      "m.expressions",
+      "op.bucket",
+      "op.compute",
+      "op.convert",
+      "op.scd2"
+    ],
+    "s4_4": [
+      "f.new_columns",
+      "op.explode",
+      "op.lookup",
+      "op.normalize",
+      "op.pivot",
+      "op.split",
+      "op.unpivot"
+    ],
+    "s4_5": [
+      "cc.G3",
+      "f.toposort",
+      "if.explain",
+      "m.engine",
+      "op.group",
+      "op.join"
+    ],
+    "s4_6": [
+      "d.warnings",
+      "f.csv_options",
+      "f.partition",
+      "m.writers",
+      "op.check",
+      "op.write_csv",
+      "op.write_jsonl"
+    ],
+    "s4_7": [
+      "d.outputs",
+      "f.merge",
+      "op.dedupe",
+      "op.top",
+      "op.window"
+    ],
+    "s4_8": [
+      "d.rejects",
+      "d.state",
+      "f.grace",
+      "f.incremental",
+      "f.quality",
+      "f.threshold",
+      "if.run"
+    ]
+  }
+}

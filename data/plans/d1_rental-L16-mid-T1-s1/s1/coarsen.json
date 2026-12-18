@@ -1,0 +1,179 @@
+{
+  "coupling": {
+    "s01-core-seasonal|s02-deposits": 6,
+    "s01-core-seasonal|s03-late-fees": 5,
+    "s01-core-seasonal|s04-cancel-refunds": 4,
+    "s01-core-seasonal|s05-limits": 5,
+    "s01-core-seasonal|s06-tiers": 5,
+    "s01-core-seasonal|s07-debt-limit": 1,
+    "s01-core-seasonal|s08-reschedule": 3,
+    "s01-core-seasonal|s09-buffer": 4,
+    "s01-core-seasonal|s10-branches": 5,
+    "s01-core-seasonal|s11-branch-return": 1,
+    "s01-core-seasonal|s12-waitlist": 6,
+    "s01-core-seasonal|s13-maintenance": 5,
+    "s01-core-seasonal|s14-invoices": 3,
+    "s01-core-seasonal|s15-utilization": 4,
+    "s01-core-seasonal|s16-top-members": 0,
+    "s02-deposits|s03-late-fees": 0,
+    "s02-deposits|s04-cancel-refunds": 0,
+    "s02-deposits|s05-limits": 0,
+    "s02-deposits|s06-tiers": 0,
+    "s02-deposits|s07-debt-limit": 0,
+    "s02-deposits|s08-reschedule": 0,
+    "s02-deposits|s09-buffer": 0,
+    "s02-deposits|s10-branches": 0,
+    "s02-deposits|s11-branch-return": 0,
+    "s02-deposits|s12-waitlist": 0,
+    "s02-deposits|s13-maintenance": 0,
+    "s02-deposits|s14-invoices": 0,
+    "s02-deposits|s15-utilization": 0,
+    "s02-deposits|s16-top-members": 0,
+    "s03-late-fees|s04-cancel-refunds": 0,
+    "s03-late-fees|s05-limits": 0,
+    "s03-late-fees|s06-tiers": 0,
+    "s03-late-fees|s07-debt-limit": 4,
+    "s03-late-fees|s08-reschedule": 0,
+    "s03-late-fees|s09-buffer": 0,
+    "s03-late-fees|s10-branches": 0,
+    "s03-late-fees|s11-branch-return": 4,
+    "s03-late-fees|s12-waitlist": 0,
+    "s03-late-fees|s13-maintenance": 0,
+    "s03-late-fees|s14-invoices": 0,
+    "s03-late-fees|s15-utilization": 0,
+    "s03-late-fees|s16-top-members": 0,
+    "s04-cancel-refunds|s05-limits": 0,
+    "s04-cancel-refunds|s06-tiers": 4,
+    "s04-cancel-refunds|s07-debt-limit": 0,
+    "s04-cancel-refunds|s08-reschedule": 0,
+    "s04-cancel-refunds|s09-buffer": 0,
+    "s04-cancel-refunds|s10-branches": 0,
+    "s04-cancel-refunds|s11-branch-return": 0,
+    "s04-cancel-refunds|s12-waitlist": 0,
+    "s04-cancel-refunds|s13-maintenance": 0,
+    "s04-cancel-refunds|s14-invoices": 0,
+    "s04-cancel-refunds|s15-utilization": 0,
+    "s04-cancel-refunds|s16-top-members": 0,
+    "s05-limits|s06-tiers": 3,
+    "s05-limits|s07-debt-limit": 0,
+    "s05-limits|s08-reschedule": 0,
+    "s05-limits|s09-buffer": 0,
+    "s05-limits|s10-branches": 0,
+    "s05-limits|s11-branch-return": 0,
+    "s05-limits|s12-waitlist": 1,
+    "s05-limits|s13-maintenance": 0,
+    "s05-limits|s14-invoices": 0,
+    "s05-limits|s15-utilization": 0,
+    "s05-limits|s16-top-members": 0,
+    "s06-tiers|s07-debt-limit": 0,
+    "s06-tiers|s08-reschedule": 4,
+    "s06-tiers|s09-buffer": 0,
+    "s06-tiers|s10-branches": 0,
+    "s06-tiers|s11-branch-return": 0,
+    "s06-tiers|s12-waitlist": 3,
+    "s06-tiers|s13-maintenance": 1,
+    "s06-tiers|s14-invoices": 0,
+    "s06-tiers|s15-utilization": 0,
+    "s06-tiers|s16-top-members": 4,
+    "s07-debt-limit|s08-reschedule": 0,
+    "s07-debt-limit|s09-buffer": 0,
+    "s07-debt-limit|s10-branches": 0,
+    "s07-debt-limit|s11-branch-return": 0,
+    "s07-debt-limit|s12-waitlist": 4,
+    "s07-debt-limit|s13-maintenance": 0,
+    "s07-debt-limit|s14-invoices": 0,
+    "s07-debt-limit|s15-utilization": 0,
+    "s07-debt-limit|s16-top-members": 0,
+    "s08-reschedule|s09-buffer": 0,
+    "s08-reschedule|s10-branches": 0,
+    "s08-reschedule|s11-branch-return": 0,
+    "s08-reschedule|s12-waitlist": 0,
+    "s08-reschedule|s13-maintenance": 0,
+    "s08-reschedule|s14-invoices": 0,
+    "s08-reschedule|s15-utilization": 0,
+    "s08-reschedule|s16-top-members": 0,
+    "s09-buffer|s10-branches": 0,
+    "s09-buffer|s11-branch-return": 0,
+    "s09-buffer|s12-waitlist": 3,
+    "s09-buffer|s13-maintenance": 0,
+    "s09-buffer|s14-invoices": 0,
+    "s09-buffer|s15-utilization": 0,
+    "s09-buffer|s16-top-members": 0,
+    "s10-branches|s11-branch-return": 4,
+    "s10-branches|s12-waitlist": 1,
+    "s10-branches|s13-maintenance": 0,
+    "s10-branches|s14-invoices": 0,
+    "s10-branches|s15-utilization": 0,
+    "s10-branches|s16-top-members": 0,
+    "s11-branch-return|s12-waitlist": 4,
+    "s11-branch-return|s13-maintenance": 0,
+    "s11-branch-return|s14-invoices": 3,
+    "s11-branch-return|s15-utilization": 0,
+    "s11-branch-return|s16-top-members": 0,
+    "s12-waitlist|s13-maintenance": 4,
+    "s12-waitlist|s14-invoices": 0,
+    "s12-waitlist|s15-utilization": 0,
+    "s12-waitlist|s16-top-members": 0,
+    "s13-maintenance|s14-invoices": 0,
+    "s13-maintenance|s15-utilization": 0,
+    "s13-maintenance|s16-top-members": 0,
+    "s14-invoices|s15-utilization": 0,
+    "s14-invoices|s16-top-members": 0,
+    "s15-utilization|s16-top-members": 1
+  },
+  "fallback": false,
+  "groups": {
+    "s01-core-seasonal": [
+      "s01-core-seasonal"
+    ],
+    "s02-deposits": [
+      "s02-deposits"
+    ],
+    "s03-late-fees": [
+      "s03-late-fees"
+    ],
+    "s04-cancel-refunds": [
+      "s04-cancel-refunds"
+    ],
+    "s05-limits": [
+      "s05-limits"
+    ],
+    "s06-tiers": [
+      "s06-tiers"
+    ],
+    "s07-debt-limit": [
+      "s07-debt-limit"
+    ],
+    "s08-reschedule": [
+      "s08-reschedule"
+    ],
+    "s09-buffer": [
+      "s09-buffer"
+    ],
+    "s10-branches": [
+      "s10-branches"
+    ],
+    "s11-branch-return": [
+      "s11-branch-return"
+    ],
+    "s12-waitlist": [
+      "s12-waitlist"
+    ],
+    "s13-maintenance": [
+      "s13-maintenance"
+    ],
+    "s14-invoices": [
+      "s14-invoices"
+    ],
+    "s15-utilization": [
+      "s15-utilization"
+    ],
+    "s16-top-members": [
+      "s16-top-members"
+    ]
+  },
+  "k": 16,
+  "level": "s1",
+  "s": 1,
+  "source_sha256": "c761d7006b0fd71e91930084a3392c96f81f689145200bd4d6c94c7cf710febf"
+}

@@ -1,0 +1,28 @@
+{
+  "coupling": {},
+  "fallback": false,
+  "groups": {
+    "all_1": [
+      "s01-core-seasonal",
+      "s02-deposits",
+      "s03-late-fees",
+      "s04-cancel-refunds",
+      "s05-limits",
+      "s06-tiers",
+      "s07-debt-limit",
+      "s08-reschedule",
+      "s09-buffer",
+      "s10-branches",
+      "s11-branch-return",
+      "s12-waitlist",
+      "s13-maintenance",
+      "s14-invoices",
+      "s15-utilization",
+      "s16-top-members"
+    ]
+  },
+  "k": 1,
+  "level": "all",
+  "s": 16,
+  "source_sha256": "c761d7006b0fd71e91930084a3392c96f81f689145200bd4d6c94c7cf710febf"
+}

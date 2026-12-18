@@ -1,0 +1,356 @@
+{
+  "R01__R02": {
+    "between": [
+      "all_1",
+      "all_1"
+    ],
+    "crosscutting": [
+      1,
+      2,
+      3
+    ],
+    "files": [
+      "contracts/R01__R02.md",
+      "contracts/test_R01__R02.py"
+    ],
+    "internal": true
+  },
+  "R01__R03": {
+    "between": [
+      "all_1",
+      "all_1"
+    ],
+    "crosscutting": [
+      1,
+      2
+    ],
+    "files": [
+      "contracts/R01__R03.md",
+      "contracts/test_R01__R03.py"
+    ],
+    "internal": true
+  },
+  "R01__R04": {
+    "between": [
+      "all_1",
+      "all_1"
+    ],
+    "crosscutting": [
+      1,
+      2
+    ],
+    "files": [
+      "contracts/R01__R04.md",
+      "contracts/test_R01__R04.py"
+    ],
+    "internal": true
+  },
+  "R01__R05": {
+    "between": [
+      "all_1",
+      "all_1"
+    ],
+    "crosscutting": [
+      1,
+      2
+    ],
+    "files": [
+      "contracts/R01__R05.md",
+      "contracts/test_R01__R05.py"
+    ],
+    "internal": true
+  },
+  "R01__R06": {
+    "between": [
+      "all_1",
+      "all_1"
+    ],
+    "crosscutting": [
+      1
+    ],
+    "files": [
+      "contracts/R01__R06.md",
+      "contracts/test_R01__R06.py"
+    ],
+    "internal": true
+  },
+  "R01__R07": {
+    "between": [
+      "all_1",
+      "all_1"
+    ],
+    "crosscutting": [
+      1,
+      2,
+      3
+    ],
+    "files": [
+      "contracts/R01__R07.md",
+      "contracts/test_R01__R07.py"
+    ],
+    "internal": true
+  },
+  "R01__R11": {
+    "between": [
+      "all_1",
+      "all_1"
+    ],
+    "crosscutting": [
+      1
+    ],
+    "files": [
+      "contracts/R01__R11.md",
+      "contracts/test_R01__R11.py"
+    ],
+    "internal": true
+  },
+  "R01__R12": {
+    "between": [
+      "all_1",
+      "all_1"
+    ],
+    "crosscutting": [
+      1,
+      2
+    ],
+    "files": [
+      "contracts/R01__R12.md",
+      "contracts/test_R01__R12.py"
+    ],
+    "internal": true
+  },
+  "R01__R14": {
+    "between": [
+      "all_1",
+      "all_1"
+    ],
+    "crosscutting": [
+      1,
+      3
+    ],
+    "files": [
+      "contracts/R01__R14.md",
+      "contracts/test_R01__R14.py"
+    ],
+    "internal": true
+  },
+  "R01__R16": {
+    "between": [
+      "all_1",
+      "all_1"
+    ],
+    "crosscutting": [
+      1,
+      2
+    ],
+    "files": [
+      "contracts/R01__R16.md",
+      "contracts/test_R01__R16.py"
+    ],
+    "internal": true
+  },
+  "R02__R10": {
+    "between": [
+      "all_1",
+      "all_1"
+    ],
+    "crosscutting": [
+      1,
+      3
+    ],
+    "files": [
+      "contracts/R02__R10.md",
+      "contracts/test_R02__R10.py"
+    ],
+    "internal": true
+  },
+  "R02__R15": {
+    "between": [
+      "all_1",
+      "all_1"
+    ],
+    "crosscutting": [
+      1
+    ],
+    "files": [
+      "contracts/R02__R15.md",
+      "contracts/test_R02__R15.py"
+    ],
+    "internal": true
+  },
+  "R04__R15": {
+    "between": [
+      "all_1",
+      "all_1"
+    ],
+    "crosscutting": [
+      1
+    ],
+    "files": [
+      "contracts/R04__R15.md",
+      "contracts/test_R04__R15.py"
+    ],
+    "internal": true
+  },
+  "R05__R06": {
+    "between": [
+      "all_1",
+      "all_1"
+    ],
+    "crosscutting": [
+      1
+    ],
+    "files": [
+      "contracts/R05__R06.md",
+      "contracts/test_R05__R06.py"
+    ],
+    "internal": true
+  },
+  "R05__R09": {
+    "between": [
+      "all_1",
+      "all_1"
+    ],
+    "crosscutting": [
+      1,
+      2
+    ],
+    "files": [
+      "contracts/R05__R09.md",
+      "contracts/test_R05__R09.py"
+    ],
+    "internal": true
+  },
+  "R05__R15": {
+    "between": [
+      "all_1",
+      "all_1"
+    ],
+    "crosscutting": [
+      1,
+      2
+    ],
+    "files": [
+      "contracts/R05__R15.md",
+      "contracts/test_R05__R15.py"
+    ],
+    "internal": true
+  },
+  "R06__R15": {
+    "between": [
+      "all_1",
+      "all_1"
+    ],
+    "crosscutting": [
+      1
+    ],
+    "files": [
+      "contracts/R06__R15.md",
+      "contracts/test_R06__R15.py"
+    ],
+    "internal": true
+  },
+  "R07__R08": {
+    "between": [
+      "all_1",
+      "all_1"
+    ],
+    "crosscutting": [
+      1,
+      2
+    ],
+    "files": [
+      "contracts/R07__R08.md",
+      "contracts/test_R07__R08.py"
+    ],
+    "internal": true
+  },
+  "R07__R09": {
+    "between": [
+      "all_1",
+      "all_1"
+    ],
+    "crosscutting": [
+      1,
+      2
+    ],
+    "files": [
+      "contracts/R07__R09.md",
+      "contracts/test_R07__R09.py"
+    ],
+    "internal": true
+  },
+  "R07__R12": {
+    "between": [
+      "all_1",
+      "all_1"
+    ],
+    "crosscutting": [
+      1
+    ],
+    "files": [
+      "contracts/R07__R12.md",
+      "contracts/test_R07__R12.py"
+    ],
+    "internal": true
+  },
+  "R09__R15": {
+    "between": [
+      "all_1",
+      "all_1"
+    ],
+    "crosscutting": [
+      1,
+      3
+    ],
+    "files": [
+      "contracts/R09__R15.md",
+      "contracts/test_R09__R15.py"
+    ],
+    "internal": true
+  },
+  "R09__R16": {
+    "between": [
+      "all_1",
+      "all_1"
+    ],
+    "crosscutting": [
+      1,
+      2
+    ],
+    "files": [
+      "contracts/R09__R16.md",
+      "contracts/test_R09__R16.py"
+    ],
+    "internal": true
+  },
+  "R11__R15": {
+    "between": [
+      "all_1",
+      "all_1"
+    ],
+    "crosscutting": [
+      1
+    ],
+    "files": [
+      "contracts/R11__R15.md",
+      "contracts/test_R11__R15.py"
+    ],
+    "internal": true
+  },
+  "R12__R13": {
+    "between": [
+      "all_1",
+      "all_1"
+    ],
+    "crosscutting": [
+      1,
+      2
+    ],
+    "files": [
+      "contracts/R12__R13.md",
+      "contracts/test_R12__R13.py"
+    ],
+    "internal": true
+  }
+}

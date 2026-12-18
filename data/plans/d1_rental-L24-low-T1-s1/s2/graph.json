@@ -1,0 +1,865 @@
+{
+  "edges": [
+    {
+      "from": "mod_service",
+      "kind": "depends",
+      "to": "mod_errors"
+    },
+    {
+      "from": "mod_service",
+      "kind": "depends",
+      "to": "mod_money"
+    },
+    {
+      "from": "mod_service",
+      "kind": "depends",
+      "to": "mod_time"
+    },
+    {
+      "from": "mod_service",
+      "kind": "depends",
+      "to": "mod_model"
+    },
+    {
+      "from": "mod_service",
+      "kind": "depends",
+      "to": "mod_pricing"
+    },
+    {
+      "from": "mod_service",
+      "kind": "depends",
+      "to": "mod_promos"
+    },
+    {
+      "from": "mod_pricing",
+      "kind": "depends",
+      "to": "mod_money"
+    },
+    {
+      "from": "api_book",
+      "kind": "calls",
+      "to": "seam_book_checks"
+    },
+    {
+      "from": "api_quote",
+      "kind": "calls",
+      "to": "seam_book_checks"
+    },
+    {
+      "from": "api_book_bundle",
+      "kind": "calls",
+      "to": "seam_book_checks"
+    },
+    {
+      "from": "api_reschedule",
+      "kind": "calls",
+      "to": "seam_availability"
+    },
+    {
+      "from": "api_reschedule",
+      "kind": "calls",
+      "to": "mod_pricing"
+    },
+    {
+      "from": "api_reschedule",
+      "kind": "calls",
+      "to": "fn_promo_line"
+    },
+    {
+      "from": "seam_book_checks",
+      "kind": "calls",
+      "to": "fn_promo_line"
+    },
+    {
+      "from": "seam_book_checks",
+      "kind": "calls",
+      "to": "state_branches"
+    },
+    {
+      "from": "seam_book_checks",
+      "kind": "calls",
+      "to": "state_suspension"
+    },
+    {
+      "from": "seam_book_checks",
+      "kind": "calls",
+      "to": "fn_limit"
+    },
+    {
+      "from": "seam_book_checks",
+      "kind": "calls",
+      "to": "seam_availability"
+    },
+    {
+      "from": "seam_book_checks",
+      "kind": "calls",
+      "to": "mod_pricing"
+    },
+    {
+      "from": "seam_availability",
+      "kind": "calls",
+      "to": "fn_buffer"
+    },
+    {
+      "from": "seam_availability",
+      "kind": "reads",
+      "to": "state_repair"
+    },
+    {
+      "from": "seam_availability",
+      "kind": "reads",
+      "to": "state_maintenance"
+    },
+    {
+      "from": "seam_availability",
+      "kind": "reads",
+      "to": "state_transit"
+    },
+    {
+      "from": "mod_pricing",
+      "kind": "calls",
+      "to": "fn_seasonal_rate"
+    },
+    {
+      "from": "fn_seasonal_rate",
+      "kind": "dataflow",
+      "to": "fn_weekend_line"
+    },
+    {
+      "from": "fn_weekend_line",
+      "kind": "dataflow",
+      "to": "fn_duration_line"
+    },
+    {
+      "from": "fn_weekend_line",
+      "kind": "dataflow",
+      "to": "fn_promo_line"
+    },
+    {
+      "from": "fn_duration_line",
+      "kind": "dataflow",
+      "to": "fn_tier_line"
+    },
+    {
+      "from": "fn_promo_line",
+      "kind": "dataflow",
+      "to": "fn_tier_line"
+    },
+    {
+      "from": "fn_tier",
+      "kind": "dataflow",
+      "to": "fn_tier_line"
+    },
+    {
+      "from": "fn_tier",
+      "kind": "dataflow",
+      "to": "fn_limit"
+    },
+    {
+      "from": "fn_tier",
+      "kind": "dataflow",
+      "to": "api_member_status"
+    },
+    {
+      "from": "state_ledger",
+      "kind": "dataflow",
+      "to": "fn_tier"
+    },
+    {
+      "from": "state_ledger",
+      "kind": "dataflow",
+      "to": "fn_top_members"
+    },
+    {
+      "from": "api_book",
+      "kind": "writes",
+      "to": "state_ledger"
+    },
+    {
+      "from": "api_cancel",
+      "kind": "calls",
+      "to": "fn_cancel_refund"
+    },
+    {
+      "from": "api_cancel",
+      "kind": "calls",
+      "to": "fn_cancel_booking"
+    },
+    {
+      "from": "fn_cancel_booking",
+      "kind": "writes",
+      "to": "state_ledger"
+    },
+    {
+      "from": "api_pay_debt",
+      "kind": "writes",
+      "to": "state_ledger"
+    },
+    {
+      "from": "api_reschedule",
+      "kind": "writes",
+      "to": "state_ledger"
+    },
+    {
+      "from": "api_pick_up",
+      "kind": "calls",
+      "to": "fn_deposit"
+    },
+    {
+      "from": "api_pick_up",
+      "kind": "calls",
+      "to": "seam_availability"
+    },
+    {
+      "from": "api_return_item",
+      "kind": "calls",
+      "to": "seam_return_pipeline"
+    },
+    {
+      "from": "seam_return_pipeline",
+      "kind": "calls",
+      "to": "fn_late_fee"
+    },
+    {
+      "from": "seam_return_pipeline",
+      "kind": "writes",
+      "to": "state_repair"
+    },
+    {
+      "from": "seam_return_pipeline",
+      "kind": "calls",
+      "to": "fn_branch_return"
+    },
+    {
+      "from": "seam_return_pipeline",
+      "kind": "calls",
+      "to": "fn_settlement"
+    },
+    {
+      "from": "fn_deposit",
+      "kind": "dataflow",
+      "to": "fn_settlement"
+    },
+    {
+      "from": "fn_late_fee",
+      "kind": "dataflow",
+      "to": "fn_settlement"
+    },
+    {
+      "from": "state_repair",
+      "kind": "dataflow",
+      "to": "fn_settlement"
+    },
+    {
+      "from": "fn_branch_return",
+      "kind": "dataflow",
+      "to": "fn_settlement"
+    },
+    {
+      "from": "seam_return_pipeline",
+      "kind": "writes",
+      "to": "state_suspension"
+    },
+    {
+      "from": "fn_late_fee",
+      "kind": "dataflow",
+      "to": "state_suspension"
+    },
+    {
+      "from": "seam_return_pipeline",
+      "kind": "writes",
+      "to": "state_maintenance"
+    },
+    {
+      "from": "state_maintenance",
+      "kind": "calls",
+      "to": "fn_cancel_booking"
+    },
+    {
+      "from": "fn_branch_return",
+      "kind": "writes",
+      "to": "state_branches"
+    },
+    {
+      "from": "api_transfer_item",
+      "kind": "writes",
+      "to": "state_transit"
+    },
+    {
+      "from": "api_transfer_item",
+      "kind": "writes",
+      "to": "state_branches"
+    },
+    {
+      "from": "api_item_branch",
+      "kind": "reads",
+      "to": "state_branches"
+    },
+    {
+      "from": "api_complete_repair",
+      "kind": "writes",
+      "to": "state_repair"
+    },
+    {
+      "from": "api_item_status",
+      "kind": "reads",
+      "to": "state_repair"
+    },
+    {
+      "from": "api_item_status",
+      "kind": "reads",
+      "to": "state_maintenance"
+    },
+    {
+      "from": "api_item_status",
+      "kind": "reads",
+      "to": "state_transit"
+    },
+    {
+      "from": "api_add_bundle",
+      "kind": "writes",
+      "to": "state_bundles"
+    },
+    {
+      "from": "api_book_bundle",
+      "kind": "reads",
+      "to": "state_bundles"
+    },
+    {
+      "from": "api_report",
+      "kind": "calls",
+      "to": "fn_utilization"
+    },
+    {
+      "from": "api_report",
+      "kind": "calls",
+      "to": "fn_top_members"
+    },
+    {
+      "from": "api_tick",
+      "kind": "calls",
+      "to": "fn_notify"
+    },
+    {
+      "from": "fn_notify",
+      "kind": "reads",
+      "to": "state_notifications"
+    },
+    {
+      "from": "api_set_notifications",
+      "kind": "writes",
+      "to": "state_notifications"
+    },
+    {
+      "from": "fn_notify",
+      "kind": "writes",
+      "to": "event_log"
+    },
+    {
+      "from": "mod_service",
+      "kind": "writes",
+      "to": "event_log"
+    },
+    {
+      "from": "api_events",
+      "kind": "reads",
+      "to": "event_log"
+    },
+    {
+      "from": "api_add_item",
+      "kind": "writes",
+      "to": "state_branches"
+    },
+    {
+      "from": "api_add_member",
+      "kind": "writes",
+      "to": "state_branches"
+    },
+    {
+      "from": "cc_G1_money",
+      "kind": "enforced_at",
+      "to": "mod_pricing"
+    },
+    {
+      "from": "cc_G1_money",
+      "kind": "enforced_at",
+      "to": "fn_settlement"
+    },
+    {
+      "from": "cc_G1_money",
+      "kind": "enforced_at",
+      "to": "fn_cancel_refund"
+    },
+    {
+      "from": "cc_G1_money",
+      "kind": "enforced_at",
+      "to": "fn_late_fee"
+    },
+    {
+      "from": "cc_G1_money",
+      "kind": "enforced_at",
+      "to": "fn_top_members"
+    },
+    {
+      "from": "cc_G1_money",
+      "kind": "enforced_at",
+      "to": "api_reschedule"
+    },
+    {
+      "from": "cc_G2_errors",
+      "kind": "enforced_at",
+      "to": "mod_service"
+    },
+    {
+      "from": "cc_G2_errors",
+      "kind": "enforced_at",
+      "to": "seam_book_checks"
+    },
+    {
+      "from": "cc_G3_time",
+      "kind": "enforced_at",
+      "to": "mod_time"
+    },
+    {
+      "from": "cc_G3_time",
+      "kind": "enforced_at",
+      "to": "seam_availability"
+    },
+    {
+      "from": "cc_G3_time",
+      "kind": "enforced_at",
+      "to": "fn_tier"
+    },
+    {
+      "from": "cc_G3_time",
+      "kind": "enforced_at",
+      "to": "state_suspension"
+    },
+    {
+      "from": "cc_X_check_order",
+      "kind": "enforced_at",
+      "to": "seam_book_checks"
+    },
+    {
+      "from": "cc_X_return_order",
+      "kind": "enforced_at",
+      "to": "seam_return_pipeline"
+    },
+    {
+      "from": "cc_X_atomic",
+      "kind": "enforced_at",
+      "to": "api_book_bundle"
+    },
+    {
+      "from": "cc_X_atomic",
+      "kind": "enforced_at",
+      "to": "mod_service"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "mod_errors",
+      "interface": "rental/errors.py: class DomainError(Exception): code: str; DomainError(code, message='')",
+      "kind": "module"
+    },
+    {
+      "id": "mod_money",
+      "interface": "rental/money.py: to_money(x: Decimal|str) -> Decimal; q2(d) -> Decimal (2 dp, ROUND_HALF_EVEN); ZERO",
+      "kind": "module"
+    },
+    {
+      "id": "mod_time",
+      "interface": "rental/timeutil.py: require_aware(dt) -> datetime (UTC) | DomainError(INVALID_ARGUMENT); DAY = 24h",
+      "kind": "module"
+    },
+    {
+      "id": "mod_model",
+      "interface": "rental/model.py: Item, Member, Booking, Settlement, MemberStatus, Event dataclasses",
+      "kind": "module"
+    },
+    {
+      "id": "mod_pricing",
+      "interface": "rental/pricing.py: CATEGORIES, rental_days, day_starts, price_lines(ctx) -> dict[str, Decimal], total(lines) -> Decimal",
+      "kind": "module"
+    },
+    {
+      "id": "mod_promos",
+      "interface": "rental/promos.py: PROMOS table; PromoSpec(kind, value, valid_from, valid_to, max_uses)",
+      "kind": "module"
+    },
+    {
+      "id": "mod_service",
+      "interface": "rental/service.py: class RentalService(clock); rental/__init__.py exports RentalService, DomainError, result types",
+      "kind": "module"
+    },
+    {
+      "id": "api_add_item",
+      "interface": "add_item(item_id, category, value, branch_id='university') -> None",
+      "kind": "public_api"
+    },
+    {
+      "id": "api_add_member",
+      "interface": "add_member(member_id, name, tier='BRONZE', branch_id='university') -> None",
+      "kind": "public_api"
+    },
+    {
+      "id": "api_book",
+      "interface": "book(member_id, item_id, start, end, promo_code=None) -> str ('B<n>')",
+      "kind": "public_api"
+    },
+    {
+      "id": "api_quote",
+      "interface": "quote(member_id, item_id, start, end, promo_code=None) -> Decimal",
+      "kind": "public_api"
+    },
+    {
+      "id": "api_booking",
+      "interface": "booking(booking_id) -> Booking(booking_id, member_id, item_id, start, end, status, price)",
+      "kind": "public_api"
+    },
+    {
+      "id": "api_cancel",
+      "interface": "cancel(booking_id) -> Decimal refund",
+      "kind": "public_api"
+    },
+    {
+      "id": "api_pick_up",
+      "interface": "pick_up(booking_id) -> None",
+      "kind": "public_api"
+    },
+    {
+      "id": "api_return_item",
+      "interface": "return_item(booking_id, damaged=False, branch_id=None) -> Settlement(booking_id, charges, deposit_refund, debt_added)",
+      "kind": "public_api"
+    },
+    {
+      "id": "api_pay_debt",
+      "interface": "pay_debt(member_id, amount) -> Decimal remaining debt",
+      "kind": "public_api"
+    },
+    {
+      "id": "api_member_status",
+      "interface": "member_status(member_id) -> MemberStatus(member_id, tier, active_bookings, debt, suspended_until)",
+      "kind": "public_api"
+    },
+    {
+      "id": "api_item_status",
+      "interface": "item_status(item_id) -> 'AVAILABLE'|'RENTED'|'REPAIR'|'MAINTENANCE'|'IN_TRANSIT'",
+      "kind": "public_api"
+    },
+    {
+      "id": "api_events",
+      "interface": "events(since_seq=0) -> list[Event(seq, type, at, data)]",
+      "kind": "public_api"
+    },
+    {
+      "id": "api_complete_repair",
+      "interface": "complete_repair(item_id) -> None",
+      "kind": "public_api"
+    },
+    {
+      "id": "api_reschedule",
+      "interface": "reschedule(booking_id, new_start, new_end) -> Decimal delta",
+      "kind": "public_api"
+    },
+    {
+      "id": "api_add_bundle",
+      "interface": "add_bundle(bundle_id, item_ids) -> None",
+      "kind": "public_api"
+    },
+    {
+      "id": "api_book_bundle",
+      "interface": "book_bundle(member_id, bundle_id, start, end, promo_code=None) -> list[str]",
+      "kind": "public_api"
+    },
+    {
+      "id": "api_report",
+      "interface": "report(kind: 'utilization'|'top_members', period: (from_, to)) -> dict[str, Decimal] | list[tuple[str, Decimal]]",
+      "kind": "public_api"
+    },
+    {
+      "id": "api_tick",
+      "interface": "tick() -> None",
+      "kind": "public_api"
+    },
+    {
+      "id": "api_set_notifications",
+      "interface": "set_notifications(member_id, kinds: set[str]) -> None",
+      "kind": "public_api"
+    },
+    {
+      "id": "api_item_branch",
+      "interface": "item_branch(item_id) -> str",
+      "kind": "public_api"
+    },
+    {
+      "id": "api_transfer_item",
+      "interface": "transfer_item(item_id, to_branch) -> None",
+      "kind": "public_api"
+    },
+    {
+      "id": "seam_book_checks",
+      "interface": "_prepare_booking(member_id, item_id, start, end, promo_code, now): step0 types, NOT_FOUND, INVALID_PERIOD, _check_promo, _check_branch, _check_suspension, _check_limit, _check_available -> (member, item, lines, price)",
+      "kind": "internal_interface"
+    },
+    {
+      "id": "seam_availability",
+      "interface": "_occupied(b, now) -> (start, end|None); _check_available(item, start, end, now, ignore_booking=None); _item_blocked(item, s, e, now) -> bool; _item_blocked_now(item, now) -> bool",
+      "kind": "internal_interface"
+    },
+    {
+      "id": "fn_seasonal_rate",
+      "interface": "seasonal_rate(category, day_start) -> Decimal (x1.25 in Feb/Mar/Apr)",
+      "kind": "function"
+    },
+    {
+      "id": "fn_weekend_line",
+      "interface": "weekend_surcharge unrounded = sum(0.20 * seasonal rate of Sat/Sun days); gross = rental + weekend (unrounded)",
+      "kind": "function"
+    },
+    {
+      "id": "fn_duration_line",
+      "interface": "duration_discount_rate(n_days) -> Decimal (0, 0.075, 0.15, 0.25)",
+      "kind": "function"
+    },
+    {
+      "id": "fn_tier_line",
+      "interface": "tier_discount = rate(tier) * (gross - chosen discount), tier passed in by service",
+      "kind": "function"
+    },
+    {
+      "id": "fn_promo_line",
+      "interface": "_check_promo(code, now) -> PROMO_INVALID; _promo_spec(code) -> PromoSpec; promo vs duration: larger wins, tie -> duration",
+      "kind": "function"
+    },
+    {
+      "id": "seam_return_pipeline",
+      "interface": "return steps: 1 RETURNED, 2 _compute_charges, 3 _settle_deposit, 4 _update_debt, 5 _suspension_check, 6 _maintenance_check, 7 _branch_change",
+      "kind": "internal_interface"
+    },
+    {
+      "id": "fn_deposit",
+      "interface": "_hold_deposit(booking) at pick_up; deposit by category",
+      "kind": "function"
+    },
+    {
+      "id": "fn_late_fee",
+      "interface": "late_fee(days) -> Decimal marginal brackets 4.50/8.50/22.50",
+      "kind": "function"
+    },
+    {
+      "id": "state_repair",
+      "interface": "item.in_repair: bool; damage_fee = q2(value * 0.15)",
+      "kind": "state"
+    },
+    {
+      "id": "fn_cancel_refund",
+      "interface": "_cancel_refund(booking, now) -> Decimal (100%/50%/0% by notice 96h/12h)",
+      "kind": "function"
+    },
+    {
+      "id": "fn_cancel_booking",
+      "interface": "_cancel_booking(booking, refund, reason, now) -> CANCELLED event + _record_refund",
+      "kind": "function"
+    },
+    {
+      "id": "fn_limit",
+      "interface": "_check_limit(member, now): active >= {BRONZE:1, SILVER:3, GOLD:5}[tier] -> LIMIT_EXCEEDED",
+      "kind": "function"
+    },
+    {
+      "id": "state_ledger",
+      "interface": "payments ledger per member: list[(at, Decimal)]; _record_charge/_record_refund/_record_payment",
+      "kind": "state"
+    },
+    {
+      "id": "fn_tier",
+      "interface": "_tier(member, now) -> max(base, earned from ledger window (now-60d, now])",
+      "kind": "function"
+    },
+    {
+      "id": "state_suspension",
+      "interface": "member.late_returns, member.suspended_until; _check_suspension -> MEMBER_SUSPENDED",
+      "kind": "state"
+    },
+    {
+      "id": "fn_buffer",
+      "interface": "occupied interval [start, end + 1h); request check [s, e + 1h)",
+      "kind": "function"
+    },
+    {
+      "id": "state_bundles",
+      "interface": "bundles: dict[str, list[str]]; snapshot/restore for all-or-nothing",
+      "kind": "state"
+    },
+    {
+      "id": "state_maintenance",
+      "interface": "item.returns_since_maintenance, item.maintenance_window [from, until)",
+      "kind": "state"
+    },
+    {
+      "id": "fn_settlement",
+      "interface": "deposit_refund = max(0, deposit - total); debt_added = max(0, total - deposit)",
+      "kind": "function"
+    },
+    {
+      "id": "fn_utilization",
+      "interface": "utilization(from_, to) -> dict[item_id, Decimal 4 dp]",
+      "kind": "function"
+    },
+    {
+      "id": "fn_top_members",
+      "interface": "top_members(from_, to) -> list[(member_id, Decimal)] max 3",
+      "kind": "function"
+    },
+    {
+      "id": "fn_notify",
+      "interface": "_notify(member_id, kind, data, now) -> NOTIFICATION event unless kind disabled",
+      "kind": "function"
+    },
+    {
+      "id": "state_notifications",
+      "interface": "member.notification_kinds: set[str] default {'reminder'}",
+      "kind": "state"
+    },
+    {
+      "id": "state_branches",
+      "interface": "BRANCHES; item.branch, member.branch; _check_branch -> WRONG_BRANCH",
+      "kind": "state"
+    },
+    {
+      "id": "state_transit",
+      "interface": "item.transit_window [from, until)",
+      "kind": "state"
+    },
+    {
+      "id": "fn_branch_return",
+      "interface": "branch_fee 17.50 if return branch != item.branch; step 7 item.branch = branch_id",
+      "kind": "function"
+    },
+    {
+      "id": "event_log",
+      "interface": "_emit(type, data, now) -> Event(seq, type, at, data); seq from 1",
+      "kind": "state"
+    },
+    {
+      "id": "cc_G1_money",
+      "interface": "Global rule 1: Decimal exponent -2 everywhere, round once per line half-even, totals = sums of rounded lines",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "cc_G2_errors",
+      "interface": "Global rule 2: only DomainError with listed codes; malformed args -> INVALID_ARGUMENT",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "cc_G3_time",
+      "interface": "Global rule 3: clock.now() per call, half-open intervals, naive datetimes rejected",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "cc_X_check_order",
+      "interface": "book/quote check order: NOT_FOUND, INVALID_PERIOD, PROMO_INVALID, WRONG_BRANCH, MEMBER_SUSPENDED, LIMIT_EXCEEDED, ITEM_UNAVAILABLE",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "cc_X_return_order",
+      "interface": "return processing order steps 1-7 and event order RETURNED, SUSPENDED, MAINTENANCE_STARTED, CANCELLED",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "cc_X_atomic",
+      "interface": "a failed call changes no state and records no event",
+      "kind": "crosscutting"
+    }
+  ],
+  "subtask_nodes": {
+    "s2_1": [
+      "api_add_item",
+      "api_add_member",
+      "api_book",
+      "api_booking",
+      "api_cancel",
+      "api_complete_repair",
+      "api_events",
+      "api_item_status",
+      "api_member_status",
+      "api_pay_debt",
+      "api_pick_up",
+      "api_quote",
+      "api_return_item",
+      "cc_G1_money",
+      "cc_G2_errors",
+      "cc_G3_time",
+      "cc_X_atomic",
+      "cc_X_check_order",
+      "cc_X_return_order",
+      "event_log",
+      "fn_cancel_booking",
+      "fn_seasonal_rate",
+      "mod_errors",
+      "mod_model",
+      "mod_money",
+      "mod_pricing",
+      "mod_service",
+      "mod_time",
+      "seam_availability",
+      "seam_book_checks",
+      "seam_return_pipeline",
+      "state_repair"
+    ],
+    "s2_10": [
+      "api_set_notifications",
+      "api_tick",
+      "fn_notify",
+      "state_notifications"
+    ],
+    "s2_11": [
+      "api_item_branch",
+      "api_transfer_item",
+      "state_branches",
+      "state_transit"
+    ],
+    "s2_12": [
+      "fn_branch_return",
+      "state_maintenance"
+    ],
+    "s2_2": [
+      "fn_duration_line",
+      "fn_weekend_line"
+    ],
+    "s2_3": [
+      "fn_promo_line",
+      "fn_tier_line",
+      "mod_promos"
+    ],
+    "s2_4": [
+      "fn_late_fee",
+      "state_suspension"
+    ],
+    "s2_5": [
+      "fn_deposit",
+      "fn_settlement"
+    ],
+    "s2_6": [
+      "fn_limit",
+      "fn_tier",
+      "state_ledger"
+    ],
+    "s2_7": [
+      "api_reschedule",
+      "fn_cancel_refund"
+    ],
+    "s2_8": [
+      "api_add_bundle",
+      "api_book_bundle",
+      "fn_buffer",
+      "state_bundles"
+    ],
+    "s2_9": [
+      "api_report",
+      "fn_top_members",
+      "fn_utilization"
+    ]
+  }
+}

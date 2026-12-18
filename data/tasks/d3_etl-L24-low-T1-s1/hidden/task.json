@@ -1,0 +1,60 @@
+{
+ "task_id": "d3_etl-L24-low-T1-s1",
+ "domain": "d3_etl",
+ "requirements": [
+  "R01",
+  "R03",
+  "R06",
+  "R07",
+  "R08",
+  "R09",
+  "R12",
+  "R13",
+  "R14",
+  "R15",
+  "R16",
+  "R17",
+  "R18",
+  "R20",
+  "R21",
+  "R22",
+  "R23",
+  "R24",
+  "R25",
+  "R26",
+  "R28",
+  "R29",
+  "R30",
+  "R32"
+ ],
+ "invariants": [
+  "G3",
+  "G4",
+  "G5"
+ ],
+ "constants": {
+  "engine_name": "Sensorium",
+  "pkg": "sensorium",
+  "wrapper_desc": "readings from environmental sensors",
+  "zone": "Asia/Kolkata",
+  "delims": [
+   ",",
+   ";",
+   "\t",
+   "|"
+  ],
+  "decimal_sep": ",",
+  "date_format": "YYYYMMDD",
+  "ts_format": "YYYY/MM/DD HH:MM:SS",
+  "extra_default": "error",
+  "dup_policy": "last",
+  "div_scale": 2,
+  "avg_scale": 4,
+  "bucket_size": "1h",
+  "target_currency": "EUR",
+  "reject_ratio": "0.05",
+  "top_n": 3,
+  "grace": "1h",
+  "null_literal": null
+ }
+}

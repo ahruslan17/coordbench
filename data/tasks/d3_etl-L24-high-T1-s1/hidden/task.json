@@ -1,0 +1,60 @@
+{
+ "task_id": "d3_etl-L24-high-T1-s1",
+ "domain": "d3_etl",
+ "requirements": [
+  "R02",
+  "R03",
+  "R04",
+  "R05",
+  "R06",
+  "R08",
+  "R09",
+  "R11",
+  "R12",
+  "R13",
+  "R14",
+  "R15",
+  "R16",
+  "R17",
+  "R19",
+  "R20",
+  "R21",
+  "R24",
+  "R25",
+  "R26",
+  "R28",
+  "R29",
+  "R31",
+  "R32"
+ ],
+ "invariants": [
+  "G1",
+  "G2",
+  "G3"
+ ],
+ "constants": {
+  "engine_name": "Freightflow",
+  "pkg": "freightflow",
+  "wrapper_desc": "shipment records of a logistics company",
+  "zone": "America/New_York",
+  "delims": [
+   ",",
+   ";",
+   "\t",
+   "|"
+  ],
+  "decimal_sep": ",",
+  "date_format": "DD.MM.YYYY",
+  "ts_format": "DD.MM.YYYY HH:MM",
+  "extra_default": "ignore",
+  "dup_policy": "last",
+  "div_scale": 6,
+  "avg_scale": 2,
+  "bucket_size": "1d",
+  "target_currency": "CZK",
+  "reject_ratio": "0.2",
+  "top_n": 5,
+  "grace": "1d",
+  "null_literal": "NULL"
+ }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "contracts/index.json",
+  "description": "Boundary contracts of a track Б plan. `files` are paths relative to the plan directory (for example contracts/<boundary>.md and contracts/test_<boundary>.py); `crosscutting` lists the R/G rule identifiers that cross the boundary.",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "required": ["between", "files", "crosscutting"],
+    "properties": {
+      "between": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {"type": "string", "minLength": 1}
+      },
+      "files": {
+        "type": "array",
+        "minItems": 1,
+        "items": {"type": "string", "minLength": 1}
+      },
+      "crosscutting": {
+        "type": "array",
+        "items": {"type": ["string", "integer"]}
+      }
+    },
+    "additionalProperties": true
+  }
+}

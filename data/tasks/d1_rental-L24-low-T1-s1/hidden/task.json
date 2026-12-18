@@ -1,0 +1,168 @@
+{
+ "task_id": "d1_rental-L24-low-T1-s1",
+ "domain": "d1_rental",
+ "requirements": [
+  "R01",
+  "R02",
+  "R03",
+  "R04",
+  "R05",
+  "R06",
+  "R07",
+  "R09",
+  "R11",
+  "R12",
+  "R13",
+  "R14",
+  "R16",
+  "R17",
+  "R18",
+  "R20",
+  "R22",
+  "R25",
+  "R26",
+  "R28",
+  "R29",
+  "R30",
+  "R31",
+  "R32"
+ ],
+ "invariants": [
+  "G2",
+  "G3",
+  "G5"
+ ],
+ "constants": {
+  "wrapper": "bikes",
+  "shop_name": "Spoke & Chain Rentals",
+  "wrapper_items": "bicycles",
+  "t0": "2033-02-11T09:00:00+00:00",
+  "categories": [
+   {
+    "name": "city_bike",
+    "rate": "8.30",
+    "deposit": "125.00"
+   },
+   {
+    "name": "mountain_bike",
+    "rate": "39.00",
+    "deposit": "430.00"
+   },
+   {
+    "name": "e_bike",
+    "rate": "15.25",
+    "deposit": "465.00"
+   }
+  ],
+  "season_months": [
+   2,
+   3,
+   4
+  ],
+  "season_mult": "1.25",
+  "weekend_pct": "20",
+  "dur_days": [
+   4,
+   8,
+   14
+  ],
+  "dur_pct": [
+   "7.5",
+   "15",
+   "25"
+  ],
+  "tier_pct": {
+   "SILVER": "7",
+   "GOLD": "10"
+  },
+  "promos": [
+   {
+    "code": "YFFCK24",
+    "kind": "percent",
+    "value": "15",
+    "valid_from": "2033-01-12T09:00:00+00:00",
+    "valid_to": "2033-04-12T09:00:00+00:00",
+    "max_uses": 100
+   },
+   {
+    "code": "TJTMH78",
+    "kind": "fixed",
+    "value": "18.50",
+    "valid_from": "2033-01-12T09:00:00+00:00",
+    "valid_to": "2033-04-12T09:00:00+00:00",
+    "max_uses": 2
+   },
+   {
+    "code": "KHNJP21",
+    "kind": "percent",
+    "value": "30",
+    "valid_from": "2032-11-13T09:00:00+00:00",
+    "valid_to": "2033-02-10T09:00:00+00:00",
+    "max_uses": 100
+   },
+   {
+    "code": "WEDBL75",
+    "kind": "fixed",
+    "value": "11.50",
+    "valid_from": "2033-02-21T09:00:00+00:00",
+    "valid_to": "2033-03-23T09:00:00+00:00",
+    "max_uses": 100
+   }
+  ],
+  "late_brackets": [
+   2,
+   7
+  ],
+  "late_prices": [
+   "4.50",
+   "8.50",
+   "22.50"
+  ],
+  "grace_h": {
+   "BRONZE": 0,
+   "SILVER": 4,
+   "GOLD": 12
+  },
+  "damage_pct": "15",
+  "cancel": [
+   [
+    96,
+    100
+   ],
+   [
+    12,
+    50
+   ]
+  ],
+  "limits": {
+   "BRONZE": 1,
+   "SILVER": 3,
+   "GOLD": 5
+  },
+  "tier_window_days": 60,
+  "tier_thr": {
+   "SILVER": "300.00",
+   "GOLD": "850.00"
+  },
+  "susp": {
+   "n": 3,
+   "window_days": 180,
+   "days": 14
+  },
+  "debt_limit": "20.00",
+  "buffer_h": 1,
+  "maint": {
+   "k": 3,
+   "h": 48
+  },
+  "remind_h": 6,
+  "top_n": 3,
+  "branches": [
+   "university",
+   "central",
+   "station"
+  ],
+  "transfer_h": 48,
+  "branch_fee": "17.50"
+ }
+}

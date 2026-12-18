@@ -1,0 +1,168 @@
+{
+ "task_id": "d1_rental-L24-high-T1-s1",
+ "domain": "d1_rental",
+ "requirements": [
+  "R01",
+  "R02",
+  "R04",
+  "R05",
+  "R06",
+  "R07",
+  "R08",
+  "R09",
+  "R10",
+  "R12",
+  "R14",
+  "R15",
+  "R16",
+  "R17",
+  "R18",
+  "R19",
+  "R20",
+  "R21",
+  "R23",
+  "R24",
+  "R25",
+  "R27",
+  "R30",
+  "R32"
+ ],
+ "invariants": [
+  "G2",
+  "G3",
+  "G5"
+ ],
+ "constants": {
+  "wrapper": "photo",
+  "shop_name": "Kestrel Camera Rentals",
+  "wrapper_items": "photo and video equipment",
+  "t0": "2036-02-17T09:00:00+00:00",
+  "categories": [
+   {
+    "name": "camera",
+    "rate": "17.40",
+    "deposit": "215.00"
+   },
+   {
+    "name": "lens",
+    "rate": "59.35",
+    "deposit": "140.00"
+   },
+   {
+    "name": "drone",
+    "rate": "54.90",
+    "deposit": "380.00"
+   }
+  ],
+  "season_months": [
+   4,
+   5,
+   6
+  ],
+  "season_mult": "1.25",
+  "weekend_pct": "20",
+  "dur_days": [
+   4,
+   8,
+   21
+  ],
+  "dur_pct": [
+   "5",
+   "12",
+   "25"
+  ],
+  "tier_pct": {
+   "SILVER": "3",
+   "GOLD": "12"
+  },
+  "promos": [
+   {
+    "code": "SYFKV83",
+    "kind": "percent",
+    "value": "30",
+    "valid_from": "2036-01-18T09:00:00+00:00",
+    "valid_to": "2036-04-17T09:00:00+00:00",
+    "max_uses": 100
+   },
+   {
+    "code": "SELGU21",
+    "kind": "fixed",
+    "value": "27.00",
+    "valid_from": "2036-01-18T09:00:00+00:00",
+    "valid_to": "2036-04-17T09:00:00+00:00",
+    "max_uses": 2
+   },
+   {
+    "code": "TZEFS44",
+    "kind": "percent",
+    "value": "30",
+    "valid_from": "2035-11-19T09:00:00+00:00",
+    "valid_to": "2036-02-16T09:00:00+00:00",
+    "max_uses": 100
+   },
+   {
+    "code": "YGMEC60",
+    "kind": "fixed",
+    "value": "29.50",
+    "valid_from": "2036-02-27T09:00:00+00:00",
+    "valid_to": "2036-03-28T09:00:00+00:00",
+    "max_uses": 100
+   }
+  ],
+  "late_brackets": [
+   2,
+   7
+  ],
+  "late_prices": [
+   "9.00",
+   "13.50",
+   "21.50"
+  ],
+  "grace_h": {
+   "BRONZE": 0,
+   "SILVER": 2,
+   "GOLD": 24
+  },
+  "damage_pct": "15",
+  "cancel": [
+   [
+    96,
+    100
+   ],
+   [
+    12,
+    25
+   ]
+  ],
+  "limits": {
+   "BRONZE": 2,
+   "SILVER": 4,
+   "GOLD": 5
+  },
+  "tier_window_days": 120,
+  "tier_thr": {
+   "SILVER": "350.00",
+   "GOLD": "1100.00"
+  },
+  "susp": {
+   "n": 2,
+   "window_days": 90,
+   "days": 14
+  },
+  "debt_limit": "0.00",
+  "buffer_h": 4,
+  "maint": {
+   "k": 3,
+   "h": 12
+  },
+  "remind_h": 24,
+  "top_n": 3,
+  "branches": [
+   "airport",
+   "central",
+   "harbor"
+  ],
+  "transfer_h": 12,
+  "branch_fee": "30.00"
+ }
+}

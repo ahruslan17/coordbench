@@ -1,0 +1,286 @@
+{
+  "condition": "G0-M2",
+  "context": "F",
+  "level": "G0",
+  "n_fixes": 2,
+  "n_reviews": 2,
+  "plan_duplicate_of": null,
+  "plan_level": null,
+  "plan_sha256": null,
+  "review_mode": "M2",
+  "steps": [
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": false,
+      "defects": [],
+      "duration_s": 1801.772,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\tknob/__init__.py",
+        "A\tknob/checker.py",
+        "A\tknob/formatter.py",
+        "A\tknob/runtime.py",
+        "A\tknob/syntax.py",
+        "A\tknob/values.py"
+      ],
+      "index": 1,
+      "kind": "subtask",
+      "message_id": "m_be77cae0beb366f44ae6",
+      "reply_id": "m_960eb96573c3c5601b4b",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 2,
+      "round": null,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_ee240b7a4ee48c64e388",
+      "tokens": {
+        "cache_read": 1334656,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 152294,
+        "output": 40249,
+        "reasoning": 74358
+      },
+      "verdict": null
+    },
+    {
+      "applied": false,
+      "apply_error": null,
+      "approved": null,
+      "defects": [
+        {
+          "file": "knob/values.py",
+          "problem": "_escape_string escapes nested strings but never adds the surrounding double quotes required for strings printed inside lists or records. For example print([1, \"a\"]) outputs `[1, a]` instead of `[1, \"a\"]`; this also affects interpolated list/record values.",
+          "requirement": 1
+        },
+        {
+          "file": "knob/values.py",
+          "problem": "Record printing uses `{| a: 1, b: ... |}` and `{| |}` for the empty record, but Requirement 6 specifies the printed form `{a: 1, b: \"x\"}` (without the literal delimiters `{| |}`).",
+          "requirement": 6
+        },
+        {
+          "file": "knob/values.py",
+          "problem": "Decimal arithmetic uses insufficient context precision in _ctx_for/dec_add/dec_mul, so large or widely scaled operands are rounded and can lose the required written scale. For example `12345678901234567890.0 * 12345678901234567890.0` returns a rounded scientific Decimal with exponent 7 instead of the exact scale-2 result, and adding a tiny decimal to a large one drops the small term.",
+          "requirement": 2
+        },
+        {
+          "file": "knob/checker.py",
+          "problem": "Out-of-range integer literals used as switch patterns are never reported as static OVERFLOW. analyze_pattern has an empty `pass` branch for IntPat and Folder never visits patterns, so check('switch 1 { 9223372036854775808 => 1, _ => 2 }') returns no diagnostic even though the specification requires a static OVERFLOW at every out-of-range integer literal.",
+          "requirement": "Global rule 1"
+        },
+        {
+          "file": "knob/formatter.py",
+          "problem": "Formatter does not preserve required parentheses for `not` operands or left comparison operands. `const x = not (true and false)` formats as `const x = not true and false` (changing the value from true to false), and `const x = (1 < 2) == true` formats as `const x = 1 < 2 == true`, which is a syntax error. This violates the requirement that formatted programs behave exactly like the originals.",
+          "requirement": 22
+        },
+        {
+          "file": "knob/formatter.py",
+          "problem": "Formatter omits parentheses around lambda expressions when they are call callees or postfix targets. `const f = (|x| x)(3)` formats as `const f = |x| x(3)`, changing the value from 3 to a function; `(|x| x).foo` similarly changes meaning.",
+          "requirement": 22
+        },
+        {
+          "file": "knob/formatter.py",
+          "problem": "fmt_expr_single joins multiline expressions with spaces, dropping the line/statement separators inside nested blocks used as conditions, iterables, assertion messages, or parameter defaults. For example `if (if true { const a = false; a } else { false }) { 1 }` formats to invalid code containing `const a = false a`, violating behavior preservation.",
+          "requirement": 22
+        },
+        {
+          "file": "knob/__init__.py",
+          "problem": "Deeply nested but valid source still depends on Python recursion: check('(' * 10000 + '1' + ')' * 10000) raises a Python RecursionError, and run returns DEPTH_LIMIT at (1,1) instead of evaluating the valid expression (there is only one step and no nested function call). The specification requires run never to fail with Python RecursionError however deep the source nesting is.",
+          "requirement": "Global rule 3"
+        },
+        {
+          "file": "knob/syntax.py",
+          "problem": "The entire source is tokenized before parsing, so a later lexical error preempts an earlier parser syntax error. For example `const x = (1 + ) \"bad\\q\"` reports the invalid escape at the later string opening rather than the earlier `)` error, violating the rule that the syntax error starting first in the source is reported.",
+          "requirement": "Static checks (SYNTAX)"
+        }
+      ],
+      "duration_s": 1479.171,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [],
+      "index": 2,
+      "kind": "review",
+      "message_id": "m_20c4274e507a3e9d974c",
+      "reply_id": "m_4913af7bc897015a1e18",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 1,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_f1fa7282d857ed9189f2",
+      "tokens": {
+        "cache_read": 1774976,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 145899,
+        "output": 8790,
+        "reasoning": 73022
+      },
+      "verdict": "changes"
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 890.693,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\tknob/__init__.py",
+        "A\tknob/checker.py",
+        "A\tknob/formatter.py",
+        "A\tknob/runtime.py",
+        "A\tknob/syntax.py",
+        "A\tknob/values.py"
+      ],
+      "index": 3,
+      "kind": "fix",
+      "message_id": "m_1cd424c7aec5a9235bdc",
+      "reply_id": "m_db9b18f5703ab48f397a",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 1,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_ee240b7a4ee48c64e388",
+      "tokens": {
+        "cache_read": 2865536,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 39290,
+        "output": 12136,
+        "reasoning": 24125
+      },
+      "verdict": null
+    },
+    {
+      "applied": false,
+      "apply_error": null,
+      "approved": null,
+      "defects": [
+        {
+          "file": "knob/checker.py",
+          "problem": "Folder.visit_expr never visits Lambda parameter default expressions, so constant expressions there are not checked. For example check('const f = |x = 1 / 0| x') returns no DIV_ZERO diagnostic and check('const f = |x = 9223372036854775808| x') returns no static OVERFLOW at the out-of-range literal, violating the constant-folding and integer-literal rules.",
+          "requirement": "Global rule 1 / Requirement 23"
+        },
+        {
+          "file": "knob/__init__.py",
+          "problem": "Deeply nested valid source still relies on Python recursion for non-parenthesis constructs. check('if true {'*8000 + '1' + '} else {0}'*8000) raises a Python RecursionError out of the public API, and run on deeper nested if expressions returns DEPTH_LIMIT at (1,1) even though there are no nested function calls; the specification requires never failing with Python RecursionError and reporting limits only for the actual limit exceeded at the expression being evaluated.",
+          "requirement": "Global rule 3"
+        },
+        {
+          "file": "knob/runtime.py",
+          "problem": "Type annotations on declarations and parameters are only checked statically; when an expression's type cannot be inferred statically, the runtime never enforces the declared type. For example run('const f: Fn = |x| x\\nconst x: Int = f(\"s\")\\nx') returns the string \"s\" with no TYPE_MISMATCH, although the specification says such expressions are still checked at run time. The same issue affects var assignments and List/Rec generic annotations.",
+          "requirement": 8
+        }
+      ],
+      "duration_s": 1857.513,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [],
+      "index": 4,
+      "kind": "review",
+      "message_id": "m_104400f5c67d58115a05",
+      "reply_id": "m_8a42c3a11e7f088f65dc",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 2,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_099d719f907dd555f6ca",
+      "tokens": {
+        "cache_read": 192384,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 139,
+        "output": 391,
+        "reasoning": 925
+      },
+      "verdict": "changes"
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 275.604,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\tknob/__init__.py",
+        "A\tknob/checker.py",
+        "A\tknob/formatter.py",
+        "A\tknob/runtime.py",
+        "A\tknob/syntax.py",
+        "A\tknob/values.py"
+      ],
+      "index": 5,
+      "kind": "fix",
+      "message_id": "m_fd9aa92f65a5e741bcbe",
+      "reply_id": "m_6b0288c65b44fa540bf4",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 2,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_ee240b7a4ee48c64e388",
+      "tokens": {
+        "cache_read": 1202560,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 999553,
+        "output": 4286,
+        "reasoning": 7872
+      },
+      "verdict": null
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 1802.0,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\tknob/checker.py",
+        "M\tknob/syntax.py"
+      ],
+      "index": 6,
+      "kind": "integration",
+      "message_id": "m_fed16b377d4d457b44f4",
+      "reply_id": "m_fdd8a9973dd7f40baacc",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_44402c51dfa1edd02853",
+      "tokens": {
+        "cache_read": 3474048,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 83185,
+        "output": 10420,
+        "reasoning": 105869
+      },
+      "verdict": null
+    }
+  ],
+  "timeout": false
+}

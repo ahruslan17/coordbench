@@ -1,0 +1,667 @@
+{
+  "edges": [
+    {
+      "from": "pkg.rental",
+      "kind": "exports",
+      "to": "mod.service"
+    },
+    {
+      "from": "pkg.rental",
+      "kind": "exports",
+      "to": "mod.errors"
+    },
+    {
+      "from": "pkg.rental",
+      "kind": "exports",
+      "to": "mod.models"
+    },
+    {
+      "from": "mod.service",
+      "kind": "calls",
+      "to": "mod.pricing"
+    },
+    {
+      "from": "mod.service",
+      "kind": "calls",
+      "to": "mod.money"
+    },
+    {
+      "from": "mod.service",
+      "kind": "uses",
+      "to": "mod.models"
+    },
+    {
+      "from": "mod.service",
+      "kind": "raises",
+      "to": "mod.errors"
+    },
+    {
+      "from": "mod.pricing",
+      "kind": "calls",
+      "to": "mod.money"
+    },
+    {
+      "from": "mod.service",
+      "kind": "provides",
+      "to": "api.registry"
+    },
+    {
+      "from": "mod.service",
+      "kind": "provides",
+      "to": "api.booking"
+    },
+    {
+      "from": "mod.service",
+      "kind": "provides",
+      "to": "api.cancel"
+    },
+    {
+      "from": "mod.service",
+      "kind": "provides",
+      "to": "api.pickup"
+    },
+    {
+      "from": "mod.service",
+      "kind": "provides",
+      "to": "api.return"
+    },
+    {
+      "from": "mod.service",
+      "kind": "provides",
+      "to": "api.debt"
+    },
+    {
+      "from": "mod.service",
+      "kind": "provides",
+      "to": "api.status"
+    },
+    {
+      "from": "mod.service",
+      "kind": "provides",
+      "to": "api.events"
+    },
+    {
+      "from": "api.booking",
+      "kind": "calls",
+      "to": "core.validate_booking"
+    },
+    {
+      "from": "api.booking",
+      "kind": "calls",
+      "to": "core.create_booking"
+    },
+    {
+      "from": "core.validate_booking",
+      "kind": "calls",
+      "to": "core.availability"
+    },
+    {
+      "from": "core.create_booking",
+      "kind": "calls",
+      "to": "mod.pricing"
+    },
+    {
+      "from": "mod.pricing",
+      "kind": "applies",
+      "to": "r1.seasonal"
+    },
+    {
+      "from": "core.create_booking",
+      "kind": "data_flow",
+      "to": "core.event_log"
+    },
+    {
+      "from": "core.create_booking",
+      "kind": "calls",
+      "to": "core.tier_hook"
+    },
+    {
+      "from": "api.return",
+      "kind": "calls",
+      "to": "core.return_pipeline"
+    },
+    {
+      "from": "api.events",
+      "kind": "reads",
+      "to": "core.event_log"
+    },
+    {
+      "from": "api.status",
+      "kind": "calls",
+      "to": "core.tier_hook"
+    },
+    {
+      "from": "api.pickup",
+      "kind": "calls",
+      "to": "r2.deposits"
+    },
+    {
+      "from": "core.return_pipeline",
+      "kind": "calls",
+      "to": "r2.deposits"
+    },
+    {
+      "from": "r2.deposits",
+      "kind": "reads",
+      "to": "mod.pricing"
+    },
+    {
+      "from": "core.return_pipeline",
+      "kind": "calls",
+      "to": "r3.late_fees"
+    },
+    {
+      "from": "api.cancel",
+      "kind": "calls",
+      "to": "r4.refunds"
+    },
+    {
+      "from": "core.validate_booking",
+      "kind": "calls",
+      "to": "r5.limits"
+    },
+    {
+      "from": "r5.limits",
+      "kind": "calls",
+      "to": "core.tier_hook"
+    },
+    {
+      "from": "r6.tiers",
+      "kind": "implements",
+      "to": "core.tier_hook"
+    },
+    {
+      "from": "r6.tiers",
+      "kind": "reads",
+      "to": "r6.payments_ledger"
+    },
+    {
+      "from": "core.create_booking",
+      "kind": "data_flow",
+      "to": "r6.payments_ledger"
+    },
+    {
+      "from": "api.cancel",
+      "kind": "data_flow",
+      "to": "r6.payments_ledger"
+    },
+    {
+      "from": "api.debt",
+      "kind": "data_flow",
+      "to": "r6.payments_ledger"
+    },
+    {
+      "from": "r4.refunds",
+      "kind": "data_flow",
+      "to": "r6.payments_ledger"
+    },
+    {
+      "from": "core.validate_booking",
+      "kind": "calls",
+      "to": "r7.debt_limit"
+    },
+    {
+      "from": "r3.late_fees",
+      "kind": "data_flow",
+      "to": "r7.debt_limit"
+    },
+    {
+      "from": "r8.reschedule",
+      "kind": "calls",
+      "to": "core.availability"
+    },
+    {
+      "from": "r8.reschedule",
+      "kind": "calls",
+      "to": "mod.pricing"
+    },
+    {
+      "from": "r8.reschedule",
+      "kind": "data_flow",
+      "to": "r6.payments_ledger"
+    },
+    {
+      "from": "r9.buffer",
+      "kind": "extends",
+      "to": "core.availability"
+    },
+    {
+      "from": "core.validate_booking",
+      "kind": "calls",
+      "to": "r15.branches"
+    },
+    {
+      "from": "api.registry",
+      "kind": "uses",
+      "to": "r15.branches"
+    },
+    {
+      "from": "core.return_pipeline",
+      "kind": "calls",
+      "to": "r16.branch_return"
+    },
+    {
+      "from": "r16.branch_return",
+      "kind": "uses",
+      "to": "r15.branches"
+    },
+    {
+      "from": "r16.branch_return",
+      "kind": "orders_after",
+      "to": "r3.late_fees"
+    },
+    {
+      "from": "core.return_pipeline",
+      "kind": "calls",
+      "to": "r10.waitlist"
+    },
+    {
+      "from": "api.cancel",
+      "kind": "calls",
+      "to": "r10.waitlist"
+    },
+    {
+      "from": "r10.waitlist",
+      "kind": "calls",
+      "to": "core.availability"
+    },
+    {
+      "from": "r10.waitlist",
+      "kind": "calls",
+      "to": "r5.limits"
+    },
+    {
+      "from": "r10.waitlist",
+      "kind": "calls",
+      "to": "r7.debt_limit"
+    },
+    {
+      "from": "r10.waitlist",
+      "kind": "calls",
+      "to": "r15.branches"
+    },
+    {
+      "from": "r10.waitlist",
+      "kind": "calls",
+      "to": "core.create_booking"
+    },
+    {
+      "from": "r16.branch_return",
+      "kind": "orders_before",
+      "to": "r10.waitlist"
+    },
+    {
+      "from": "core.return_pipeline",
+      "kind": "calls",
+      "to": "r11.maintenance"
+    },
+    {
+      "from": "r11.maintenance",
+      "kind": "extends",
+      "to": "core.availability"
+    },
+    {
+      "from": "r11.maintenance",
+      "kind": "data_flow",
+      "to": "r6.payments_ledger"
+    },
+    {
+      "from": "r11.maintenance",
+      "kind": "orders_before",
+      "to": "r10.waitlist"
+    },
+    {
+      "from": "api.pickup",
+      "kind": "calls",
+      "to": "r11.maintenance"
+    },
+    {
+      "from": "api.status",
+      "kind": "reads",
+      "to": "r11.maintenance"
+    },
+    {
+      "from": "r12.invoices",
+      "kind": "reads",
+      "to": "core.return_pipeline"
+    },
+    {
+      "from": "r12.invoices",
+      "kind": "reads",
+      "to": "mod.pricing"
+    },
+    {
+      "from": "r13.reports",
+      "kind": "reads",
+      "to": "mod.models"
+    },
+    {
+      "from": "r14.top_members",
+      "kind": "registers",
+      "to": "r13.reports"
+    },
+    {
+      "from": "r14.top_members",
+      "kind": "reads",
+      "to": "r6.payments_ledger"
+    },
+    {
+      "from": "G1",
+      "kind": "constrains",
+      "to": "core.event_log"
+    },
+    {
+      "from": "G1",
+      "kind": "constrains",
+      "to": "r10.waitlist"
+    },
+    {
+      "from": "G1",
+      "kind": "constrains",
+      "to": "r11.maintenance"
+    },
+    {
+      "from": "G1",
+      "kind": "constrains",
+      "to": "r8.reschedule"
+    },
+    {
+      "from": "G2",
+      "kind": "constrains",
+      "to": "mod.money"
+    },
+    {
+      "from": "G2",
+      "kind": "constrains",
+      "to": "mod.pricing"
+    },
+    {
+      "from": "G2",
+      "kind": "constrains",
+      "to": "r3.late_fees"
+    },
+    {
+      "from": "G2",
+      "kind": "constrains",
+      "to": "r12.invoices"
+    },
+    {
+      "from": "G3",
+      "kind": "constrains",
+      "to": "core.transaction"
+    },
+    {
+      "from": "core.transaction",
+      "kind": "wraps",
+      "to": "mod.service"
+    },
+    {
+      "from": "G3",
+      "kind": "constrains",
+      "to": "r10.waitlist"
+    },
+    {
+      "from": "G3",
+      "kind": "constrains",
+      "to": "r6.payments_ledger"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "pkg.rental",
+      "interface": "rental/__init__.py exports RentalService, DomainError, Booking, Settlement, Event, MemberStatus, Invoice, InvoiceLine",
+      "kind": "module"
+    },
+    {
+      "id": "mod.errors",
+      "interface": "class DomainError(Exception): __init__(code: str, message: str = ''); attribute code",
+      "kind": "module"
+    },
+    {
+      "id": "mod.money",
+      "interface": "CENT; to_money(x: Decimal|str) -> Decimal (INVALID_ARGUMENT); round2(x) -> Decimal (ROUND_HALF_EVEN, 2 dp)",
+      "kind": "module"
+    },
+    {
+      "id": "mod.models",
+      "interface": "dataclasses Item, Member, Booking, Settlement, Event, MemberStatus, InvoiceLine, Invoice, Payment, WaitlistEntry",
+      "kind": "module"
+    },
+    {
+      "id": "mod.pricing",
+      "interface": "CATEGORIES{category:(day_rate, deposit)}; HIGH_SEASON_MONTHS; SEASON_FACTOR; rental_days(start,end)->int; price_lines(category,start,end)->list[(kind, Decimal)]; price_of(lines)->Decimal",
+      "kind": "module"
+    },
+    {
+      "id": "mod.service",
+      "interface": "class RentalService(clock): public facade of all operations",
+      "kind": "module"
+    },
+    {
+      "id": "api.registry",
+      "interface": "add_item(item_id, category, value, branch_id='central'); add_member(member_id, name, tier='BRONZE', branch_id='central'); errors DUPLICATE_ID, INVALID_ARGUMENT, NOT_FOUND",
+      "kind": "interface"
+    },
+    {
+      "id": "api.booking",
+      "interface": "book(member_id, item_id, start, end, promo_code=None)->str; quote(...)->Decimal; booking(booking_id)->Booking; errors NOT_FOUND, INVALID_PERIOD, WRONG_BRANCH, DEBT_LIMIT, LIMIT_EXCEEDED, ITEM_UNAVAILABLE",
+      "kind": "interface"
+    },
+    {
+      "id": "api.cancel",
+      "interface": "cancel(booking_id)->Decimal refund; errors NOT_FOUND, INVALID_STATE",
+      "kind": "interface"
+    },
+    {
+      "id": "api.pickup",
+      "interface": "pick_up(booking_id); errors NOT_FOUND, INVALID_STATE, ITEM_UNAVAILABLE",
+      "kind": "interface"
+    },
+    {
+      "id": "api.return",
+      "interface": "return_item(booking_id, branch_id=None)->Settlement(booking_id, charges, deposit_refund, debt_added); errors NOT_FOUND, INVALID_STATE",
+      "kind": "interface"
+    },
+    {
+      "id": "api.debt",
+      "interface": "pay_debt(member_id, amount)->Decimal remaining; errors NOT_FOUND, INVALID_ARGUMENT",
+      "kind": "interface"
+    },
+    {
+      "id": "api.status",
+      "interface": "member_status(member_id)->MemberStatus(member_id, tier, active_bookings, debt); item_status(item_id)->'AVAILABLE'|'RENTED'|'MAINTENANCE'",
+      "kind": "interface"
+    },
+    {
+      "id": "api.events",
+      "interface": "events(since_seq=0)->list[Event(seq, type, at, data)]",
+      "kind": "interface"
+    },
+    {
+      "id": "core.event_log",
+      "interface": "self._events: list[Event]; _emit(type, data, at); seq contiguous from 1",
+      "kind": "data"
+    },
+    {
+      "id": "core.transaction",
+      "interface": "_transaction(): deepcopy snapshot of instance state (except _clock), restore on DomainError",
+      "kind": "interface"
+    },
+    {
+      "id": "core.validate_booking",
+      "interface": "_validate_booking(member_id, item_id, start, end, now, ignore_booking_id=None); hooks _check_branch(member,item), _check_debt(member), _check_limit(member, now)",
+      "kind": "interface"
+    },
+    {
+      "id": "core.availability",
+      "interface": "_occupied_interval(booking, now)->(start, end|None); _is_available(item_id, start, end, now, ignore_booking_id=None)->bool; _is_blocked(item_id, start, end, now)->bool",
+      "kind": "interface"
+    },
+    {
+      "id": "core.create_booking",
+      "interface": "_create_booking(member_id, item_id, start, end, now, auto=False)->str; ids B1, B2, ...; emits BOOKED",
+      "kind": "interface"
+    },
+    {
+      "id": "core.return_pipeline",
+      "interface": "return steps: RETURNED status -> _compute_charges(b, now, target_branch) -> _settle_deposit(b) -> debt += charges, emit RETURNED -> _after_return_maintenance(item, now) -> _move_item_branch(item, target) -> _process_waitlist(item_id, now)",
+      "kind": "flow"
+    },
+    {
+      "id": "core.tier_hook",
+      "interface": "_current_tier(member_id, now)->str; _record_payment(member_id, at, amount)",
+      "kind": "interface"
+    },
+    {
+      "id": "r1.seasonal",
+      "interface": "rental line = round2(sum of day rates * 1.2 on days starting in Nov/Dec/Jan)",
+      "kind": "rule"
+    },
+    {
+      "id": "r2.deposits",
+      "interface": "_hold_deposit(booking, now); _settle_deposit(booking)->Decimal",
+      "kind": "interface"
+    },
+    {
+      "id": "r3.late_fees",
+      "interface": "rental/fees.py late_days(lateness)->int; late_fee(days)->Decimal; service _late_fee_charge(booking, now); _compute_charges adds 'late_fee'",
+      "kind": "module"
+    },
+    {
+      "id": "r4.refunds",
+      "interface": "_refund_for(booking, now)->Decimal (100% >=72h, 50% >=24h, else 0)",
+      "kind": "interface"
+    },
+    {
+      "id": "r5.limits",
+      "interface": "TIER_LIMITS; _limit_for(tier); _active_count(member_id); _check_limit(member, now) -> LIMIT_EXCEEDED; _can_book_more(member_id, now)->bool",
+      "kind": "interface"
+    },
+    {
+      "id": "r6.payments_ledger",
+      "interface": "self._payments: list[Payment(member_id, at, amount)]; _record_payment; _payments_sum(member_id, lo, hi, lo_inclusive, hi_inclusive)->Decimal",
+      "kind": "data"
+    },
+    {
+      "id": "r6.tiers",
+      "interface": "_earned_tier(total)->str; _current_tier(member_id, now) over (now-120d, now], max with base tier",
+      "kind": "interface"
+    },
+    {
+      "id": "r7.debt_limit",
+      "interface": "DEBT_LIMIT=50.00; _debt_ok(member_id)->bool; _check_debt(member) -> DEBT_LIMIT",
+      "kind": "interface"
+    },
+    {
+      "id": "r8.reschedule",
+      "interface": "reschedule(booking_id, new_start, new_end)->Decimal delta; errors NOT_FOUND, INVALID_STATE, INVALID_PERIOD, ITEM_UNAVAILABLE; emits RESCHEDULED",
+      "kind": "interface"
+    },
+    {
+      "id": "r9.buffer",
+      "interface": "BUFFER=1h added after occupied ends and after the candidate end in _is_available",
+      "kind": "rule"
+    },
+    {
+      "id": "r15.branches",
+      "interface": "BRANCHES; branch_id kw on add_item/add_member; _same_branch(member_id, item_id)->bool; _check_branch -> WRONG_BRANCH; item_branch(item_id)->str",
+      "kind": "interface"
+    },
+    {
+      "id": "r16.branch_return",
+      "interface": "return_item branch_id validation (NOT_FOUND); 'branch_fee' 10.00 in _compute_charges; _move_item_branch(item, target)",
+      "kind": "interface"
+    },
+    {
+      "id": "r10.waitlist",
+      "interface": "join_waitlist(member_id, item_id, start, end)->int; self._waitlists; _process_waitlist(item_id, now) emits BOOKED(auto) + NOTIFICATION",
+      "kind": "module"
+    },
+    {
+      "id": "r11.maintenance",
+      "interface": "_after_return_maintenance(item, now) emits MAINTENANCE_STARTED + CANCELLED(maintenance); _is_blocked maintenance window; item_status MAINTENANCE",
+      "kind": "module"
+    },
+    {
+      "id": "r12.invoices",
+      "interface": "invoice(booking_id)->Invoice(lines=[InvoiceLine(kind, amount)], total)",
+      "kind": "interface"
+    },
+    {
+      "id": "r13.reports",
+      "interface": "report(kind, (from_, to)) dispatcher; 'utilization' -> dict item_id -> Decimal 4 dp",
+      "kind": "interface"
+    },
+    {
+      "id": "r14.top_members",
+      "interface": "report('top_members', (from_, to)) -> list[(member_id, Decimal)] top 3",
+      "kind": "interface"
+    },
+    {
+      "id": "G1",
+      "interface": "Global rule 1: exact events per successful mutating call, none on failure or read-only calls, seq contiguous from 1",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "G2",
+      "interface": "Global rule 2: all money 2-dp Decimal half-even, round once per line, totals are sums of rounded lines",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "G3",
+      "interface": "Global rule 3: DomainError leaves state, counters, ledger, queues and events unchanged",
+      "kind": "crosscutting"
+    }
+  ],
+  "subtask_nodes": {
+    "s4_1": [
+      "G1",
+      "G2",
+      "G3",
+      "api.booking",
+      "api.cancel",
+      "api.debt",
+      "api.events",
+      "api.pickup",
+      "api.registry",
+      "api.return",
+      "api.status",
+      "core.availability",
+      "core.create_booking",
+      "core.event_log",
+      "core.return_pipeline",
+      "core.tier_hook",
+      "core.transaction",
+      "core.validate_booking",
+      "mod.errors",
+      "mod.models",
+      "mod.money",
+      "mod.pricing",
+      "mod.service",
+      "pkg.rental",
+      "r1.seasonal",
+      "r2.deposits",
+      "r3.late_fees",
+      "r7.debt_limit"
+    ],
+    "s4_2": [
+      "r4.refunds",
+      "r5.limits",
+      "r6.payments_ledger",
+      "r6.tiers",
+      "r9.buffer"
+    ],
+    "s4_3": [
+      "r12.invoices",
+      "r15.branches",
+      "r16.branch_return",
+      "r8.reschedule"
+    ],
+    "s4_4": [
+      "r10.waitlist",
+      "r11.maintenance",
+      "r13.reports",
+      "r14.top_members"
+    ]
+  }
+}

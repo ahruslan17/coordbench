@@ -1,0 +1,41 @@
+{
+  "coupling": {
+    "s4_1|s4_2": 18,
+    "s4_1|s4_3": 16,
+    "s4_1|s4_4": 19,
+    "s4_2|s4_3": 4,
+    "s4_2|s4_4": 12,
+    "s4_3|s4_4": 5
+  },
+  "fallback": true,
+  "groups": {
+    "s4_1": [
+      "s01-core-seasonal",
+      "s02-deposits",
+      "s03-late-fees",
+      "s07-debt-limit"
+    ],
+    "s4_2": [
+      "s04-cancel-refunds",
+      "s05-limits",
+      "s06-tiers",
+      "s09-buffer"
+    ],
+    "s4_3": [
+      "s08-reschedule",
+      "s10-branches",
+      "s11-branch-return",
+      "s14-invoices"
+    ],
+    "s4_4": [
+      "s12-waitlist",
+      "s13-maintenance",
+      "s15-utilization",
+      "s16-top-members"
+    ]
+  },
+  "k": 4,
+  "level": "s4",
+  "s": 4,
+  "source_sha256": "c761d7006b0fd71e91930084a3392c96f81f689145200bd4d6c94c7cf710febf"
+}

@@ -1,0 +1,580 @@
+{
+  "edges": [
+    {
+      "from": "pkg.init",
+      "kind": "exports",
+      "to": "api.Pipeline"
+    },
+    {
+      "from": "pkg.init",
+      "kind": "exports",
+      "to": "mod.model"
+    },
+    {
+      "from": "api.Pipeline",
+      "kind": "implemented_by",
+      "to": "mod.engine"
+    },
+    {
+      "from": "mod.engine",
+      "kind": "uses",
+      "to": "mod.model"
+    },
+    {
+      "from": "mod.engine",
+      "kind": "uses",
+      "to": "mod.registry"
+    },
+    {
+      "from": "mod.engine",
+      "kind": "uses",
+      "to": "mod.readers"
+    },
+    {
+      "from": "mod.engine",
+      "kind": "uses",
+      "to": "mod.quality"
+    },
+    {
+      "from": "mod.engine",
+      "kind": "uses",
+      "to": "fn.reject_threshold"
+    },
+    {
+      "from": "mod.engine",
+      "kind": "uses",
+      "to": "fn.topo_order"
+    },
+    {
+      "from": "mod.readers",
+      "kind": "uses",
+      "to": "mod.values"
+    },
+    {
+      "from": "mod.readers",
+      "kind": "contains",
+      "to": "fn.glob"
+    },
+    {
+      "from": "mod.readers",
+      "kind": "contains",
+      "to": "fn.allowed"
+    },
+    {
+      "from": "mod.readers",
+      "kind": "contains",
+      "to": "fn.incremental"
+    },
+    {
+      "from": "mod.conditions",
+      "kind": "uses",
+      "to": "mod.values"
+    },
+    {
+      "from": "op.read_csv",
+      "kind": "uses",
+      "to": "mod.readers"
+    },
+    {
+      "from": "op.read_csv",
+      "kind": "uses",
+      "to": "mod.csvio"
+    },
+    {
+      "from": "op.read_csv",
+      "kind": "uses",
+      "to": "fn.schema_evolution"
+    },
+    {
+      "from": "op.read_jsonl",
+      "kind": "uses",
+      "to": "mod.readers"
+    },
+    {
+      "from": "op.read_jsonl",
+      "kind": "uses",
+      "to": "fn.schema_evolution"
+    },
+    {
+      "from": "op.read_fixed",
+      "kind": "uses",
+      "to": "mod.readers"
+    },
+    {
+      "from": "op.filter",
+      "kind": "uses",
+      "to": "mod.conditions"
+    },
+    {
+      "from": "op.write_csv",
+      "kind": "uses",
+      "to": "mod.csvio"
+    },
+    {
+      "from": "op.write_csv",
+      "kind": "uses",
+      "to": "mod.values"
+    },
+    {
+      "from": "op.group",
+      "kind": "uses",
+      "to": "mod.values"
+    },
+    {
+      "from": "op.join",
+      "kind": "reads_stream",
+      "to": "mod.engine"
+    },
+    {
+      "from": "op.scd2",
+      "kind": "reads_stream",
+      "to": "mod.engine"
+    },
+    {
+      "from": "op.read_csv",
+      "kind": "registers",
+      "to": "mod.registry"
+    },
+    {
+      "from": "op.select",
+      "kind": "registers",
+      "to": "mod.registry"
+    },
+    {
+      "from": "op.filter",
+      "kind": "registers",
+      "to": "mod.registry"
+    },
+    {
+      "from": "op.write_csv",
+      "kind": "registers",
+      "to": "mod.registry"
+    },
+    {
+      "from": "op.read_jsonl",
+      "kind": "registers",
+      "to": "mod.registry"
+    },
+    {
+      "from": "op.read_fixed",
+      "kind": "registers",
+      "to": "mod.registry"
+    },
+    {
+      "from": "op.group",
+      "kind": "registers",
+      "to": "mod.registry"
+    },
+    {
+      "from": "op.join",
+      "kind": "registers",
+      "to": "mod.registry"
+    },
+    {
+      "from": "op.bucket",
+      "kind": "registers",
+      "to": "mod.registry"
+    },
+    {
+      "from": "op.scd2",
+      "kind": "registers",
+      "to": "mod.registry"
+    },
+    {
+      "from": "op.normalize",
+      "kind": "registers",
+      "to": "mod.registry"
+    },
+    {
+      "from": "op.split",
+      "kind": "registers",
+      "to": "mod.registry"
+    },
+    {
+      "from": "op.explode",
+      "kind": "registers",
+      "to": "mod.registry"
+    },
+    {
+      "from": "fn.topo_order",
+      "kind": "resolves_refs",
+      "to": "op.join"
+    },
+    {
+      "from": "fn.topo_order",
+      "kind": "resolves_refs",
+      "to": "op.scd2"
+    },
+    {
+      "from": "data.inputs",
+      "kind": "data_flow",
+      "to": "op.read_csv"
+    },
+    {
+      "from": "data.inputs",
+      "kind": "data_flow",
+      "to": "op.read_jsonl"
+    },
+    {
+      "from": "data.inputs",
+      "kind": "data_flow",
+      "to": "op.read_fixed"
+    },
+    {
+      "from": "op.write_csv",
+      "kind": "data_flow",
+      "to": "data.outputs"
+    },
+    {
+      "from": "data.state",
+      "kind": "data_flow",
+      "to": "fn.incremental"
+    },
+    {
+      "from": "fn.incremental",
+      "kind": "data_flow",
+      "to": "data.state"
+    },
+    {
+      "from": "fn.reject_threshold",
+      "kind": "blocks_commit",
+      "to": "data.state"
+    },
+    {
+      "from": "G1",
+      "kind": "applies_to",
+      "to": "mod.values"
+    },
+    {
+      "from": "G1",
+      "kind": "applies_to",
+      "to": "op.bucket"
+    },
+    {
+      "from": "G1",
+      "kind": "applies_to",
+      "to": "op.scd2"
+    },
+    {
+      "from": "G1",
+      "kind": "applies_to",
+      "to": "fn.incremental"
+    },
+    {
+      "from": "G1",
+      "kind": "applies_to",
+      "to": "op.write_csv"
+    },
+    {
+      "from": "G2",
+      "kind": "applies_to",
+      "to": "fn.glob"
+    },
+    {
+      "from": "G2",
+      "kind": "applies_to",
+      "to": "op.group"
+    },
+    {
+      "from": "G2",
+      "kind": "applies_to",
+      "to": "op.join"
+    },
+    {
+      "from": "G2",
+      "kind": "applies_to",
+      "to": "op.scd2"
+    },
+    {
+      "from": "G2",
+      "kind": "applies_to",
+      "to": "fn.topo_order"
+    },
+    {
+      "from": "G2",
+      "kind": "applies_to",
+      "to": "mod.quality"
+    },
+    {
+      "from": "G3",
+      "kind": "applies_to",
+      "to": "mod.engine"
+    },
+    {
+      "from": "G3",
+      "kind": "applies_to",
+      "to": "op.join"
+    },
+    {
+      "from": "G3",
+      "kind": "applies_to",
+      "to": "op.explode"
+    },
+    {
+      "from": "G3",
+      "kind": "applies_to",
+      "to": "op.group"
+    },
+    {
+      "from": "G3",
+      "kind": "applies_to",
+      "to": "fn.incremental"
+    },
+    {
+      "from": "rule.C-REJECT",
+      "kind": "applies_to",
+      "to": "mod.readers"
+    },
+    {
+      "from": "rule.C-REJECT",
+      "kind": "applies_to",
+      "to": "mod.quality"
+    },
+    {
+      "from": "rule.C-NULL",
+      "kind": "applies_to",
+      "to": "mod.values"
+    },
+    {
+      "from": "rule.C-NULL",
+      "kind": "applies_to",
+      "to": "mod.conditions"
+    },
+    {
+      "from": "rule.C-CLOCK",
+      "kind": "applies_to",
+      "to": "op.scd2"
+    },
+    {
+      "from": "rule.C-CLOCK",
+      "kind": "applies_to",
+      "to": "mod.engine"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "pkg.init",
+      "interface": "freightflow/__init__.py: exports Pipeline, PipelineError, Issue, Reject, StepReport, PlanStep, RunResult",
+      "kind": "module"
+    },
+    {
+      "id": "api.Pipeline",
+      "interface": "Pipeline(definition: dict, clock, state=None); validate() -> list[Issue]; run(inputs: dict[str, str|bytes]) -> RunResult",
+      "kind": "public_interface"
+    },
+    {
+      "id": "mod.model",
+      "interface": "freightflow/model.py: Issue(code, step, message); Reject(step, source, line, code, detail); StepReport(step, rows_in, rows_out, rows_used, filtered, rejected); PlanStep(id, op, inputs); RunResult(outputs, rejects, report, quality, quality_total); PipelineError(issues, result=None)",
+      "kind": "module"
+    },
+    {
+      "id": "mod.values",
+      "interface": "freightflow/values.py: TYPES; BadValue(ValueError); parse_value(type, text); parse_timestamp(text) -> UTC datetime; format_value(type, value) -> str; sort_key(value); parse_literal(type, literal)",
+      "kind": "module"
+    },
+    {
+      "id": "mod.csvio",
+      "interface": "freightflow/csvio.py: parse_csv(text, delimiter=',') -> list[(line, fields|None)]; format_csv_line(fields, delimiter=',', quote_all=False) -> str",
+      "kind": "module"
+    },
+    {
+      "id": "mod.conditions",
+      "interface": "freightflow/conditions.py: check_condition(cond, schema) -> list[(code, msg)]; eval_condition(cond, values) -> bool",
+      "kind": "module"
+    },
+    {
+      "id": "mod.registry",
+      "interface": "freightflow/registry.py: OpSpec(name, required, optional, is_reader, check, execute, refs); OPS; register(spec)",
+      "kind": "module"
+    },
+    {
+      "id": "mod.engine",
+      "interface": "freightflow/engine.py: Row(values, source, line); Stream(schema, rows); StepResult(stream, rows_in, rows_used, filtered, rejects, outputs); RunContext(inputs, now, state, pending_state, input_stream(step), stream(id)); Pipeline; _check_refs; _commit_state; _OP_MODULES",
+      "kind": "module"
+    },
+    {
+      "id": "mod.readers",
+      "interface": "freightflow/readers.py: resolve_paths(pattern, inputs) -> list[str]; normalize_schema(schema) -> (dict[col, ColumnSpec], issues); ColumnSpec(type, allowed, ignore_case); convert_value(col, spec, raw); RowReject(code, detail); finish_reader(rctx, step, schema, rows, rejects, rows_in) -> StepResult; READER_PARAMS",
+      "kind": "module"
+    },
+    {
+      "id": "op.read_csv",
+      "interface": "read_csv(path, schema, defaults?, on_extra?, incremental?) in freightflow/ops_core.py",
+      "kind": "step_op"
+    },
+    {
+      "id": "op.select",
+      "interface": "select(columns, rename?) in freightflow/ops_core.py",
+      "kind": "step_op"
+    },
+    {
+      "id": "op.filter",
+      "interface": "filter(where) in freightflow/ops_core.py",
+      "kind": "step_op"
+    },
+    {
+      "id": "op.write_csv",
+      "interface": "write_csv(path, columns?, delimiter?, quoting?, decimal_sep?, date_format?, null?); render_csv(stream, step) -> str in freightflow/ops_core.py",
+      "kind": "step_op"
+    },
+    {
+      "id": "op.read_jsonl",
+      "interface": "read_jsonl(path, schema, defaults?, on_extra?, incremental?) in freightflow/ops_jsonl.py",
+      "kind": "step_op"
+    },
+    {
+      "id": "op.read_fixed",
+      "interface": "read_fixed(path, fields=[{name,start,width,type}], incremental?) in freightflow/ops_fixed.py",
+      "kind": "step_op"
+    },
+    {
+      "id": "fn.glob",
+      "interface": "readers.resolve_paths with '*' glob, ascending code-point order",
+      "kind": "function"
+    },
+    {
+      "id": "fn.schema_evolution",
+      "interface": "read_csv _map_header / read_jsonl absent-key handling: defaults, on_extra -> EXTRA_COLUMN",
+      "kind": "function"
+    },
+    {
+      "id": "fn.allowed",
+      "interface": "readers.normalize_schema / convert_value: {'type':'str','allowed':[...],'ignore_case':bool} -> NOT_ALLOWED",
+      "kind": "function"
+    },
+    {
+      "id": "op.group",
+      "interface": "group(by, aggs) in freightflow/ops_group.py",
+      "kind": "step_op"
+    },
+    {
+      "id": "op.join",
+      "interface": "join(right, on, how, suffix?) in freightflow/ops_join.py; refs -> [right]",
+      "kind": "step_op"
+    },
+    {
+      "id": "op.bucket",
+      "interface": "bucket(ts, size) in freightflow/ops_bucket.py; appends bucket_start: timestamp",
+      "kind": "step_op"
+    },
+    {
+      "id": "op.scd2",
+      "interface": "scd2(key, tracked, current) in freightflow/ops_scd2.py; refs -> [current]",
+      "kind": "step_op"
+    },
+    {
+      "id": "op.normalize",
+      "interface": "normalize(columns) in freightflow/ops_normalize.py",
+      "kind": "step_op"
+    },
+    {
+      "id": "op.split",
+      "interface": "split(column, sep, into) in freightflow/ops_split.py",
+      "kind": "step_op"
+    },
+    {
+      "id": "op.explode",
+      "interface": "explode(column, sep) in freightflow/ops_split.py",
+      "kind": "step_op"
+    },
+    {
+      "id": "fn.reject_threshold",
+      "interface": "engine: max_reject_ratio check -> PipelineError(TOO_MANY_REJECTS, result=RunResult)",
+      "kind": "function"
+    },
+    {
+      "id": "mod.quality",
+      "interface": "freightflow/quality.py: build_quality(report, rejects) -> (quality, quality_total)",
+      "kind": "module"
+    },
+    {
+      "id": "fn.incremental",
+      "interface": "readers.finish_reader incremental filter; state key 'freightflow.watermark.<step id>' via rctx.pending_state",
+      "kind": "function"
+    },
+    {
+      "id": "fn.topo_order",
+      "interface": "engine: _check_refs with forward references, topological order (min list index first), CYCLE issues",
+      "kind": "function"
+    },
+    {
+      "id": "data.state",
+      "interface": "dict-like state store passed to Pipeline; updated only after a successful run",
+      "kind": "data"
+    },
+    {
+      "id": "data.inputs",
+      "interface": "dict path -> str|bytes given to run()",
+      "kind": "data"
+    },
+    {
+      "id": "data.outputs",
+      "interface": "RunResult.outputs dict path -> str",
+      "kind": "data"
+    },
+    {
+      "id": "G1",
+      "interface": "(alias rule.G1-TIME in contracts) Global rule 1: timestamps to UTC on read; offset-less in America/New_York (ambiguous -> first, nonexistent -> BAD_VALUE); written YYYY-MM-DDTHH:MM:SSZ",
+      "kind": "crosscutting_rule"
+    },
+    {
+      "id": "G2",
+      "interface": "(alias rule.G2-ORDER in contracts) Global rule 2: deterministic output; stable sorts; groups ascending nulls last; joins left order then right order; no hash order",
+      "kind": "crosscutting_rule"
+    },
+    {
+      "id": "G3",
+      "interface": "(alias rule.G3-RECON in contracts) Global rule 3: rows_in = rows_used + filtered + rejected per step; every input line accounted for",
+      "kind": "crosscutting_rule"
+    },
+    {
+      "id": "rule.C-REJECT",
+      "interface": "Bad data never raises: one Reject per bad row (step, source, line, code, detail with column name)",
+      "kind": "crosscutting_rule"
+    },
+    {
+      "id": "rule.C-NULL",
+      "interface": "Empty field is null for every type; comparisons with null are false; null written as empty (or write_csv null option)",
+      "kind": "crosscutting_rule"
+    },
+    {
+      "id": "rule.C-CLOCK",
+      "interface": "Time only from the injected clock (clock.now(), read once per run)",
+      "kind": "crosscutting_rule"
+    }
+  ],
+  "subtask_nodes": {
+    "all_1": [
+      "api.Pipeline",
+      "data.state",
+      "fn.allowed",
+      "fn.glob",
+      "fn.incremental",
+      "fn.reject_threshold",
+      "fn.schema_evolution",
+      "fn.topo_order",
+      "mod.conditions",
+      "mod.csvio",
+      "mod.engine",
+      "mod.model",
+      "mod.quality",
+      "mod.readers",
+      "mod.registry",
+      "mod.values",
+      "op.bucket",
+      "op.explode",
+      "op.filter",
+      "op.group",
+      "op.join",
+      "op.normalize",
+      "op.read_csv",
+      "op.read_fixed",
+      "op.read_jsonl",
+      "op.scd2",
+      "op.select",
+      "op.split",
+      "op.write_csv",
+      "pkg.init"
+    ]
+  }
+}

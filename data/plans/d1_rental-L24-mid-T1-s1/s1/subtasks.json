@@ -1,0 +1,170 @@
+[
+  {
+    "id": "S01",
+    "title": "Core service skeleton, data model, events, ledger, pricing pipeline + seasonal rates (Req 1)",
+    "text": "Build the foundation of the package `rental` (Python 3.11+, stdlib only, importable as `import rental` from the repo root; keep `DomainError(code, message='')` with attribute `code` in rental/__init__.py) and implement Requirement 1 (seasonal rates). Read spec.md sections 'General conventions', 'Categories and rates', 'Core entities', 'Booking rules', 'Pricing', 'Events', 'Global rules'. Later subtasks plug into the hook methods listed below, so create every hook with exactly the given name and the given neutral default.\n\nFILES\n- rental/money.py: `to_money(value) -> Decimal` (accepts Decimal, str or int, returns the unrounded Decimal; anything else, unparseable, NaN or infinite -> DomainError('INVALID_ARGUMENT')); `q2(x: Decimal) -> Decimal` = x.quantize(Decimal('0.01'), ROUND_HALF_EVEN); `ZERO = Decimal('0.00')`.\n- rental/pricing.py: `DAY_RATES = {'camera': Decimal('47.45'), 'lens': Decimal('30.35'), 'drone': Decimal('26.90')}`; `DEPOSITS = {'camera': Decimal('80.00'), 'lens': Decimal('375.00'), 'drone': Decimal('55.00')}`; `HIGH_SEASON_MONTHS = {1, 2, 3}`; `SEASON_FACTOR = Decimal('1.3')`; `rental_day_starts(start, end) -> list[datetime]` (n = ceil((end-start)/24h) days, day i starts at start + i*24h); `day_rate(category, day_start) -> Decimal` (unrounded: category rate, times 1.3 when day_start.month is in HIGH_SEASON_MONTHS (UTC)); `price_lines(category, start, end, tier, promo_code=None) -> list[tuple[str, Decimal]]` returning the price lines in the order rental, weekend_surcharge, duration_discount, tier_discount, each computed from unrounded values and rounded once with q2, lines whose rounded amount is 0 omitted. In this subtask only the `rental` line exists (sum of day_rate over rental days); structure the function so later subtasks add the other lines computed from an unrounded running `gross` value. `price_total(lines) -> Decimal` = max(ZERO, sum of line amounts) quantized to 2 places. promo_code is accepted and ignored (the spec defines no promo codes).\n- rental/model.py: dataclasses Item(item_id, category, value, branch_id='airport', returns_since_maintenance=0, maintenance_until=None), Member(member_id, name, base_tier, branch_id='airport', debt=ZERO, notification_kinds={'waitlist'}, suspended_until=None, late_returns=[]), Booking(booking_id, member_id, item_id, start, end, status, price, lines, created_at, deposit=ZERO, picked_up_at=None, returned_at=None, charges={} ), Event(seq, type, at, data), Settlement(booking_id, charges, deposit_refund, debt_added), MemberStatus(member_id, tier, active_bookings, debt, suspended_until), InvoiceLine(kind, amount), Invoice(lines, total), LedgerEntry(member_id, category, kind, amount, at, booking_id) where kind is one of 'price' (+), 'refund' (-, stored negative), 'charge' (+), 'debt_payment' (+). Use field(default_factory=...) for mutable defaults.\n- rental/service.py: class RentalService(clock). rental/__init__.py exports RentalService, DomainError and the result types.\n\nPUBLIC API (this subtask): add_item(item_id, category, value, branch_id='airport'), add_member(member_id, name, tier='BRONZE', branch_id='airport'), book(member_id, item_id, start, end, promo_code=None) -> 'B<n>', quote(...same args) -> Decimal, booking(booking_id), cancel(booking_id) -> Decimal, pick_up(booking_id), return_item(booking_id, branch_id=None) -> Settlement, pay_debt(member_id, amount) -> Decimal, member_status(member_id), item_status(item_id), events(since_seq=0), report(kind, arg). Validation codes exactly as in spec: add_item DUPLICATE_ID then INVALID_ARGUMENT (unknown category or value <= 0); add_member DUPLICATE_ID then INVALID_ARGUMENT (tier not BRONZE/SILVER/GOLD). branch_id: store it on Item/Member (branch validation comes in a later subtask). booking(booking_id) returns the stored Booking instance (attributes booking_id, member_id, item_id, start, end, status, price; unknown id -> NOT_FOUND); booking ids 'B1','B2',... in creation order, a counter consumed only by successfully created bookings (quote never consumes one). cancel: NOT_FOUND, then INVALID_STATE unless BOOKED; sets CANCELLED, refund = self._cancellation_refund(b, now), ledger 'refund' entry of -refund, event CANCELLED {booking_id, refund, reason: 'member'}, then self._process_waitlist(item_id, now); returns refund. pick_up: NOT_FOUND; INVALID_STATE unless BOOKED and start <= now < end; ITEM_UNAVAILABLE if self._item_blocked_now(item_id, now); sets PICKED_UP, picked_up_at=now, b.deposit = self._deposit_for(b); event PICKED_UP {booking_id}. return_item: NOT_FOUND; branch argument check via self._validate_return_branch(branch_id) (default no-op); INVALID_STATE unless PICKED_UP; then the fixed 8-step pipeline: (1) status RETURNED, returned_at=now; (2) charges = self._compute_charges(b, now, branch_id) -> dict kind->Decimal (default {}), keep only non-zero, store on b.charges, ledger 'charge' entries; (3) deposit_refund, debt_added = self._settle(b, charges) (default: deposit_refund = q2(b.deposit), debt_added = ZERO); (4) member.debt += debt_added; emit RETURNED {booking_id, charges, deposit_refund, debt_added}; (5) self._after_return_suspension(member, b, now); (6) self._after_return_maintenance(item, b, now); (7) self._after_return_branch(item, b, branch_id); (8) self._process_waitlist(item_id, now). pay_debt: NOT_FOUND; INVALID_ARGUMENT unless 0 < amount <= debt; ledger 'debt_payment'; event DEBT_PAID {member_id, amount}; returns remaining debt (q2). member_status: tier = self._tier(member_id, now); active_bookings = count of BOOKED/PICKED_UP; debt; suspended_until = self._suspended_until(member_id, now) (default None). item_status: NOT_FOUND; 'MAINTENANCE' if self._in_maintenance(item_id, now) (default False), else 'RENTED' if any booking of the item is PICKED_UP, else 'AVAILABLE'. report(kind, arg): dispatch through a dict self._reports kind -> callable(arg); unknown kind -> INVALID_ARGUMENT; empty in this subtask.\n\nBOOK CHECKS: implement `self._check_bookable(member_id, item_id, start, end, now, extra_active=0)` raising in exactly this order: (0) naive datetime -> INVALID_ARGUMENT; (1) unknown member or item -> NOT_FOUND; (2) end <= start or start < now -> INVALID_PERIOD; (3) not self._branch_ok(member, item) -> WRONG_BRANCH (default True); (4) self._is_suspended(member_id, now) -> MEMBER_SUSPENDED (default False); (5) limit = self._booking_limit(tier) (default None = unlimited), active + extra_active >= limit -> LIMIT_EXCEEDED; (6) not self._is_available(item_id, start, end, now) -> ITEM_UNAVAILABLE. book and quote both call it; quote returns the price without any state change or event. `self._is_available(item_id, start, end, now)`: False if [start,end) overlaps the occupied interval of any active booking of the item (via self._occupied_interval(b, now) -> (lo, hi or None for +inf): BOOKED -> [start, end); PICKED_UP -> [start, end) while now < end, [start, +inf) when now >= end), or if self._item_blocked(item_id, start, end) (default False). `self._create_booking(member_id, item_id, start, end, now, auto=False, tier=None) -> str`: tier = tier or self._tier(member_id, now) evaluated before the new charge; lines = price_lines(category, start, end, tier); price = price_total(lines); store Booking; ledger 'price' entry; emit BOOKED {booking_id, member_id, item_id, price, auto}. Default hooks: `_tier` returns the base tier; `_cancellation_refund` returns q2(price) (a later subtask implements the notice policy); `_deposit_for` returns ZERO.\n\nCROSS-CUTTING RULES (spec 'Global rules'): G1 audit log: `self._emit(type, data, at)` appends Event(seq, type, at, data) with seq = previous + 1 starting at 1; `at` is the clock time; a call that raises records nothing (do all checks before any mutation); read-only calls never emit. G2 money: every returned amount is a Decimal with exponent -2 produced by q2, lines rounded once from unrounded values, totals are sums of rounded lines. G3 time: `self._now()` calls clock.now() on every public call (never cache); every datetime argument must be timezone-aware (else INVALID_ARGUMENT); all intervals half-open. events(since_seq=0) returns events with seq > since_seq in order.\n\nREQUIREMENT 1 (seasonal rates): a rental day is high season if its starting instant (UTC) is in January, February or March; its day rate is the category rate x 1.3. Examples: BRONZE camera 2036-01-01 09:00 -> 2036-01-03 09:00 costs 123.37; 2035-12-31 09:00 -> 2036-01-01 09:00 costs 47.45 (not seasonal). The weekend surcharge (next subtask) will use day_rate(), i.e. the seasonal rate.",
+    "requirements": [1],
+    "depends_on": []
+  },
+  {
+    "id": "S02",
+    "title": "Weekend surcharge price line (Req 2)",
+    "text": "Implement Requirement 2 in rental/pricing.py `price_lines`. A rental day whose starting instant falls on Saturday or Sunday (UTC, weekday() in {5, 6}) costs an extra 25% of its day rate as returned by `day_rate()` (the seasonal rate on high-season days). The sum of the extras (unrounded) is the `weekend_surcharge` line, rounded once with q2, placed right after `rental`, omitted when 0. Keep an unrounded running value `gross = rental_unrounded + weekend_unrounded`; all discount lines added later are computed from this unrounded gross (surcharge before any discount). Never round a per-day value. Examples (BRONZE, camera): 2036-01-19 09:00 -> 2036-01-20 09:00: weekend_surcharge 15.42, price 77.10; 2036-01-19 09:00 -> 2036-01-21 09:00: weekend_surcharge 30.84, price 154.21. Cross-cutting: G2 money (one rounding per line, Decimal exponent -2).",
+    "requirements": [2],
+    "depends_on": ["S01"]
+  },
+  {
+    "id": "S03",
+    "title": "Duration discount price line (Req 3)",
+    "text": "Implement Requirement 3 in rental/pricing.py `price_lines`. Let n = number of rental days. Discount percentage: n >= 21 -> 25%, n >= 8 -> 15%, n >= 3 -> 7.5%, else 0 (only the highest step). `duration_discount` = -(gross * pct) where gross is the unrounded rental + weekend_surcharge; rounded once with q2; appended after weekend_surcharge; omitted when 0. Keep the unrounded value `after_duration = gross - gross * pct` for the tier discount (next subtask). Examples (BRONZE camera): 2036-02-02 09:00 -> 02-04 09:00 (2 days) price 154.21; -> 02-05 09:00 (3 days) price 199.71; -> 02-10 09:00 (8 days) price 458.78. Cross-cutting: G2 money.",
+    "requirements": [3],
+    "depends_on": ["S02"]
+  },
+  {
+    "id": "S04",
+    "title": "Tier discount price line (Req 4)",
+    "text": "Implement Requirement 4. In rental/pricing.py add `TIER_DISCOUNT = {'BRONZE': Decimal('0'), 'SILVER': Decimal('0.05'), 'GOLD': Decimal('0.08')}` and the `tier_discount` line = -(after_duration * pct) where after_duration is the unrounded amount after the duration discount; rounded once with q2; appended last; omitted when 0. The `tier` argument of price_lines is the member's tier at the moment the booking is created or the quote is made: RentalService._create_booking and quote pass self._tier(member_id, now) evaluated BEFORE the new booking's own price is charged (do not cache it across calls). Examples (camera, 2036-01-25 09:00 -> 2036-01-27 09:00): SILVER price 131.85, GOLD price 127.69. Invoice example for later reference: SILVER camera 2036-01-14 09:00 -> 2036-01-22 09:00 lines rental 493.48, weekend_surcharge 30.84, duration_discount -78.65, tier_discount -22.28. Cross-cutting: G2 money, G3 time (tier evaluated at the current clock time).",
+    "requirements": [4],
+    "depends_on": ["S03"]
+  },
+  {
+    "id": "S05",
+    "title": "Deposits held at pick-up and refunded at return (Req 5)",
+    "text": "Implement Requirement 5 in rental/service.py. Override hook `_deposit_for(booking) -> Decimal` to return pricing.DEPOSITS[item.category] (camera 80.00, lens 375.00, drone 55.00); pick_up stores it on booking.deposit at pick-up time. At return the default `_settle` gives deposit_refund = q2(booking.deposit) (charges will be covered by the deposit in a later subtask, Req 17). A cancelled booking never had a deposit (deposit stays 0.00). The deposit is NOT revenue and NOT a payment: never write it to the ledger, never put it on an invoice. Examples: BRONZE camera picked up 2036-02-13 09:00, returned 2036-02-14 09:00 -> deposit_refund 80.00, debt_added 0.00; lens 2036-02-14 -> 02-15 -> deposit_refund 375.00. Cross-cutting: G2 money (Decimal exponent -2 in the Settlement).",
+    "requirements": [5],
+    "depends_on": ["S01"]
+  },
+  {
+    "id": "S06",
+    "title": "Grace period, late-day counting and overdue predicate (Req 7)",
+    "text": "Implement Requirement 7 in rental/service.py as reusable helpers. `GRACE = {'BRONZE': timedelta(hours=1), 'SILVER': timedelta(hours=4), 'GOLD': timedelta(hours=8)}`. `_grace(member_id, now) -> timedelta` uses the member's current tier self._tier(member_id, now). `_late_days(booking, returned_at) -> int`: grace is that of the member's tier at return time; lateness = returned_at - (end + grace); if lateness <= 0 -> 0 else ceil(lateness / 24h) (a return at end + grace is not late; end + grace + 1 minute is 1 late day). Record on the booking `late_days` (int) when it is returned (set it in step 2 of return_item before charges are computed, or compute it inside _compute_charges and store it). `_is_late_return(booking) -> bool` = late_days > 0; a return within the grace period does not count as a late return (used by suspensions, Req 11). `_is_overdue(booking, now) -> bool` = status PICKED_UP and end + _grace(member, now) < now (strict; used by the overdue report, Req 21). Do not add charges here (late fee amounts are the next subtask). Examples: SILVER booking ending 2036-03-04 09:00 returned at 13:00 -> 0 late days; at 13:01 -> 1 late day. Cross-cutting: G3 time (half-open boundaries, current tier, no cached now).",
+    "requirements": [7],
+    "depends_on": ["S01"]
+  },
+  {
+    "id": "S07",
+    "title": "Late fee charge with marginal brackets (Req 6)",
+    "text": "Implement Requirement 6. Add a pure function `late_fee(days: int) -> Decimal` in rental/pricing.py: marginal brackets like tax brackets: days 1-2 cost 10.50 each, days 3-7 cost 18.50 each, every day after day 7 costs 22.50; returns q2 of the total (0.00 for 0 days). In RentalService._compute_charges (return step 2) add charge 'late_fee' = late_fee(self._late_days(booking, now)) when non-zero; Settlement.charges contains only non-zero charges; the charge is also written to the ledger as kind 'charge' at the return time (revenue). Examples (BRONZE camera, end 2036-02-23 09:00, grace 1 h): return 2036-02-24 10:01 (2 late days) -> 21.00; 2036-02-25 10:01 (3) -> 39.50; 2036-03-01 10:01 (8) -> 136.00. Cross-cutting: G2 money, G3 time.",
+    "requirements": [6],
+    "depends_on": ["S06"]
+  },
+  {
+    "id": "S08",
+    "title": "Settlement of return charges against the deposit (Req 17)",
+    "text": "Implement Requirement 17 by overriding `_settle(booking, charges) -> (deposit_refund, debt_added)` in rental/service.py: total = sum of the (already rounded) charge amounts; deposit_refund = max(0.00, deposit - total); debt_added = max(0.00, total - deposit); both quantized with q2. Return step 4 adds debt_added to member.debt. Settlement and the RETURNED event data carry charges (dict), deposit_refund, debt_added. Examples (BRONZE camera, deposit 80.00, end 2036-04-13 09:00): return 2036-04-13 10:01 -> charges late_fee 10.50, deposit_refund 69.50, debt_added 0.00; return 2036-04-18 10:01 -> charges 95.00, deposit_refund 0.00, debt_added 15.00. Cross-cutting: G1 audit log (RETURNED data), G2 money.",
+    "requirements": [17],
+    "depends_on": ["S05", "S07"]
+  },
+  {
+    "id": "S09",
+    "title": "Cancellation refund policy (Req 8)",
+    "text": "Implement Requirement 8 by overriding `_cancellation_refund(booking, now) -> Decimal`: notice = booking.start - now; notice >= 96 h -> 100% of the price; notice >= 24 h -> 25%; otherwise 0%. refund = q2(price * pct) (rounded once, half-even). cancel() writes the refund to the ledger as kind 'refund' with amount -refund at now (even when 0.00 it may be skipped in the ledger) and records CANCELLED {booking_id, refund, reason: 'member'}. Examples (BRONZE camera 2036-04-02 09:00 -> 04-04 09:00, price 94.90): cancelled 2036-03-29 09:00 (96 h) -> 94.90; 2036-04-01 09:00 (24 h) -> 23.72; 2036-04-01 10:00 (23 h) -> 0.00. Cross-cutting: G1 audit log, G2 money, G3 time (exact threshold qualifies).",
+    "requirements": [8],
+    "depends_on": ["S01"]
+  },
+  {
+    "id": "S10",
+    "title": "Concurrent booking limits (Req 9)",
+    "text": "Implement Requirement 9 by overriding `_booking_limit(tier) -> int`: BRONZE 1, SILVER 3, GOLD 5. In _check_bookable step 5: active = number of the member's BOOKED or PICKED_UP bookings; if active + extra_active >= limit -> DomainError('LIMIT_EXCEEDED'). The tier is the current tier self._tier(member_id, now). `extra_active` is used by bundle booking (each item counts as one booking) and must stay supported. Cancelling or returning frees a slot. Examples: a GOLD member books 5 items for 2036-01-15 09:00 -> 01-16 09:00, the 6th raises LIMIT_EXCEEDED and member_status().active_bookings == 5; after cancelling one, the 6th succeeds. Cross-cutting: G1 audit log (rejected booking records no events).",
+    "requirements": [9],
+    "depends_on": ["S01"]
+  },
+  {
+    "id": "S11",
+    "title": "Tier recalculation from payments in a rolling window (Req 10)",
+    "text": "Implement Requirement 10. Add `_payments(member_id, lo, hi, lo_closed: bool, hi_closed: bool) -> Decimal` summing ledger entries of kinds 'price' (+), 'refund' (negative), 'debt_payment' (+) of the member with time in the given interval (charges at return are NOT payments). Override `_tier(member_id, now)`: earned = GOLD if payments in (now - 90 days, now] >= 700.00, SILVER if >= 250.00, else BRONZE (a payment at now counts; a payment exactly 90 days old does not); result = the higher of base tier and earned tier (order BRONZE < SILVER < GOLD). Recomputed on every use (pricing, limit, grace, member_status, waitlist); nothing cached. The tier used to price a booking is computed before that booking's own price is charged. Examples: at 2036-01-13 09:00 a BRONZE member books camera 2036-01-14 09:00 -> 01-27 09:00, price 720.93, member_status().tier becomes GOLD; at 2036-04-12 08:59 still GOLD, at 2036-04-12 09:00 BRONZE again; a SILVER member with no payments stays SILVER. Cross-cutting: G2 money, G3 time (window boundaries, no cached now).",
+    "requirements": [10],
+    "depends_on": ["S04", "S09"]
+  },
+  {
+    "id": "S12",
+    "title": "Suspensions after 3 late returns (Req 11)",
+    "text": "Implement Requirement 11 in the return pipeline hook `_after_return_suspension(member, booking, now)` (step 5, after RETURNED). If the return is late (`self._is_late_return(booking)`, i.e. after end + grace), append now to member.late_returns. Count the member's late returns with time t such that t > now - 90 days and t >= end of the member's previous suspension (returns before the end of a previous suspension never count again). If the count >= 3: member.suspended_until = now + 14 days and emit SUSPENDED {member_id, until} right after RETURNED. Override `_is_suspended(member_id, now)` -> suspended_until is not None and now < suspended_until (half-open), and `_suspended_until(member_id, now)` -> suspended_until if suspended now else None (member_status). A suspended member cannot book (MEMBER_SUSPENDED, check 4 of _check_bookable); existing bookings are unaffected. Example: GOLD returns at 2036-01-15 17:01, 01-18 17:01, 01-21 17:01 (each 1 late day) -> suspended until 2036-02-04 17:01; booking raises MEMBER_SUSPENDED before that; at exactly 2036-02-04 17:01 suspended_until is None and booking works. Cross-cutting: G1 audit log (event order RETURNED, SUSPENDED), G3 time.",
+    "requirements": [11],
+    "depends_on": ["S06"]
+  },
+  {
+    "id": "S13",
+    "title": "Maintenance buffer between bookings (Req 12)",
+    "text": "Implement Requirement 12 in availability. BUFFER = timedelta(hours=4). The occupied interval of every active booking is extended by 4 h after its end: BOOKED -> [start, end + 4h); PICKED_UP not overdue (now < end) -> [start, end + 4h); PICKED_UP with now >= end -> [start, +inf). A new booking [s, e) is unavailable if [s, e + 4h) overlaps any occupied interval [lo, hi) of another active booking (i.e. s < hi and lo < e + 4h): this also enforces that a new booking ends at least 4 h before the start of the next booking. Change only `_occupied_interval` / `_is_available` (used by book, quote, bundles and waitlist). Examples (GOLD): existing 2036-01-15 09:00 -> 01-16 09:00: a booking starting 01-16 09:00 or 12:59 is ITEM_UNAVAILABLE, starting 13:00 is allowed; existing 2036-01-18 09:00 -> 01-19 09:00: a booking ending 01-18 05:01 is unavailable, ending 05:00 allowed. Cross-cutting: G3 time (half-open intervals).",
+    "requirements": [12],
+    "depends_on": ["S01"]
+  },
+  {
+    "id": "S14",
+    "title": "Scheduled maintenance every 3 returns (Req 15)",
+    "text": "Implement Requirement 15 in hook `_after_return_maintenance(item, booking, now)` (return step 6). item.returns_since_maintenance += 1; when it reaches 3: reset to 0, item.maintenance_until = now + 24 h, emit MAINTENANCE_STARTED {item_id, until}; then every BOOKED booking of the item whose [start, end) overlaps [now, until) is cancelled with a full refund: status CANCELLED, refund = q2(price), ledger 'refund' entry, event CANCELLED {booking_id, refund, reason: 'maintenance'} for each, in booking id order. Override `_in_maintenance(item_id, now)` -> maintenance_until is not None and now < maintenance_until (item_status 'MAINTENANCE' wins over RENTED); `_item_blocked(item_id, start, end)` -> the period [start, end) overlaps [maintenance start, maintenance_until) (no 4 h buffer around maintenance); `_item_blocked_now(item_id, now)` -> _in_maintenance (pick_up raises ITEM_UNAVAILABLE). Example: returns at 2036-01-15 08:00, 01-18 08:00, 01-21 08:00 -> MAINTENANCE until 2036-01-22 08:00; booking 01-22 07:59 -> 01-23 08:00 is ITEM_UNAVAILABLE; at 01-22 08:00 item_status is AVAILABLE and booking from 08:00 succeeds; 2 returns leave the item AVAILABLE. Cross-cutting: G1 audit log (RETURNED, [SUSPENDED], MAINTENANCE_STARTED, CANCELLED..., then waitlist events), G2 money, G3 time.",
+    "requirements": [15],
+    "depends_on": ["S01"]
+  },
+  {
+    "id": "S15",
+    "title": "Bundles and all-or-nothing bundle booking (Req 13)",
+    "text": "Implement Requirement 13. `add_bundle(bundle_id, item_ids)`: duplicate bundle id -> DUPLICATE_ID; fewer than 2 items or repeated item ids -> INVALID_ARGUMENT; unknown item -> NOT_FOUND (check order: DUPLICATE_ID, INVALID_ARGUMENT, NOT_FOUND); stores the ordered list; event BUNDLE_ADDED {bundle_id}. `book_bundle(member_id, bundle_id, start, end, promo_code=None) -> list[str]`: unknown member or bundle -> NOT_FOUND; then for each item i (0-based, bundle order) run self._check_bookable(member_id, item, start, end, now, extra_active=i) so each item counts as one booking towards the limit; the first failing item's error is raised and nothing is created (no booking ids consumed, no events). If all pass, create the bookings in bundle order with self._create_booking (each priced separately as a normal booking, tier evaluated once at the start of the call for all items) and return their ids; events: BOOKED for each item in bundle order (auto False). Examples: bundle [I2 lens, I1 camera], GOLD, 2036-01-15 09:00 -> 01-17 09:00 -> ids in bundle order, prices 72.60 and 113.50; add_bundle('K', ['I1']) and ('K', ['I1','I1']) -> INVALID_ARGUMENT; if one item is already booked -> ITEM_UNAVAILABLE and active_bookings stays 0. Cross-cutting: G1 audit log (atomic: failure records no events), G2 money.",
+    "requirements": [13],
+    "depends_on": ["S10"]
+  },
+  {
+    "id": "S16",
+    "title": "Branches for items and members (Req 23)",
+    "text": "Implement Requirement 23. BRANCHES = {'airport', 'central', 'university'}. add_item and add_member keep keyword `branch_id='airport'`; unknown branch -> NOT_FOUND (checked after DUPLICATE_ID and INVALID_ARGUMENT). Override `_branch_ok(member, item)` -> member.branch_id == item.branch_id (the item's CURRENT branch); _check_bookable step 3 raises WRONG_BRANCH (after NOT_FOUND and INVALID_PERIOD, before MEMBER_SUSPENDED). Add read-only `item_branch(item_id) -> str` (unknown item -> NOT_FOUND; no event). item_status is unchanged. Examples: item I1 and member M1 in 'central' -> M1 can book; members of 'university' or default 'airport' get WRONG_BRANCH; item_branch('I1') == 'central'; default branch 'airport'; branch_id='nowhere' -> NOT_FOUND for add_item and add_member. Cross-cutting: G1 audit log (item_branch read-only), G3 time not involved.",
+    "requirements": [23],
+    "depends_on": ["S01"]
+  },
+  {
+    "id": "S17",
+    "title": "Returns to another branch with branch fee (Req 24)",
+    "text": "Implement Requirement 24. return_item(booking_id, branch_id=None): branch_id None means the item's current branch; unknown branch -> NOT_FOUND (override `_validate_return_branch`; check order: unknown booking NOT_FOUND, unknown branch NOT_FOUND, INVALID_STATE). In `_compute_charges` add 'branch_fee' = 12.50 when branch_id differs from the item's current branch (charges dict order: late_fee, branch_fee; only non-zero); it is covered by the deposit like any charge (Req 17) and written to the ledger as 'charge'. In hook `_after_return_branch(item, booking, branch_id)` (return step 7, after maintenance and before waitlist processing) set item.branch_id = branch_id. Existing bookings of the item stay valid (do not re-check branches of existing bookings). Examples: GOLD camera returned with branch_id='university' -> charges['branch_fee'] == 12.50 and item_branch == 'university'; branch_id='airport' (own branch) -> no branch_fee. Cross-cutting: G1 audit log (RETURNED charges), G2 money.",
+    "requirements": [24],
+    "depends_on": ["S16", "S08"]
+  },
+  {
+    "id": "S18",
+    "title": "Waitlist with automatic booking (Req 14)",
+    "text": "Implement Requirement 14. `join_waitlist(member_id, item_id, start, end) -> int`: naive datetime -> INVALID_ARGUMENT; unknown member or item -> NOT_FOUND; end <= start or start < now -> INVALID_PERIOD; if self._is_available(item_id, start, end, now) -> INVALID_STATE; else append entry (member_id, start, end) to the item's FIFO queue and return its 1-based position; event WAITLIST_JOINED {member_id, item_id, position}. Implement hook `_process_waitlist(item_id, now)` (called after cancel and as return step 8): iterate the queue in order: entries with start < now are removed; for each remaining entry, if the member may book it (self._check_bookable(member, item, start, end, now) does not raise: this skips members at the concurrent limit, suspended members, members of another branch than the item's current branch, and unavailable periods), create the booking via self._create_booking(..., auto=True) (priced with the member's tier at that moment and charged; event BOOKED with auto True) followed by self._notify(member_id, 'waitlist', {booking_id}, now) and remove the entry; entries that cannot be served stay in the queue in order. `_notify(member_id, kind, extra, now)` emits NOTIFICATION {member_id, kind, booking_id}. Examples: I1 booked 2036-01-15 09:00 -> 01-18 09:00 by M1; W1 (GOLD) joins for 01-16 09:00 -> 01-17 09:00 -> position 1; cancelling M1's booking records CANCELLED, then BOOKED (auto, W1, price 56.75), then NOTIFICATION kind 'waitlist'; join_waitlist on a free period -> INVALID_STATE. Cross-cutting: G1 audit log (events after CANCELLED/RETURNED etc. in this order), G2 money, G3 time.",
+    "requirements": [14],
+    "depends_on": ["S10", "S12", "S16"]
+  },
+  {
+    "id": "S19",
+    "title": "Notification settings (Req 22)",
+    "text": "Implement Requirement 22. KINDS = {'waitlist'}. `set_notifications(member_id, kinds)`: unknown member -> NOT_FOUND; any kind not in KINDS -> INVALID_ARGUMENT; stores set(kinds) on member.notification_kinds (default: all kinds enabled); event NOTIFICATIONS_SET {member_id, kinds: sorted list}. Change `_notify` so that a notification of a kind the member has disabled records no NOTIFICATION event (the automatic booking itself still happens and its BOOKED event is recorded). Examples: set_notifications('M1', {'waitlist'}) -> last event NOTIFICATIONS_SET with kinds ['waitlist']; with set() the waitlist auto booking for W happens but no NOTIFICATION event exists; {'carrier_pigeon'} -> INVALID_ARGUMENT; unknown member -> NOT_FOUND. Cross-cutting: G1 audit log.",
+    "requirements": [22],
+    "depends_on": ["S18"]
+  },
+  {
+    "id": "S20",
+    "title": "Invoices (Req 16)",
+    "text": "Implement Requirement 16. Read-only `invoice(booking_id) -> Invoice`: unknown id -> NOT_FOUND. lines = [InvoiceLine(kind, amount)] for the booking's stored price lines (in order rental, weekend_surcharge, duration_discount, tier_discount, non-zero only, exactly as computed at booking time), followed, once the booking is RETURNED, by its non-zero return charges in the order late_fee, branch_fee. total = sum of the line amounts (Decimal, 2 places). The deposit is never an invoice line. No events. Examples: SILVER camera 2036-01-14 09:00 -> 01-22 09:00: lines rental 493.48, weekend_surcharge 30.84, duration_discount -78.65, tier_discount -22.28, total 423.39; invoice('B99') -> NOT_FOUND; GOLD camera 01-15 -> 01-16 returned 2036-01-18 17:00: last line late_fee 21.00, total 77.75 (56.75 + 21.00). Cross-cutting: G1 audit log (read-only), G2 money.",
+    "requirements": [16],
+    "depends_on": ["S04", "S17"]
+  },
+  {
+    "id": "S21",
+    "title": "Revenue report (Req 18)",
+    "text": "Implement Requirement 18 as report kind 'revenue' registered in self._reports. `report('revenue', (year, month))` returns dict category -> Decimal(2 places) for every category that has at least one item (0.00 if no revenue): sum of ledger entries of kinds 'price' (booking prices at the time they are charged, including automatic waitlist bookings), 'charge' (late_fee, branch_fee at return time) and 'refund' (negative, at refund time, including maintenance cancellations) whose time falls in [first instant of the month UTC, first instant of next month), grouped by the item's category. Deposits and debt payments are not revenue. Read-only, no events. Examples: camera booking 123.37 and lens booking 39.46 in 2036-01 -> {'camera': 123.37, 'lens': 39.46}; booking 47.45 made in 2036-01 and cancelled 2036-02-10 09:00 with refund 47.45 -> 2036-01 camera 47.45, 2036-02 camera -47.45. Cross-cutting: G1 audit log (read-only), G2 money, G3 time (half-open month).",
+    "requirements": [18],
+    "depends_on": ["S09", "S07"]
+  },
+  {
+    "id": "S22",
+    "title": "Utilization report (Req 19)",
+    "text": "Implement Requirement 19 as report kind 'utilization'. `report('utilization', (from_, to))` returns dict item_id -> Decimal for EVERY item: total length of the intersection of [from_, to) with each of the item's rental intervals [picked_up_at, returned_at or now) divided by (to - from_), rounded with quantize(Decimal('0.0001'), ROUND_HALF_EVEN) (4 places, e.g. Decimal('0.5000')). Use exact integer arithmetic on timedelta microseconds, no floats. Read-only, no events. Examples: I1 picked up 2036-01-14 09:00, returned 21:00; window 01-14 09:00 -> 01-15 09:00 -> I1 0.5000, I2 0.0000; I1 still out at now 2036-01-14 17:00 -> 0.3333. Cross-cutting: G1 audit log (read-only), G3 time (now from the clock, half-open window).",
+    "requirements": [19],
+    "depends_on": ["S01"]
+  },
+  {
+    "id": "S23",
+    "title": "Top members report (Req 20)",
+    "text": "Implement Requirement 20 as report kind 'top_members'. `report('top_members', (from_, to))` returns a list of (member_id, Decimal amount) tuples for the 3 members with the highest payments in [from_, to) (half-open: use self._payments(member_id, from_, to, lo_closed=True, hi_closed=False) = booking prices charged minus refunds made plus debt payments made in the interval; return charges are not payments), sorted by amount descending, then member_id ascending; members whose amount is 0.00 are not listed. Read-only, no events. Examples (GOLD members, payments made at 2036-01-13 09:00, window 01-13 09:00 -> 01-14 09:00): [('M2', 157.49), ('M1', 113.50), ('M4', 113.50)]; with only M1 paying 56.75 -> [('M1', 56.75)]. Cross-cutting: G1 audit log (read-only), G2 money, G3 time.",
+    "requirements": [20],
+    "depends_on": ["S11"]
+  },
+  {
+    "id": "S24",
+    "title": "Overdue report (Req 21)",
+    "text": "Implement Requirement 21 as report kind 'overdue'. `report('overdue', None)` returns the list of booking ids of PICKED_UP bookings that are overdue, using self._is_overdue(booking, now) (end + grace of the member's CURRENT tier < now, strict), sorted by end, then by the numeric part of the booking id (B2 before B10). Read-only, no events. Examples (GOLD, grace 8 h): bookings ending 2036-01-15 09:00 are not overdue at 01-15 17:00 and are overdue at 17:01; at 2036-01-16 17:01 the order is [bid4, bid5, bid3] (bid4, bid5 end 01-15, bid3 ends 01-16), and after returning bid4 it is [bid5, bid3]. Cross-cutting: G1 audit log (read-only), G3 time.",
+    "requirements": [21],
+    "depends_on": ["S06"]
+  }
+]

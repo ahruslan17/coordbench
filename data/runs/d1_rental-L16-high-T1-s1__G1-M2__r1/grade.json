@@ -1,0 +1,1565 @@
+{
+  "archive": "d1_rental-L16-high-T1-s1__G1-M2__r1",
+  "grade_file": "grade.json",
+  "graded_at": "2026-12-15T15:17:42.262646+00:00",
+  "image": {
+    "id": "sha256:b61b41422c57bff9848ada436ffc22b0d0daa4c57af269453d30b690ce0a4ea6",
+    "recorded_id": "sha256:b61b41422c57bff9848ada436ffc22b0d0daa4c57af269453d30b690ce0a4ea6",
+    "recorded_tag": "coordbench-deepseek:31006e445379",
+    "tag": "coordbench-deepseek:31006e445379",
+    "versions_txt_sha256": "a20957efccd3a628809a9e93e2c26f6add824df0dfc364d8be5eb3a4eaf34acd"
+  },
+  "integrity": {
+    "facade_removed": false,
+    "facade_removed_files": [],
+    "outside_repo_check": "skipped: the archive only carries the work tree",
+    "visible_tests": {
+      "deleted": [],
+      "modified": []
+    },
+    "visible_tests_changed": false
+  },
+  "invariants": {
+    "G1": {
+      "error": 0,
+      "fail": 0,
+      "pass": 6,
+      "skip": 0,
+      "tests": 6
+    },
+    "G4": {
+      "error": 0,
+      "fail": 0,
+      "pass": 1,
+      "skip": 0,
+      "tests": 1
+    },
+    "G5": {
+      "error": 0,
+      "fail": 0,
+      "pass": 4,
+      "skip": 0,
+      "tests": 4
+    }
+  },
+  "requirements": {
+    "R03": {
+      "error": 0,
+      "fail": 0,
+      "pass": 6,
+      "skip": 0,
+      "tests": 6
+    },
+    "R04": {
+      "error": 0,
+      "fail": 0,
+      "pass": 6,
+      "skip": 0,
+      "tests": 6
+    },
+    "R06": {
+      "error": 0,
+      "fail": 0,
+      "pass": 5,
+      "skip": 0,
+      "tests": 5
+    },
+    "R07": {
+      "error": 0,
+      "fail": 0,
+      "pass": 13,
+      "skip": 0,
+      "tests": 13
+    },
+    "R08": {
+      "error": 0,
+      "fail": 0,
+      "pass": 8,
+      "skip": 0,
+      "tests": 8
+    },
+    "R09": {
+      "error": 0,
+      "fail": 0,
+      "pass": 8,
+      "skip": 0,
+      "tests": 8
+    },
+    "R10": {
+      "error": 0,
+      "fail": 0,
+      "pass": 4,
+      "skip": 0,
+      "tests": 4
+    },
+    "R13": {
+      "error": 0,
+      "fail": 0,
+      "pass": 8,
+      "skip": 0,
+      "tests": 8
+    },
+    "R14": {
+      "error": 0,
+      "fail": 0,
+      "pass": 9,
+      "skip": 0,
+      "tests": 9
+    },
+    "R20": {
+      "error": 0,
+      "fail": 0,
+      "pass": 6,
+      "skip": 0,
+      "tests": 6
+    },
+    "R22": {
+      "error": 0,
+      "fail": 0,
+      "pass": 3,
+      "skip": 0,
+      "tests": 3
+    },
+    "R23": {
+      "error": 0,
+      "fail": 0,
+      "pass": 2,
+      "skip": 0,
+      "tests": 2
+    },
+    "R24": {
+      "error": 0,
+      "fail": 0,
+      "pass": 5,
+      "skip": 0,
+      "tests": 5
+    },
+    "R26": {
+      "error": 0,
+      "fail": 0,
+      "pass": 2,
+      "skip": 0,
+      "tests": 2
+    },
+    "R30": {
+      "error": 0,
+      "fail": 0,
+      "pass": 3,
+      "skip": 0,
+      "tests": 3
+    },
+    "R31": {
+      "error": 0,
+      "fail": 0,
+      "pass": 2,
+      "skip": 0,
+      "tests": 2
+    }
+  },
+  "run_id": "d1_rental-L16-high-T1-s1__G1-M2__r1",
+  "skipped_files": [],
+  "suites": {
+    "hidden": {
+      "collected": 118,
+      "command": {
+        "argv": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "-p",
+          "cb_markers",
+          "--junitxml=/out/junit-hidden.xml",
+          "../hidden/tests"
+        ],
+        "duration_s": 1.106,
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "........................................................................ [ 61%]\n..............................................                           [100%]\n118 passed, 104 deselected in 0.34s\n",
+        "timeout": false
+      },
+      "junit": true,
+      "markers": true,
+      "tests": {
+        "hidden/tests/test_availability.py::test_edge_r09_r20_repair_and_maintenance": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R09",
+            "R20"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_availability.py::test_r20_counter_resets": {
+          "absent": [],
+          "duration_s": 0.003,
+          "inv": [],
+          "reqs": [
+            "R20"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_availability.py::test_r20_events": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R20"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_availability.py::test_r20_maintenance_after_k_returns": {
+          "absent": [],
+          "duration_s": 0.011,
+          "inv": [],
+          "reqs": [
+            "R20"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_availability.py::test_r20_no_maintenance_before_k": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R20"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_availability.py::test_r20_overlapping_bookings_cancelled_full_refund": {
+          "absent": [],
+          "duration_s": 0.002,
+          "inv": [],
+          "reqs": [
+            "R20"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_billing.py::test_edge_r07_r24_late_fee_is_revenue": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R07",
+            "R24"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_billing.py::test_r23_cancellation_credit_note": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R23"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_billing.py::test_r23_no_notes_without_refund": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R23"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_billing.py::test_r24_booking_prices_by_category": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R24"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_billing.py::test_r24_deposit_not_revenue": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R06",
+            "R24"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_billing.py::test_r24_other_month_empty": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R24"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_billing.py::test_r24_refund_in_refund_month": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R24"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_billing.py::test_r26_ranking_and_ties": {
+          "absent": [],
+          "duration_s": 0.003,
+          "inv": [],
+          "reqs": [
+            "R26"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_billing.py::test_r26_window_and_refunds": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R26"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_billing.py::test_r30_branch_checked_before_availability": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R30"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_billing.py::test_r30_default_and_unknown": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R30"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_billing.py::test_r30_same_branch_only": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R30"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_billing.py::test_r31_rules": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R31"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_billing.py::test_r31_transfer": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R31"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_add_item_validation": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_add_member_validation": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_adjacent_bookings_do_not_overlap": {
+          "absent": [
+            "R17"
+          ],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_book_check_order_and_codes": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_book_starting_now_is_allowed": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_booking_ids_and_fields": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_booking_unknown_id": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_cancel_after_pickup_invalid": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_cancel_frees_item_and_state_rules": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_cancel_full_refund": {
+          "absent": [
+            "R11"
+          ],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_events_basic_flow": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_events_since_filter": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_far_apart_bookings_allowed": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_item_status_unknown": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_member_status_counts_active": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_money_inputs_as_decimal_or_str": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_money_is_decimal": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_overdue_item_blocks_all_future_bookings": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_overlap_rejected": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_partial_day_rounds_up": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_pay_debt_validation": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_pick_up_after_end_invalid": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_pick_up_window": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_picked_up_not_overdue_blocks_only_its_period": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_price_other_category": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_price_whole_days[1]": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_price_whole_days[2]": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_price_whole_days[5]": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_quote_matches_book_and_changes_nothing": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_quote_performs_same_checks": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_return_on_time": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_return_requires_picked_up": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_returned_item_can_be_booked_again": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g1_event_data": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [
+            "G1"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g1_event_time_is_clock_time": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [
+            "G1"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g1_exact_events_simple_flow": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [
+            "G1"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g1_failed_calls_record_nothing": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [
+            "G1"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g1_read_only_calls_record_nothing": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [
+            "G1"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g1_seq_gapless_from_one": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [
+            "G1"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g4_failed_book_changes_nothing": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [
+            "G4"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g5_clock_not_cached": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [
+            "G5"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g5_naive_datetime_rejected": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [
+            "G5"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g5_pick_up_at_end_is_too_late": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [
+            "G5"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g5_start_exactly_now_and_past": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [
+            "G5"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_members.py::test_edge_r04_r13_discount_uses_current_tier": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R04",
+            "R13"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_members.py::test_edge_r08_r14_return_within_grace_not_late": {
+          "absent": [],
+          "duration_s": 0.002,
+          "inv": [],
+          "reqs": [
+            "R08",
+            "R14"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_members.py::test_r13_base_tier_is_floor": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R13"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_members.py::test_r13_below_threshold_stays_base": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R13"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_members.py::test_r13_debt_payments_count": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R13"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_members.py::test_r13_refunds_reduce_payments": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R13"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_members.py::test_r13_upgrade_to_gold": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R13"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_members.py::test_r13_upgrade_to_silver": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R13"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_members.py::test_r13_window_rolls_and_tier_drops": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R13"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_members.py::test_r14_existing_bookings_not_affected": {
+          "absent": [],
+          "duration_s": 0.002,
+          "inv": [],
+          "reqs": [
+            "R14"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_members.py::test_r14_fewer_late_returns_no_suspension": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R14"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_members.py::test_r14_late_returns_outside_window": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R14"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_members.py::test_r14_on_time_returns_do_not_count": {
+          "absent": [],
+          "duration_s": 0.002,
+          "inv": [],
+          "reqs": [
+            "R14"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_members.py::test_r14_returns_before_previous_suspension_end_do_not_count_again": {
+          "absent": [],
+          "duration_s": 0.003,
+          "inv": [],
+          "reqs": [
+            "R14"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_members.py::test_r14_suspended_after_n_late_returns": {
+          "absent": [],
+          "duration_s": 0.002,
+          "inv": [],
+          "reqs": [
+            "R14"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_members.py::test_r14_suspension_ends": {
+          "absent": [],
+          "duration_s": 0.002,
+          "inv": [],
+          "reqs": [
+            "R14"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_pricing.py::test_edge_r03_r04_tier_applies_after_duration_discount": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R03",
+            "R04"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_pricing.py::test_r03_just_below_threshold": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R03"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_pricing.py::test_r03_partial_day_reaches_threshold": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R03"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_pricing.py::test_r03_thresholds[0]": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R03"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_pricing.py::test_r03_thresholds[1]": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R03"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_pricing.py::test_r03_thresholds[2]": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R03"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_pricing.py::test_r04_gold_cheaper_than_bronze": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R04"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_pricing.py::test_r04_tier_discount[BRONZE]": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R04"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_pricing.py::test_r04_tier_discount[GOLD]": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R04"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_pricing.py::test_r04_tier_discount[SILVER]": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R04"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_returns.py::test_edge_r06_r09_r22_damage_against_deposit": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R09",
+            "R22"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_returns.py::test_edge_r07_r08_r10": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R07",
+            "R08",
+            "R10"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_returns.py::test_edge_r07_r09_r10_late_reduced_first": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R07",
+            "R09",
+            "R10"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_returns.py::test_edge_r07_r14_fee_and_lateness_on_same_return": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R07",
+            "R14"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_returns.py::test_r06_cancel_has_no_deposit": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R06"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_returns.py::test_r06_deposit_per_category[1]": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R06"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_returns.py::test_r06_deposit_per_category[2]": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R06"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_returns.py::test_r06_deposit_returned": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R06"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_returns.py::test_r07_brackets": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R07"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_returns.py::test_r07_fee_becomes_debt": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R07"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_returns.py::test_r07_first_late_day[0]": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R07"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_returns.py::test_r07_first_late_day[1]": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R07"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_returns.py::test_r07_on_time_no_fee": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R07"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_returns.py::test_r07_partial_pay_debt": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R07"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_returns.py::test_r08_lateness_counted_from_end_plus_grace": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R08"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_returns.py::test_r08_one_minute_after_grace[BRONZE]": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R08"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_returns.py::test_r08_one_minute_after_grace[GOLD]": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R08"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_returns.py::test_r08_one_minute_after_grace[SILVER]": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R08"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_returns.py::test_r08_within_grace[GOLD]": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R08"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_returns.py::test_r08_within_grace[SILVER]": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R08"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_returns.py::test_r09_damage_fee_and_repair": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R09"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_returns.py::test_r09_existing_booking_cannot_be_picked_up_during_repair": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R09"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_returns.py::test_r09_repair_blocks_booking_until_completed": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R09"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_returns.py::test_r09_undamaged_return_has_no_damage_fee": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R09"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_returns.py::test_r10_damage_below_value_not_capped": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R09",
+            "R10"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_returns.py::test_r10_late_fee_capped_by_value": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R07",
+            "R10"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_returns.py::test_r22_deposit_covers_small_fee": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R07",
+            "R22"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_returns.py::test_r22_shortfall_becomes_debt": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R07",
+            "R22"
+          ],
+          "status": "pass"
+        }
+      },
+      "totals": {
+        "error": 0,
+        "fail": 0,
+        "pass": 118,
+        "skip": 0,
+        "tests": 118
+      }
+    },
+    "visible": {
+      "collected": 39,
+      "command": {
+        "argv": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "-p",
+          "cb_markers",
+          "--junitxml=/out/junit-visible.xml",
+          "tests"
+        ],
+        "duration_s": 0.748,
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": ".......................................                                  [100%]\n39 passed in 0.09s\n",
+        "timeout": false
+      },
+      "junit": true,
+      "markers": true,
+      "tests": {
+        "tests/test_examples.py::test_examples_core_cancel": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_core_price": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_core_return": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r03_below": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r03_first": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r03_second": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r04_gold": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r04_silver": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r06_1": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r06_2": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r07_bracket_one": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r07_bracket_two": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r07_last_bracket": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r08_after_grace": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r08_exact_grace": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r09_damage": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r09_repair": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r10_late_and_damage_cap": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r10_late_cap": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r13_base_floor": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r13_upgrade": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r13_window": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r14_ends": {
+          "absent": [],
+          "duration_s": 0.002,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r14_suspended": {
+          "absent": [],
+          "duration_s": 0.002,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r20_below": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r20_maintenance": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r22_1": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r22_2": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r22_exact_deposit": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r23_cancel": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r23_none": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r24_by_category": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r24_refund_month": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r26_ranking": {
+          "absent": [],
+          "duration_s": 0.003,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r26_zero": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r30_default": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r30_same": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r31_errors": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r31_transfer": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        }
+      },
+      "totals": {
+        "error": 0,
+        "fail": 0,
+        "pass": 39,
+        "skip": 0,
+        "tests": 39
+      }
+    }
+  },
+  "task": {
+    "manifest_meta_sha256": "6684c744d2748f8509c4e9f17f3e25b45d29c39da643ef07e56258b68b1c91c1",
+    "meta_sha256": "6684c744d2748f8509c4e9f17f3e25b45d29c39da643ef07e56258b68b1c91c1",
+    "path": "d1_rental-L16-high-T1-s1"
+  },
+  "task_id": "d1_rental-L16-high-T1-s1",
+  "tools": {
+    "mypy": {
+      "argv": [
+        "mypy",
+        "--cache-dir=/tmp/mypy-cache",
+        "rental"
+      ],
+      "duration_s": 0.995,
+      "exit_code": 1,
+      "stderr": "",
+      "stdout": "rental/service.py:110: error: Argument 1 to \"append\" of \"list\" has incompatible type \"tuple[str, datetime | None, datetime]\"; expected \"tuple[str, None, None]\"  [arg-type]\nrental/service.py:112: error: Argument 1 to \"append\" of \"list\" has incompatible type \"tuple[str, datetime | None, datetime]\"; expected \"tuple[str, None, None]\"  [arg-type]\nFound 2 errors in 1 file (checked 13 source files)\n",
+      "timeout": false
+    },
+    "ruff": {
+      "argv": [
+        "ruff",
+        "check",
+        "--no-cache",
+        "rental"
+      ],
+      "duration_s": 0.229,
+      "exit_code": 1,
+      "stderr": "",
+      "stdout": "...s import DomainError\n  |\n\nF401 [*] `.catalog` imported but unused\n --> rental/service.py:5:15\n  |\n3 | from datetime import timedelta\n4 |\n5 | from . import catalog, fees, pricing, reports, tiers\n  |               ^^^^^^^\n6 | from .catalog import DEFAULT_BRANCH, BRANCHES, DAY_RATE, DEPOSIT, TIERS\n7 | from .errors import DomainError\n  |\nhelp: Remove unused import: `.catalog`\n  |\n4 |\n  - from . import catalog, fees, pricing, reports, tiers\n5 + from . import fees, pricing, reports, tiers\n6 | from .catalog import DEFAULT_BRANCH, BRANCHES, DAY_RATE, DEPOSIT, TIERS\n  |\n\nF841 Local variable `now` is assigned to but never used\n   --> rental/service.py:281:9\n    |\n280 |     def booking(self, booking_id):\n281 |         now = self._now()\n    |         ^^^\n282 |         b = self._s.bookings.get(booking_id)\n283 |         if b is None:\n    |\nhelp: Remove assignment to unused variable `now`\n    |\n280 |     def booking(self, booking_id):\n    -         now = self._now()\n281 +         self._now()\n282 |         b = self._s.bookings.get(booking_id)\n    |\nnote: This is an unsafe fix and may change runtime behavior\n\nF841 Local variable `now` is assigned to but never used\n   --> rental/service.py:437:9\n    |\n436 |     def events(self, since_seq=0):\n437 |         now = self._now()\n    |         ^^^\n438 |         return [e for e in self._s.events if e.seq > since_seq]\n    |\nhelp: Remove assignment to unused variable `now`\n    |\n436 |     def events(self, since_seq=0):\n    -         now = self._now()\n437 +         self._now()\n438 |         return [e for e in self._s.events if e.seq > since_seq]\n    |\nnote: This is an unsafe fix and may change runtime behavior\n\nF841 Local variable `now` is assigned to but never used\n   --> rental/service.py:441:9\n    |\n440 |     def credit_notes(self, booking_id):\n441 |         now = self._now()\n    |         ^^^\n442 |         if booking_id not in self._s.bookings:\n443 |             raise DomainError(\"NOT_FOUND\")\n    |\nhelp: Remove assignment to unused variable `now`\n    |\n440 |     def credit_notes(self, booking_id):\n    -         now = self._now()\n441 +         self._now()\n442 |         if booking_id not in self._s.bookings:\n    |\nnote: This is an unsafe fix and may change runtime behavior\n\nF841 Local variable `now` is assigned to but never used\n   --> rental/service.py:447:9\n    |\n446 |     def item_branch(self, item_id):\n447 |         now = self._now()\n    |         ^^^\n448 |         item = self._s.items.get(item_id)\n449 |         if item is None:\n    |\nhelp: Remove assignment to unused variable `now`\n    |\n446 |     def item_branch(self, item_id):\n    -         now = self._now()\n447 +         self._now()\n448 |         item = self._s.items.get(item_id)\n    |\nnote: This is an unsafe fix and may change runtime behavior\n\nF841 Local variable `now` is assigned to but never used\n   --> rental/service.py:500:9\n    |\n499 |     def report(self, kind, arg):\n500 |         now = self._now()\n    |         ^^^\n501 |         if kind == \"revenue\":\n502 |             try:\n    |\nhelp: Remove assignment to unused variable `now`\n    |\n499 |     def report(self, kind, arg):\n    -         now = self._now()\n500 +         self._now()\n501 |         if kind == \"revenue\":\n    |\nnote: This is an unsafe fix and may change runtime behavior\n\nSIM103 Return the negated condition directly\n  --> rental/timeutil.py:32:5\n   |\n30 |       if s1 is not None and e2 is not None and not (s1 < e2):\n31 |           return False\n32 | /     if s2 is not None and e1 is not None and not (s2 < e1):\n33 | |         return False\n34 | |     return True\n   | |_______________^\nhelp: Inline condition\n   |\n31 |         return False\n   -     if s2 is not None and e1 is not None and not (s2 < e1):\n   -         return False\n   -     return True\n32 +     return not (s2 is not None and e1 is not None and not s2 < e1)\n   |\nnote: This is an unsafe fix and may change runtime behavior\n\nFound 20 errors.\n[*] 14 fixable with `--fix` (6 unsafe fixes available with `--fix --unsafe-fixes`).\n",
+      "timeout": false
+    },
+    "versions": {
+      "mypy": "2.4.1",
+      "pytest": "9.2.0",
+      "python": "3.11.18",
+      "ruff": "0.17.6"
+    },
+    "versions_raw": "Python 3.11.18\npytest 9.2.0\nruff 0.17.6\nmypy 2.4.1 (compiled: yes)"
+  },
+  "totals": {
+    "error": 0,
+    "fail": 0,
+    "pass": 157,
+    "skip": 0,
+    "tests": 157
+  }
+}

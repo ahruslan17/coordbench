@@ -1,0 +1,4 @@
+# E12.2 §1: exact versions, no ranges. Keep in sync with image/VERSIONS.txt.
+pytest==9.2.0
+ruff==0.17.6
+mypy==2.4.1

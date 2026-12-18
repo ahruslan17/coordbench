@@ -1,0 +1,52 @@
+{
+ "task_id": "d3_etl-L16-high-T1-s1",
+ "domain": "d3_etl",
+ "requirements": [
+  "R01",
+  "R03",
+  "R05",
+  "R06",
+  "R07",
+  "R08",
+  "R09",
+  "R10",
+  "R11",
+  "R16",
+  "R18",
+  "R25",
+  "R27",
+  "R28",
+  "R29",
+  "R31"
+ ],
+ "invariants": [
+  "G3",
+  "G4",
+  "G5"
+ ],
+ "constants": {
+  "engine_name": "Freightflow",
+  "pkg": "freightflow",
+  "wrapper_desc": "shipment records of a logistics company",
+  "zone": "Australia/Sydney",
+  "delims": [
+   ",",
+   ";",
+   "\t",
+   "|"
+  ],
+  "decimal_sep": ",",
+  "date_format": "MM/DD/YYYY",
+  "ts_format": "YYYY/MM/DD HH:MM:SS",
+  "extra_default": "ignore",
+  "dup_policy": "first",
+  "div_scale": 4,
+  "avg_scale": 4,
+  "bucket_size": "1d",
+  "target_currency": "CZK",
+  "reject_ratio": "0.2",
+  "top_n": 5,
+  "grace": "1d",
+  "null_literal": null
+ }
+}

@@ -1,0 +1,907 @@
+{
+  "condition": "G5-M1-T",
+  "context": "T",
+  "level": "G5",
+  "n_fixes": 0,
+  "n_reviews": 0,
+  "plan_duplicate_of": null,
+  "plan_level": "s1",
+  "plan_sha256": "d9f7acb746b547cc21706712efcd5c10b1784bf0cc57d6c686bbe3aba58019fd",
+  "review_mode": "M1",
+  "steps": [
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 302.486,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\trental/__init__.py",
+        "A\trental/errors.py",
+        "A\trental/models.py",
+        "A\trental/money.py",
+        "A\trental/pricing.py",
+        "A\trental/service.py",
+        "A\trental/timeutil.py"
+      ],
+      "index": 1,
+      "kind": "subtask",
+      "message_id": "m_2d8297fdc1b572f7ae3a",
+      "reply_id": "m_b8479b90158f27e3d813",
+      "reply_kind": "result",
+      "requirements": [
+        1
+      ],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": "spec/R01.md",
+      "spec_slice_bytes": 11073,
+      "subtask_id": "R01",
+      "thread_id": "t_2619c66a8b458c47edc3",
+      "tokens": {
+        "cache_read": 452736,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 96878,
+        "output": 7901,
+        "reasoning": 15389
+      },
+      "verdict": null
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 80.24,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\trental/pricing.py"
+      ],
+      "index": 2,
+      "kind": "subtask",
+      "message_id": "m_c7c004c9dbfc80f029b2",
+      "reply_id": "m_21d6bb35ff2a0cec73b4",
+      "reply_kind": "result",
+      "requirements": [
+        2
+      ],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": "spec/R02.md",
+      "spec_slice_bytes": 11197,
+      "subtask_id": "R02",
+      "thread_id": "t_0f8119551153c8314170",
+      "tokens": {
+        "cache_read": 125824,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 32097,
+        "output": 1154,
+        "reasoning": 260
+      },
+      "verdict": null
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 64.272,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\trental/pricing.py"
+      ],
+      "index": 3,
+      "kind": "subtask",
+      "message_id": "m_5a263700f415f4b4c044",
+      "reply_id": "m_3dd63632dca29f12ed3e",
+      "reply_kind": "result",
+      "requirements": [
+        3
+      ],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": "spec/R03.md",
+      "spec_slice_bytes": 10924,
+      "subtask_id": "R03",
+      "thread_id": "t_26ab2279ac1ac6375e2b",
+      "tokens": {
+        "cache_read": 182784,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 51483,
+        "output": 991,
+        "reasoning": 147
+      },
+      "verdict": null
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 68.375,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\trental/models.py",
+        "M\trental/pricing.py",
+        "A\trental/promos.py",
+        "M\trental/service.py"
+      ],
+      "index": 4,
+      "kind": "subtask",
+      "message_id": "m_5988fcea528b711ec31f",
+      "reply_id": "m_fcc08103cb6207540961",
+      "reply_kind": "result",
+      "requirements": [
+        4
+      ],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": "spec/R04.md",
+      "spec_slice_bytes": 11959,
+      "subtask_id": "R04",
+      "thread_id": "t_0ee4676b69bb69a4d760",
+      "tokens": {
+        "cache_read": 180864,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 42475,
+        "output": 2167,
+        "reasoning": 556
+      },
+      "verdict": null
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 58.337,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\trental/service.py"
+      ],
+      "index": 5,
+      "kind": "subtask",
+      "message_id": "m_6e71fbfff3f949981c2f",
+      "reply_id": "m_0e6dc8aae80851ac92f3",
+      "reply_kind": "result",
+      "requirements": [
+        5
+      ],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": "spec/R05.md",
+      "spec_slice_bytes": 10973,
+      "subtask_id": "R05",
+      "thread_id": "t_7222eb6b325637f97511",
+      "tokens": {
+        "cache_read": 126976,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 35021,
+        "output": 1231,
+        "reasoning": 115
+      },
+      "verdict": null
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 76.513,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "A\trental/fees.py",
+        "M\trental/service.py"
+      ],
+      "index": 6,
+      "kind": "subtask",
+      "message_id": "m_a06bbbd4a07dd691c1f4",
+      "reply_id": "m_553cd9583b9338981cff",
+      "reply_kind": "result",
+      "requirements": [
+        6
+      ],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": "spec/R06.md",
+      "spec_slice_bytes": 11332,
+      "subtask_id": "R06",
+      "thread_id": "t_4cf1236bf8b7c6da4e78",
+      "tokens": {
+        "cache_read": 188416,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 29243,
+        "output": 2356,
+        "reasoning": 533
+      },
+      "verdict": null
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 64.538,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\trental/service.py"
+      ],
+      "index": 7,
+      "kind": "subtask",
+      "message_id": "m_8b61b467aefdf8932c63",
+      "reply_id": "m_c395fa8d0d9b2e54a50b",
+      "reply_kind": "result",
+      "requirements": [
+        7
+      ],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": "spec/R07.md",
+      "spec_slice_bytes": 11228,
+      "subtask_id": "R07",
+      "thread_id": "t_d52f50b5315ecbc4799d",
+      "tokens": {
+        "cache_read": 218112,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 42066,
+        "output": 1465,
+        "reasoning": 467
+      },
+      "verdict": null
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 221.933,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\trental/models.py",
+        "M\trental/service.py"
+      ],
+      "index": 8,
+      "kind": "subtask",
+      "message_id": "m_4cab8596fee26c22cabf",
+      "reply_id": "m_5c279656c36c45877002",
+      "reply_kind": "result",
+      "requirements": [
+        8
+      ],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": "spec/R08.md",
+      "spec_slice_bytes": 11197,
+      "subtask_id": "R08",
+      "thread_id": "t_4424287de4954871cd18",
+      "tokens": {
+        "cache_read": 285184,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 43991,
+        "output": 2230,
+        "reasoning": 528
+      },
+      "verdict": null
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 84.797,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\trental/service.py"
+      ],
+      "index": 9,
+      "kind": "subtask",
+      "message_id": "m_410c131401d8c754a848",
+      "reply_id": "m_db0276e1a567fbb0d5d2",
+      "reply_kind": "result",
+      "requirements": [
+        9
+      ],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": "spec/R09.md",
+      "spec_slice_bytes": 11076,
+      "subtask_id": "R09",
+      "thread_id": "t_1f1005de7a3c014ba119",
+      "tokens": {
+        "cache_read": 204800,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 39227,
+        "output": 1431,
+        "reasoning": 594
+      },
+      "verdict": null
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 52.622,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\trental/service.py"
+      ],
+      "index": 10,
+      "kind": "subtask",
+      "message_id": "m_f1689b026f04ceb6aa2b",
+      "reply_id": "m_902d1b3e7c95188ebe9e",
+      "reply_kind": "result",
+      "requirements": [
+        10
+      ],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": "spec/R10.md",
+      "spec_slice_bytes": 10856,
+      "subtask_id": "R10",
+      "thread_id": "t_7f2764c10260f999d7f3",
+      "tokens": {
+        "cache_read": 161792,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 28156,
+        "output": 1557,
+        "reasoning": 260
+      },
+      "verdict": null
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 95.102,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\trental/models.py",
+        "M\trental/service.py"
+      ],
+      "index": 11,
+      "kind": "subtask",
+      "message_id": "m_859f4e29a0063aec5d54",
+      "reply_id": "m_f681fb2c130296bcb719",
+      "reply_kind": "result",
+      "requirements": [
+        11
+      ],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": "spec/R11.md",
+      "spec_slice_bytes": 11242,
+      "subtask_id": "R11",
+      "thread_id": "t_26c1a566b9a98bfce844",
+      "tokens": {
+        "cache_read": 275584,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 42389,
+        "output": 1635,
+        "reasoning": 926
+      },
+      "verdict": null
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 66.818,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\trental/service.py"
+      ],
+      "index": 12,
+      "kind": "subtask",
+      "message_id": "m_1181eb3ab8c5d767263b",
+      "reply_id": "m_08db4d0ada2a115925a5",
+      "reply_kind": "result",
+      "requirements": [
+        12
+      ],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": "spec/R12.md",
+      "spec_slice_bytes": 10832,
+      "subtask_id": "R12",
+      "thread_id": "t_7c8e31bde65f3c9992b8",
+      "tokens": {
+        "cache_read": 145280,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 24894,
+        "output": 1285,
+        "reasoning": 435
+      },
+      "verdict": null
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 78.975,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\trental/service.py"
+      ],
+      "index": 13,
+      "kind": "subtask",
+      "message_id": "m_0d516ae73dc17f2e8bb2",
+      "reply_id": "m_e28f5f258b516bf79d87",
+      "reply_kind": "result",
+      "requirements": [
+        13
+      ],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": "spec/R13.md",
+      "spec_slice_bytes": 11353,
+      "subtask_id": "R13",
+      "thread_id": "t_d50e762cb14e042fca17",
+      "tokens": {
+        "cache_read": 168448,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 23941,
+        "output": 1354,
+        "reasoning": 793
+      },
+      "verdict": null
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 44.648,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\trental/service.py"
+      ],
+      "index": 14,
+      "kind": "subtask",
+      "message_id": "m_5f0440df417c302b080d",
+      "reply_id": "m_466743e4baf9d4438bbc",
+      "reply_kind": "result",
+      "requirements": [
+        14
+      ],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": "spec/R14.md",
+      "spec_slice_bytes": 11136,
+      "subtask_id": "R14",
+      "thread_id": "t_ef27373240f84a7bab8d",
+      "tokens": {
+        "cache_read": 151424,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 22430,
+        "output": 1538,
+        "reasoning": 221
+      },
+      "verdict": null
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 73.152,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\trental/models.py",
+        "M\trental/service.py"
+      ],
+      "index": 15,
+      "kind": "subtask",
+      "message_id": "m_99bb864323847580b43a",
+      "reply_id": "m_9905de0823067817d3a3",
+      "reply_kind": "result",
+      "requirements": [
+        15
+      ],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": "spec/R15.md",
+      "spec_slice_bytes": 11538,
+      "subtask_id": "R15",
+      "thread_id": "t_e4083316415ee99be789",
+      "tokens": {
+        "cache_read": 175744,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 29101,
+        "output": 1753,
+        "reasoning": 571
+      },
+      "verdict": null
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 75.202,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\trental/models.py",
+        "M\trental/service.py"
+      ],
+      "index": 16,
+      "kind": "subtask",
+      "message_id": "m_4e4a532e034c7eb18482",
+      "reply_id": "m_587ed3a47ae11880eb61",
+      "reply_kind": "result",
+      "requirements": [
+        23
+      ],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": "spec/R23.md",
+      "spec_slice_bytes": 10897,
+      "subtask_id": "R23",
+      "thread_id": "t_ccd08ac3fb9665e0cd0c",
+      "tokens": {
+        "cache_read": 178048,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 25957,
+        "output": 2291,
+        "reasoning": 961
+      },
+      "verdict": null
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 56.94,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\trental/service.py"
+      ],
+      "index": 17,
+      "kind": "subtask",
+      "message_id": "m_21d25407ca2d522b92e1",
+      "reply_id": "m_8f2bae67c1f083ef007c",
+      "reply_kind": "result",
+      "requirements": [
+        24
+      ],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": "spec/R24.md",
+      "spec_slice_bytes": 10815,
+      "subtask_id": "R24",
+      "thread_id": "t_75425b4f473d7e7615f5",
+      "tokens": {
+        "cache_read": 131328,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 26134,
+        "output": 1509,
+        "reasoning": 429
+      },
+      "verdict": null
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 91.697,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\trental/models.py",
+        "M\trental/service.py"
+      ],
+      "index": 18,
+      "kind": "subtask",
+      "message_id": "m_42162fd5ffc6fc414ed5",
+      "reply_id": "m_db7e287eaf9564a82394",
+      "reply_kind": "result",
+      "requirements": [
+        16
+      ],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": "spec/R16.md",
+      "spec_slice_bytes": 11836,
+      "subtask_id": "R16",
+      "thread_id": "t_5c14c38bfb991ed32be8",
+      "tokens": {
+        "cache_read": 234624,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 29943,
+        "output": 2001,
+        "reasoning": 2174
+      },
+      "verdict": null
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 85.604,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\trental/models.py",
+        "M\trental/service.py"
+      ],
+      "index": 19,
+      "kind": "subtask",
+      "message_id": "m_f3c32cda8e94a05df9c1",
+      "reply_id": "m_d233f1dbc6e88f43bf3b",
+      "reply_kind": "result",
+      "requirements": [
+        17
+      ],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": "spec/R17.md",
+      "spec_slice_bytes": 11132,
+      "subtask_id": "R17",
+      "thread_id": "t_6c116f05ed81352796c5",
+      "tokens": {
+        "cache_read": 258944,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 39603,
+        "output": 2251,
+        "reasoning": 1319
+      },
+      "verdict": null
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 97.855,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\trental/__init__.py",
+        "M\trental/models.py",
+        "M\trental/service.py"
+      ],
+      "index": 20,
+      "kind": "subtask",
+      "message_id": "m_537b6753425c2aeea461",
+      "reply_id": "m_85d68f30c231c64f6ab0",
+      "reply_kind": "result",
+      "requirements": [
+        18
+      ],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": "spec/R18.md",
+      "spec_slice_bytes": 11157,
+      "subtask_id": "R18",
+      "thread_id": "t_be2105717a92df6457ef",
+      "tokens": {
+        "cache_read": 319104,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 44683,
+        "output": 2018,
+        "reasoning": 458
+      },
+      "verdict": null
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 63.331,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\trental/__init__.py",
+        "M\trental/models.py",
+        "M\trental/service.py"
+      ],
+      "index": 21,
+      "kind": "subtask",
+      "message_id": "m_aeb6725797b5da473b1e",
+      "reply_id": "m_cc9845b4534df9425bed",
+      "reply_kind": "result",
+      "requirements": [
+        19
+      ],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": "spec/R19.md",
+      "spec_slice_bytes": 11084,
+      "subtask_id": "R19",
+      "thread_id": "t_e51d3e9dd9db4ddf37a5",
+      "tokens": {
+        "cache_read": 235520,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 45301,
+        "output": 1750,
+        "reasoning": 213
+      },
+      "verdict": null
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 69.346,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "A\trental/reports.py",
+        "M\trental/service.py"
+      ],
+      "index": 22,
+      "kind": "subtask",
+      "message_id": "m_e482e20030ff34d79553",
+      "reply_id": "m_2fc0a90e6ff02c608af1",
+      "reply_kind": "result",
+      "requirements": [
+        20
+      ],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": "spec/R20.md",
+      "spec_slice_bytes": 10875,
+      "subtask_id": "R20",
+      "thread_id": "t_25fe3b87ea92de39d103",
+      "tokens": {
+        "cache_read": 226560,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 45031,
+        "output": 1816,
+        "reasoning": 973
+      },
+      "verdict": null
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 124.559,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\trental/reports.py",
+        "M\trental/service.py"
+      ],
+      "index": 23,
+      "kind": "subtask",
+      "message_id": "m_9fe6247d52efbe5b2285",
+      "reply_id": "m_3256b085f8c46e3015d8",
+      "reply_kind": "result",
+      "requirements": [
+        21
+      ],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": "spec/R21.md",
+      "spec_slice_bytes": 11073,
+      "subtask_id": "R21",
+      "thread_id": "t_9903f1ba908889be884a",
+      "tokens": {
+        "cache_read": 323968,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 46874,
+        "output": 2412,
+        "reasoning": 1999
+      },
+      "verdict": null
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 94.116,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\trental/reports.py"
+      ],
+      "index": 24,
+      "kind": "subtask",
+      "message_id": "m_77adbc4d79d6c760ac7e",
+      "reply_id": "m_a56106f823bb65bf90b3",
+      "reply_kind": "result",
+      "requirements": [
+        22
+      ],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": "spec/R22.md",
+      "spec_slice_bytes": 10799,
+      "subtask_id": "R22",
+      "thread_id": "t_30087518a9da10ec2e7a",
+      "tokens": {
+        "cache_read": 233728,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 45585,
+        "output": 1882,
+        "reasoning": 1792
+      },
+      "verdict": null
+    },
+    {
+      "applied": false,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 20.491,
+      "empty_patch": true,
+      "executor_timeout": 1800.0,
+      "files_changed": [],
+      "index": 25,
+      "kind": "integration",
+      "message_id": "m_a2e533b313ea6b5955e9",
+      "reply_id": "m_92a594879ff8c76db1f2",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_162865e84742ab4d9cb0",
+      "tokens": {
+        "cache_read": 11776,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 25835,
+        "output": 273,
+        "reasoning": 99
+      },
+      "verdict": null
+    }
+  ],
+  "timeout": false
+}

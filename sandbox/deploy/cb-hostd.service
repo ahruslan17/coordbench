@@ -1,0 +1,12 @@
+[Unit]
+Description=CoordBench host daemon (E12.3 bus channel)
+
+[Service]
+Type=simple
+WorkingDirectory=/home/ruslan/personal/article/coordbench
+ExecStart=/usr/bin/python3 sandbox/bus/hostd.py --runs-root /home/ruslan/personal/coordbench-runs --max-runs 2
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

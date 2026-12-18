@@ -1,0 +1,179 @@
+{
+  "coupling": {
+    "s01_core_strings|s02_decimals": 20,
+    "s01_core_strings|s03_logical": 21,
+    "s01_core_strings|s04_lists": 29,
+    "s01_core_strings|s05_immutability": 27,
+    "s01_core_strings|s06_static_types": 27,
+    "s01_core_strings|s07_generic_types": 25,
+    "s01_core_strings|s08_functions": 30,
+    "s01_core_strings|s09_closures": 16,
+    "s01_core_strings|s10_lambdas": 32,
+    "s01_core_strings|s11_string_functions": 5,
+    "s01_core_strings|s12_imports": 35,
+    "s01_core_strings|s13_visibility": 27,
+    "s01_core_strings|s14_error_recovery": 13,
+    "s01_core_strings|s15_tracing": 19,
+    "s01_core_strings|s16_inputs": 20,
+    "s02_decimals|s03_logical": 4,
+    "s02_decimals|s04_lists": 9,
+    "s02_decimals|s05_immutability": 4,
+    "s02_decimals|s06_static_types": 8,
+    "s02_decimals|s07_generic_types": 5,
+    "s02_decimals|s08_functions": 7,
+    "s02_decimals|s09_closures": 3,
+    "s02_decimals|s10_lambdas": 9,
+    "s02_decimals|s11_string_functions": 2,
+    "s02_decimals|s12_imports": 6,
+    "s02_decimals|s13_visibility": 5,
+    "s02_decimals|s14_error_recovery": 2,
+    "s02_decimals|s15_tracing": 5,
+    "s02_decimals|s16_inputs": 5,
+    "s03_logical|s04_lists": 7,
+    "s03_logical|s05_immutability": 4,
+    "s03_logical|s06_static_types": 8,
+    "s03_logical|s07_generic_types": 5,
+    "s03_logical|s08_functions": 7,
+    "s03_logical|s09_closures": 2,
+    "s03_logical|s10_lambdas": 8,
+    "s03_logical|s11_string_functions": 1,
+    "s03_logical|s12_imports": 9,
+    "s03_logical|s13_visibility": 6,
+    "s03_logical|s14_error_recovery": 3,
+    "s03_logical|s15_tracing": 4,
+    "s03_logical|s16_inputs": 3,
+    "s04_lists|s05_immutability": 8,
+    "s04_lists|s06_static_types": 12,
+    "s04_lists|s07_generic_types": 9,
+    "s04_lists|s08_functions": 14,
+    "s04_lists|s09_closures": 6,
+    "s04_lists|s10_lambdas": 15,
+    "s04_lists|s11_string_functions": 6,
+    "s04_lists|s12_imports": 13,
+    "s04_lists|s13_visibility": 10,
+    "s04_lists|s14_error_recovery": 3,
+    "s04_lists|s15_tracing": 8,
+    "s04_lists|s16_inputs": 8,
+    "s05_immutability|s06_static_types": 9,
+    "s05_immutability|s07_generic_types": 6,
+    "s05_immutability|s08_functions": 8,
+    "s05_immutability|s09_closures": 4,
+    "s05_immutability|s10_lambdas": 10,
+    "s05_immutability|s11_string_functions": 2,
+    "s05_immutability|s12_imports": 12,
+    "s05_immutability|s13_visibility": 7,
+    "s05_immutability|s14_error_recovery": 2,
+    "s05_immutability|s15_tracing": 5,
+    "s05_immutability|s16_inputs": 8,
+    "s06_static_types|s07_generic_types": 9,
+    "s06_static_types|s08_functions": 12,
+    "s06_static_types|s09_closures": 5,
+    "s06_static_types|s10_lambdas": 11,
+    "s06_static_types|s11_string_functions": 2,
+    "s06_static_types|s12_imports": 14,
+    "s06_static_types|s13_visibility": 8,
+    "s06_static_types|s14_error_recovery": 2,
+    "s06_static_types|s15_tracing": 7,
+    "s06_static_types|s16_inputs": 6,
+    "s07_generic_types|s08_functions": 9,
+    "s07_generic_types|s09_closures": 5,
+    "s07_generic_types|s10_lambdas": 11,
+    "s07_generic_types|s11_string_functions": 2,
+    "s07_generic_types|s12_imports": 13,
+    "s07_generic_types|s13_visibility": 8,
+    "s07_generic_types|s14_error_recovery": 2,
+    "s07_generic_types|s15_tracing": 6,
+    "s07_generic_types|s16_inputs": 5,
+    "s08_functions|s09_closures": 9,
+    "s08_functions|s10_lambdas": 17,
+    "s08_functions|s11_string_functions": 4,
+    "s08_functions|s12_imports": 17,
+    "s08_functions|s13_visibility": 10,
+    "s08_functions|s14_error_recovery": 3,
+    "s08_functions|s15_tracing": 7,
+    "s08_functions|s16_inputs": 6,
+    "s09_closures|s10_lambdas": 8,
+    "s09_closures|s11_string_functions": 2,
+    "s09_closures|s12_imports": 8,
+    "s09_closures|s13_visibility": 5,
+    "s09_closures|s14_error_recovery": 0,
+    "s09_closures|s15_tracing": 4,
+    "s09_closures|s16_inputs": 4,
+    "s10_lambdas|s11_string_functions": 5,
+    "s10_lambdas|s12_imports": 16,
+    "s10_lambdas|s13_visibility": 12,
+    "s10_lambdas|s14_error_recovery": 3,
+    "s10_lambdas|s15_tracing": 12,
+    "s10_lambdas|s16_inputs": 7,
+    "s11_string_functions|s12_imports": 2,
+    "s11_string_functions|s13_visibility": 2,
+    "s11_string_functions|s14_error_recovery": 0,
+    "s11_string_functions|s15_tracing": 2,
+    "s11_string_functions|s16_inputs": 1,
+    "s12_imports|s13_visibility": 15,
+    "s12_imports|s14_error_recovery": 5,
+    "s12_imports|s15_tracing": 7,
+    "s12_imports|s16_inputs": 9,
+    "s13_visibility|s14_error_recovery": 3,
+    "s13_visibility|s15_tracing": 6,
+    "s13_visibility|s16_inputs": 5,
+    "s14_error_recovery|s15_tracing": 1,
+    "s14_error_recovery|s16_inputs": 1,
+    "s15_tracing|s16_inputs": 5
+  },
+  "fallback": false,
+  "groups": {
+    "s01_core_strings": [
+      "s01_core_strings"
+    ],
+    "s02_decimals": [
+      "s02_decimals"
+    ],
+    "s03_logical": [
+      "s03_logical"
+    ],
+    "s04_lists": [
+      "s04_lists"
+    ],
+    "s05_immutability": [
+      "s05_immutability"
+    ],
+    "s06_static_types": [
+      "s06_static_types"
+    ],
+    "s07_generic_types": [
+      "s07_generic_types"
+    ],
+    "s08_functions": [
+      "s08_functions"
+    ],
+    "s09_closures": [
+      "s09_closures"
+    ],
+    "s10_lambdas": [
+      "s10_lambdas"
+    ],
+    "s11_string_functions": [
+      "s11_string_functions"
+    ],
+    "s12_imports": [
+      "s12_imports"
+    ],
+    "s13_visibility": [
+      "s13_visibility"
+    ],
+    "s14_error_recovery": [
+      "s14_error_recovery"
+    ],
+    "s15_tracing": [
+      "s15_tracing"
+    ],
+    "s16_inputs": [
+      "s16_inputs"
+    ]
+  },
+  "k": 16,
+  "level": "s1",
+  "s": 1,
+  "source_sha256": "944ad1bc838ad390ff06f3191f658c4b2341e4cb099c21473b513d26f6419c75"
+}

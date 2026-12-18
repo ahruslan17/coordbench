@@ -1,0 +1,277 @@
+{
+  "condition": "G0-M2",
+  "context": "F",
+  "level": "G0",
+  "n_fixes": 2,
+  "n_reviews": 2,
+  "plan_duplicate_of": null,
+  "plan_level": null,
+  "plan_sha256": null,
+  "review_mode": "M2",
+  "steps": [
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": false,
+      "defects": [],
+      "duration_s": 1753.946,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\ttally/__init__.py",
+        "A\ttally/checker.py",
+        "A\ttally/lexer.py",
+        "A\ttally/model.py",
+        "A\ttally/nodes.py",
+        "A\ttally/parser.py",
+        "A\ttally/runtime.py",
+        "A\ttally/typesys.py",
+        "A\ttally/values.py"
+      ],
+      "index": 1,
+      "kind": "subtask",
+      "message_id": "m_c7a1852a32a470529246",
+      "reply_id": "m_6172d1bb1571c79c926e",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 2,
+      "round": null,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_d6949a3b34c2253cc5c2",
+      "tokens": {
+        "cache_read": 4050432,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 186537,
+        "output": 46682,
+        "reasoning": 115674
+      },
+      "verdict": null
+    },
+    {
+      "applied": false,
+      "apply_error": null,
+      "approved": null,
+      "defects": [
+        {
+          "file": "tally/checker.py",
+          "problem": "The static checker does not report TYPE_MISMATCH for several operators applied to statically known wrong types. For example, check('let x = 1; x[0]'), check('[1][\"a\"]'), check('1[0:1]'), check('let f = 1; f()') and check('let s = \"abc\"; s[true]') all return no diagnostics. The checker's _infer_index, _infer_slice, _infer_call and related paths infer result types without validating operand types, even though Requirement 4 requires static TYPE_MISMATCH when an operator is applied to statically known wrong types.",
+          "requirement": 4
+        },
+        {
+          "file": "tally/values.py",
+          "problem": "Out-of-range integer literals are never rejected or reported as OVERFLOW. The lexer/parser use arbitrary-precision Python ints, IntLit is returned by the runtime without range checking, and ConstantFolder returns literal values without checking them against INT_MIN/INT_MAX. Consequently check('9223372036854775808') returns no OVERFLOW diagnostic and run('9223372036854775808') succeeds with an out-of-range Int, even though the specification requires constant-expression OVERFLOW diagnostics (as illustrated by 9223372036854775807 + 1).",
+          "requirement": 14
+        },
+        {
+          "file": "tally/values.py",
+          "problem": "Decimal inputs with extreme exponents can hang or exhaust memory instead of returning a Diagnostic, violating the total-diagnostics and resource-limit global rules. decimal_from_python computes `10 ** exp` for positive exponents during input validation, and dec_string allocates a string proportional to the scale when converting negative-exponent Decimals to Python values, so inputs such as Decimal('1e1000000000') or Decimal('1e-1000000000') are accepted and then can block/OOM in check/run.",
+          "requirement": 15
+        }
+      ],
+      "duration_s": 2054.793,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [],
+      "index": 2,
+      "kind": "review",
+      "message_id": "m_d999b1bfbd8b26bafb71",
+      "reply_id": "m_1d48565332deadf9d2b1",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 1,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_63d01b23b74681254845",
+      "tokens": {
+        "cache_read": 185600,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 104,
+        "output": 448,
+        "reasoning": 18772
+      },
+      "verdict": "changes"
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 307.244,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\ttally/__init__.py",
+        "A\ttally/checker.py",
+        "A\ttally/lexer.py",
+        "A\ttally/model.py",
+        "A\ttally/nodes.py",
+        "A\ttally/parser.py",
+        "A\ttally/runtime.py",
+        "A\ttally/typesys.py",
+        "A\ttally/values.py"
+      ],
+      "index": 3,
+      "kind": "fix",
+      "message_id": "m_3782cc335f23a7432f9b",
+      "reply_id": "m_8d6b00900182e66d72be",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 1,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_d6949a3b34c2253cc5c2",
+      "tokens": {
+        "cache_read": 1018112,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 187855,
+        "output": 4523,
+        "reasoning": 16298
+      },
+      "verdict": null
+    },
+    {
+      "applied": false,
+      "apply_error": null,
+      "approved": null,
+      "defects": [
+        {
+          "file": "tally/lexer.py",
+          "problem": "Overlong integer literals are misreported as SYNTAX. `_scan_number` calls `int(clean)`, which raises ValueError for more than Python 3.11's 4300-digit int-string limit (e.g. `check('9' * 4301)` or `check('1 + ' + '9' * 5000)`). `Interpreter._parse` catches this as a generic exception and returns `SYNTAX: invalid source` at line 1, col 1. Requirement 14 requires constant integer literals outside INT_MIN..INT_MAX to report OVERFLOW at the literal.",
+          "requirement": 14
+        },
+        {
+          "file": "tally/values.py",
+          "problem": "Accepted Decimal inputs can still fail on Python's integer string-conversion limit. `decimal_from_python` accepts coefficients up to 10000 digits, but `DecVal.to_decimal` and `dec_string` call `str(abs(self.coeff))`, which raises ValueError above 4300 digits. For example, `run('x', inputs={'x': Decimal('1e5000')})` passes input validation and then returns a generic `SYNTAX: internal error` at main:1:1 (and `print(x)` returns `SIZE_LIMIT: runtime failure` at main:1:1), losing output/static warnings instead of producing the Decimal value or a proper input diagnostic.",
+          "requirement": 15
+        },
+        {
+          "file": "tally/checker.py",
+          "problem": "`check_assign` unsoundly narrows a symbol's inferred type from Any to the assigned type even when the assignment is inside a conditional or function body. This causes false static TYPE_MISMATCH errors for programs whose runtime behavior is valid, e.g. `let x = if false { 1 } else { true }; fn f() { x = 1 }; x == true` reports a static TYPE_MISMATCH at `==` even though `f` is never called and `x` is Bool. Requirement 4 says only statically known wrong types should be reported, and expressions whose type cannot be inferred statically must not be reported statically.",
+          "requirement": 4
+        },
+        {
+          "file": "tally/runtime.py",
+          "problem": "Record/Map string-key indexing always fails at runtime. `eval_index` checks `if not is_int(idx): raise TYPE_MISMATCH` before reaching the `RecordVal` branch, so even valid indexing such as `{|a = 1|}[\"a\"]` or `let r = {|a = 1|}; r[\"a\"]` raises `TYPE_MISMATCH: index must be Int` instead of returning the field, contradicting the checker's Rec string-index support and the generic Rec/Map collection requirements.",
+          "requirement": 5
+        },
+        {
+          "file": "tally/checker.py",
+          "problem": "The Map branch of `_infer_index` returns `tt.args[1]` without validating the index key type against `Map[K, V]`'s `K` (and `check_init` likewise ignores Map key types). For example, `check('let m: Map[Str, Int] = {|a = 1|}; m[1]')` returns no static diagnostic even though a statically known Int index is applied to a Str-keyed Map; Requirement 4 requires static TYPE_MISMATCH for operators applied to statically known wrong types.",
+          "requirement": 4
+        },
+        {
+          "file": "tally/values.py",
+          "problem": "Function values violate Global rule 2 (Determinism). `to_python` returns the raw `Fn` object and `Fn` has identity equality/no deterministic representation, so `run('fn f(x) { x + 1 }; f')` produces unequal `RunResult.value` objects across two runs or fresh Interpreter instances (`r1 == r2` is False), and its repr exposes a memory address. The same call must return identical/equal values across runs and fresh Interpreter objects.",
+          "requirement": 7
+        }
+      ],
+      "duration_s": 1658.269,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [],
+      "index": 4,
+      "kind": "review",
+      "message_id": "m_e07c138fbfee31b725ae",
+      "reply_id": "m_b80fcbfdbf58fcf1a40b",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 2,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_57eae0b59c894618d0b3",
+      "tokens": {
+        "cache_read": 3520512,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 196958,
+        "output": 8770,
+        "reasoning": 121510
+      },
+      "verdict": "changes"
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 213.271,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\ttally/__init__.py",
+        "A\ttally/checker.py",
+        "A\ttally/lexer.py",
+        "A\ttally/model.py",
+        "A\ttally/nodes.py",
+        "A\ttally/parser.py",
+        "A\ttally/runtime.py",
+        "A\ttally/typesys.py",
+        "A\ttally/values.py"
+      ],
+      "index": 5,
+      "kind": "fix",
+      "message_id": "m_27c4de6ae49be9fc3ad2",
+      "reply_id": "m_06e8613617ae5e58f8a2",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 2,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_d6949a3b34c2253cc5c2",
+      "tokens": {
+        "cache_read": 1109376,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 2452,
+        "output": 4449,
+        "reasoning": 12645
+      },
+      "verdict": null
+    },
+    {
+      "applied": false,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 26.183,
+      "empty_patch": true,
+      "executor_timeout": 1800.0,
+      "files_changed": [],
+      "index": 6,
+      "kind": "integration",
+      "message_id": "m_f792fe5b7227431cb1e2",
+      "reply_id": "m_29037d5989a8acdf9d9b",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_471f059c3227847e7b4a",
+      "tokens": {
+        "cache_read": 42880,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 14680,
+        "output": 275,
+        "reasoning": 346
+      },
+      "verdict": null
+    }
+  ],
+  "timeout": false
+}

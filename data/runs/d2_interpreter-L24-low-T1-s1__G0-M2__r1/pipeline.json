@@ -1,0 +1,307 @@
+{
+  "condition": "G0-M2",
+  "context": "F",
+  "level": "G0",
+  "n_fixes": 2,
+  "n_reviews": 2,
+  "plan_duplicate_of": null,
+  "plan_level": null,
+  "plan_sha256": null,
+  "review_mode": "M2",
+  "steps": [
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": false,
+      "defects": [],
+      "duration_s": 1802.025,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\tcellar/__init__.py",
+        "A\tcellar/checker.py",
+        "A\tcellar/formatter.py",
+        "A\tcellar/lexer.py",
+        "A\tcellar/model.py",
+        "A\tcellar/nodes.py",
+        "A\tcellar/parser.py",
+        "A\tcellar/runtime.py",
+        "A\tcellar/values.py"
+      ],
+      "index": 1,
+      "kind": "subtask",
+      "message_id": "m_bbf179c624acc3b8dcc4",
+      "reply_id": "m_06a93512dd518507c339",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 2,
+      "round": null,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_f958243229499332ef80",
+      "tokens": {
+        "cache_read": 2316160,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 172470,
+        "output": 44026,
+        "reasoning": 93879
+      },
+      "verdict": null
+    },
+    {
+      "applied": false,
+      "apply_error": null,
+      "approved": null,
+      "defects": [
+        {
+          "file": "cellar/checker.py",
+          "problem": "CheckSession.check strips all warnings whenever any diagnostic has severity error (`all_diags = [d for d in all_diags if d.severity != \"warning\"]`). The specification requires check to return all static diagnostics, including warnings, and run with a static error to report the static diagnostics rather than silently dropping warnings.",
+          "requirement": 21
+        },
+        {
+          "file": "cellar/runtime.py",
+          "problem": "run_evaluator returns `warnings + runtime_diags + [final error]` without sorting. Global rule 2 requires diagnostics sorted by (line, column) with errors before warnings at the same position. For example `const z = 0\\n10 / z\\nconst unused = 1` returns the UNUSED_VAR warning at line 3 before the DIV_ZERO error at line 2, and multiple ASSERT/runtime diagnostics can be out of source order.",
+          "requirement": 21
+        },
+        {
+          "file": "cellar/checker.py",
+          "problem": "check_builtin_static reports static TYPE_MISMATCH for wrong built-in argument types (e.g. `min(1, 2.0)`, `min(1, \"a\")`, `len(1)`, `sort([1], 1)`). Requirement 7 limits static TYPE_MISMATCH to declarations, operators, and if conditions; Requirements 13/14 specify wrong argument types and runtime errors of math functions (`ARG`, `OVERFLOW`, `TYPE_MISMATCH`) as runtime errors at the function name. As implemented, `run('print(\"x\")\\nmin(1, 2.0)')` produces no output and a static error instead of printing `x` before failing at runtime at `min`.",
+          "requirement": 14
+        },
+        {
+          "file": "cellar/runtime.py",
+          "problem": "USER_CODE_RE uses `^[A-Z][A-Z0-9_]*$` with `.match`, which also matches a string ending in a newline. Thus `raise \"E\\n\"` is accepted as the error code `E\\n` instead of reporting runtime TYPE_MISMATCH for a code not matching `[A-Z][A-Z0-9_]*`.",
+          "requirement": 11
+        },
+        {
+          "file": "cellar/runtime.py",
+          "problem": "`-9223372036854775808` is accepted by static constant folding via the special unary-minus literal case in checker.py, but runtime eval_expr evaluates the operand literal `9223372036854775808` first and rejects it as OVERFLOW before applying unary minus. check reports no diagnostic while run always fails OVERFLOW; the constant expression should either evaluate to INT_MIN consistently or be reported as a static OVERFLOW by constant folding.",
+          "requirement": 22
+        },
+        {
+          "file": "cellar/formatter.py",
+          "problem": "Block comment rendering breaks canonical formatting and idempotence. `format_source(\"/* a */\\n\\nconst x=1\")` returns `\"/* a */\\nconst x = 1\\n\"` and formatting that result again returns `\"/* a */const x = 1\\n\"`, violating idempotence and losing the source blank line. `format_source(\"if true {\\n /* c */\\n 1\\n}\")` returns `\"if true {\\n/* c */    1\\n}\\n\"`, placing the comment at column 1 instead of indenting inside the block and merging the following statement onto the comment line.",
+          "requirement": 20
+        },
+        {
+          "file": "cellar/formatter.py",
+          "problem": "Trailing whitespace inside line comments is preserved verbatim: `format_source(\"const x=1 # hi   \")` returns `\"const x = 1 # hi   \\n\"`, violating the requirement that formatter output has no trailing spaces.",
+          "requirement": 20
+        },
+        {
+          "file": "cellar/checker.py",
+          "problem": "Exported module declarations are created with warn_unused=True and never marked used by importers, so exported names that are actually imported and read still receive UNUSED_VAR warnings. For example with files `{'lib': 'export const answer = 40\\nexport const two = 2'}`, running `import \"lib\"; answer + two` returns UNUSED_VAR warnings for answer and two in file lib even though both are read. UNUSED_VAR must only be reported for variables that are never read.",
+          "requirement": 21
+        },
+        {
+          "file": "cellar/runtime.py",
+          "problem": "python_value_to_cellar recurses without cycle/depth protection. A cyclic list input (or sufficiently deep nested list) raises RecursionError, which propagates to Interpreter.run's generic fallback and produces Diagnostic('SYNTAX', file='main', line=1, col=1) instead of Diagnostic('INPUT', file='<inputs>', line=1, col=1) as required for disallowed input values.",
+          "requirement": 23
+        }
+      ],
+      "duration_s": 982.308,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [],
+      "index": 2,
+      "kind": "review",
+      "message_id": "m_a7b114cf8e785498e830",
+      "reply_id": "m_72e0dfa492b6199b1035",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 1,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_23403d7f41c74aacb926",
+      "tokens": {
+        "cache_read": 2465920,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 154169,
+        "output": 7582,
+        "reasoning": 70448
+      },
+      "verdict": "changes"
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 694.208,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\tcellar/__init__.py",
+        "A\tcellar/checker.py",
+        "A\tcellar/formatter.py",
+        "A\tcellar/lexer.py",
+        "A\tcellar/model.py",
+        "A\tcellar/nodes.py",
+        "A\tcellar/parser.py",
+        "A\tcellar/runtime.py",
+        "A\tcellar/values.py"
+      ],
+      "index": 3,
+      "kind": "fix",
+      "message_id": "m_e2834b686d9a133c4dcb",
+      "reply_id": "m_18173587ffac75ea657a",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 1,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_f958243229499332ef80",
+      "tokens": {
+        "cache_read": 7656960,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 69085,
+        "output": 17617,
+        "reasoning": 33881
+      },
+      "verdict": null
+    },
+    {
+      "applied": false,
+      "apply_error": null,
+      "approved": null,
+      "defects": [
+        {
+          "file": "cellar/checker.py",
+          "problem": "Unannotated mutable variables retain their inferred initializer type and assignments are checked against it (`expected = sym.type` in check_assign), so `mut x = 1; x = \"a\"; x` is rejected statically with TYPE_MISMATCH even though no declared type exists. Requirement 7 only compares assigned values against a declared type annotation; unannotated `mut` variables must be dynamically assignable (runtime enforces only explicit type annotations).",
+          "requirement": 7
+        },
+        {
+          "file": "cellar/checker.py",
+          "problem": "Function parameters without annotations inherit the type of their default value (`ptype = dt` in check_fun_decl). A default does not declare the parameter's type since callers may pass any type: `fun f(x = 1) { x + \"a\" }; f(\"b\")` is rejected statically with TYPE_MISMATCH despite being valid at runtime. Requirement 7 says statically uninferable expressions must not be reported statically.",
+          "requirement": 7
+        },
+        {
+          "file": "cellar/checker.py",
+          "problem": "UNUSED_VAR warnings are silently suppressed: check_assign sets `sym.warn_unused = False` on immutable assignment, so `check('const x = 1\\nx = 2')` reports only IMMUTABLE although x is declared and never read; check_var_decl also sets `warn_unused=not had_error`, so `const x = missing` never warns UNUSED_VAR. Requirement 21 requires UNUSED_VAR for every declared variable that is never read, independent of other diagnostics.",
+          "requirement": 21
+        },
+        {
+          "file": "cellar/formatter.py",
+          "problem": "Block comments are emitted verbatim without stripping trailing whitespace on their lines: `format_source('/* a   \\n b   */\\nconst x=1')` returns lines ending in spaces inside the comment. Requirement 20 requires formatter output to contain no trailing spaces (only line comments are normalized).",
+          "requirement": 20
+        },
+        {
+          "file": "cellar/parser.py",
+          "problem": "Converting integer literals with Python's int() (also via DecVal.from_literal in cellar/values.py) raises ValueError for literals over Python's digit limit and is not handled by parse_source. For `const x = ` + 5000 digits, check/run return Diagnostic('SYNTAX', 'internal check error', line=1, col=1) instead of static OVERFLOW at the literal token, and format_source returns the valid source unformatted. This violates Requirement 22 and Global rule 1's exact-position guarantee.",
+          "requirement": 22
+        },
+        {
+          "file": "cellar/runtime.py",
+          "problem": "Inputs are not visible to imported modules: CheckSession.load_module creates module CheckerContext without input_types and Evaluator.load_module executes modules in Env(None) rather than an environment containing the run inputs. With files={'lib': 'export const v = n + 1'}, run('import \"lib\"\\nv', inputs={'n': 41}) fails statically with UNDEFINED in lib and would not have n at runtime, violating Requirement 23's requirement that each input be available as a read-only global constant.",
+          "requirement": 23
+        }
+      ],
+      "duration_s": 1504.218,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [],
+      "index": 4,
+      "kind": "review",
+      "message_id": "m_c7c1bed89af244fb5a05",
+      "reply_id": "m_351f8f39a239e91820dd",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 2,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_b9ea50ef355281bf5055",
+      "tokens": {
+        "cache_read": 5072896,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 252581,
+        "output": 12323,
+        "reasoning": 139920
+      },
+      "verdict": "changes"
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 237.217,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\tcellar/__init__.py",
+        "A\tcellar/checker.py",
+        "A\tcellar/formatter.py",
+        "A\tcellar/lexer.py",
+        "A\tcellar/model.py",
+        "A\tcellar/nodes.py",
+        "A\tcellar/parser.py",
+        "A\tcellar/runtime.py",
+        "A\tcellar/values.py"
+      ],
+      "index": 5,
+      "kind": "fix",
+      "message_id": "m_ffa6a730189f307db75b",
+      "reply_id": "m_6023acfd4d775a2770ae",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 2,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_f958243229499332ef80",
+      "tokens": {
+        "cache_read": 3268224,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 20573,
+        "output": 5316,
+        "reasoning": 12478
+      },
+      "verdict": null
+    },
+    {
+      "applied": false,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 14.11,
+      "empty_patch": true,
+      "executor_timeout": 1800.0,
+      "files_changed": [],
+      "index": 6,
+      "kind": "integration",
+      "message_id": "m_b034837fb91b1dba1124",
+      "reply_id": "m_400272ad24ba9e2cfb19",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_fdd70ad7f51e0f5e6a77",
+      "tokens": {
+        "cache_read": 53888,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 17327,
+        "output": 267,
+        "reasoning": 51
+      },
+      "verdict": null
+    }
+  ],
+  "timeout": false
+}

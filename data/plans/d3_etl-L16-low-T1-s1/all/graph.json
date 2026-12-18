@@ -1,0 +1,653 @@
+{
+  "edges": [
+    {
+      "from": "pkg_init",
+      "kind": "imports",
+      "to": "engine"
+    },
+    {
+      "from": "pkg_init",
+      "kind": "imports",
+      "to": "model"
+    },
+    {
+      "from": "public_api",
+      "kind": "implemented_by",
+      "to": "engine"
+    },
+    {
+      "from": "engine",
+      "kind": "imports",
+      "to": "model"
+    },
+    {
+      "from": "engine",
+      "kind": "calls",
+      "to": "ops_registry"
+    },
+    {
+      "from": "engine",
+      "kind": "calls",
+      "to": "validation"
+    },
+    {
+      "from": "engine",
+      "kind": "calls",
+      "to": "readers"
+    },
+    {
+      "from": "inputs_dict",
+      "kind": "data_flow",
+      "to": "readers"
+    },
+    {
+      "from": "op_write_csv",
+      "kind": "data_flow",
+      "to": "outputs_dict"
+    },
+    {
+      "from": "engine",
+      "kind": "data_flow",
+      "to": "state_store"
+    },
+    {
+      "from": "readers",
+      "kind": "calls",
+      "to": "values"
+    },
+    {
+      "from": "readers",
+      "kind": "calls",
+      "to": "csvio"
+    },
+    {
+      "from": "readers",
+      "kind": "calls",
+      "to": "ops_registry"
+    },
+    {
+      "from": "op_read_csv",
+      "kind": "calls",
+      "to": "readers"
+    },
+    {
+      "from": "op_read_csv",
+      "kind": "calls",
+      "to": "csvio"
+    },
+    {
+      "from": "op_read_csv",
+      "kind": "registers",
+      "to": "ops_registry"
+    },
+    {
+      "from": "op_select",
+      "kind": "registers",
+      "to": "ops_registry"
+    },
+    {
+      "from": "op_filter",
+      "kind": "registers",
+      "to": "ops_registry"
+    },
+    {
+      "from": "op_filter",
+      "kind": "calls",
+      "to": "conditions"
+    },
+    {
+      "from": "conditions",
+      "kind": "calls",
+      "to": "values"
+    },
+    {
+      "from": "op_write_csv",
+      "kind": "registers",
+      "to": "ops_registry"
+    },
+    {
+      "from": "op_write_csv",
+      "kind": "calls",
+      "to": "csvio"
+    },
+    {
+      "from": "op_write_csv",
+      "kind": "calls",
+      "to": "values"
+    },
+    {
+      "from": "write_options",
+      "kind": "extends",
+      "to": "op_write_csv"
+    },
+    {
+      "from": "write_options",
+      "kind": "uses",
+      "to": "type_formats"
+    },
+    {
+      "from": "op_read_jsonl",
+      "kind": "calls",
+      "to": "readers"
+    },
+    {
+      "from": "op_read_jsonl",
+      "kind": "registers",
+      "to": "ops_registry"
+    },
+    {
+      "from": "op_read_fixed",
+      "kind": "calls",
+      "to": "readers"
+    },
+    {
+      "from": "op_read_fixed",
+      "kind": "registers",
+      "to": "ops_registry"
+    },
+    {
+      "from": "glob_paths",
+      "kind": "extends",
+      "to": "readers"
+    },
+    {
+      "from": "op_read_csv",
+      "kind": "calls",
+      "to": "glob_paths"
+    },
+    {
+      "from": "op_read_jsonl",
+      "kind": "calls",
+      "to": "glob_paths"
+    },
+    {
+      "from": "op_read_fixed",
+      "kind": "calls",
+      "to": "glob_paths"
+    },
+    {
+      "from": "type_formats",
+      "kind": "extends",
+      "to": "values"
+    },
+    {
+      "from": "allowed_values",
+      "kind": "extends",
+      "to": "type_formats"
+    },
+    {
+      "from": "readers",
+      "kind": "calls",
+      "to": "allowed_values"
+    },
+    {
+      "from": "keys",
+      "kind": "registers",
+      "to": "ops_registry"
+    },
+    {
+      "from": "readers",
+      "kind": "calls",
+      "to": "keys"
+    },
+    {
+      "from": "incremental",
+      "kind": "registers",
+      "to": "ops_registry"
+    },
+    {
+      "from": "readers",
+      "kind": "calls",
+      "to": "incremental"
+    },
+    {
+      "from": "incremental",
+      "kind": "data_flow",
+      "to": "state_store"
+    },
+    {
+      "from": "incremental",
+      "kind": "runs_before",
+      "to": "keys"
+    },
+    {
+      "from": "reject_threshold",
+      "kind": "extends",
+      "to": "engine"
+    },
+    {
+      "from": "incremental",
+      "kind": "depends_on",
+      "to": "reject_threshold"
+    },
+    {
+      "from": "op_window",
+      "kind": "registers",
+      "to": "ops_registry"
+    },
+    {
+      "from": "op_pivot",
+      "kind": "registers",
+      "to": "ops_registry"
+    },
+    {
+      "from": "op_unpivot",
+      "kind": "registers",
+      "to": "ops_registry"
+    },
+    {
+      "from": "op_bucket",
+      "kind": "registers",
+      "to": "ops_registry"
+    },
+    {
+      "from": "op_normalize",
+      "kind": "registers",
+      "to": "ops_registry"
+    },
+    {
+      "from": "op_check",
+      "kind": "registers",
+      "to": "ops_registry"
+    },
+    {
+      "from": "op_top",
+      "kind": "registers",
+      "to": "ops_registry"
+    },
+    {
+      "from": "op_window",
+      "kind": "calls",
+      "to": "values"
+    },
+    {
+      "from": "op_pivot",
+      "kind": "calls",
+      "to": "values"
+    },
+    {
+      "from": "op_top",
+      "kind": "calls",
+      "to": "values"
+    },
+    {
+      "from": "op_check",
+      "kind": "calls",
+      "to": "values"
+    },
+    {
+      "from": "op_bucket",
+      "kind": "calls",
+      "to": "values"
+    },
+    {
+      "from": "G1",
+      "kind": "acts_on",
+      "to": "values"
+    },
+    {
+      "from": "G1",
+      "kind": "acts_on",
+      "to": "type_formats"
+    },
+    {
+      "from": "G1",
+      "kind": "acts_on",
+      "to": "op_bucket"
+    },
+    {
+      "from": "G1",
+      "kind": "acts_on",
+      "to": "incremental"
+    },
+    {
+      "from": "G1",
+      "kind": "acts_on",
+      "to": "op_write_csv"
+    },
+    {
+      "from": "G2",
+      "kind": "acts_on",
+      "to": "glob_paths"
+    },
+    {
+      "from": "G2",
+      "kind": "acts_on",
+      "to": "op_window"
+    },
+    {
+      "from": "G2",
+      "kind": "acts_on",
+      "to": "op_pivot"
+    },
+    {
+      "from": "G2",
+      "kind": "acts_on",
+      "to": "op_top"
+    },
+    {
+      "from": "G2",
+      "kind": "acts_on",
+      "to": "keys"
+    },
+    {
+      "from": "G3",
+      "kind": "acts_on",
+      "to": "engine"
+    },
+    {
+      "from": "G3",
+      "kind": "acts_on",
+      "to": "readers"
+    },
+    {
+      "from": "G3",
+      "kind": "acts_on",
+      "to": "op_check"
+    },
+    {
+      "from": "G3",
+      "kind": "acts_on",
+      "to": "keys"
+    },
+    {
+      "from": "G3",
+      "kind": "acts_on",
+      "to": "reject_threshold"
+    },
+    {
+      "from": "REPORT_COUNTS",
+      "kind": "acts_on",
+      "to": "engine"
+    },
+    {
+      "from": "REPORT_COUNTS",
+      "kind": "acts_on",
+      "to": "op_pivot"
+    },
+    {
+      "from": "REPORT_COUNTS",
+      "kind": "acts_on",
+      "to": "op_unpivot"
+    },
+    {
+      "from": "REPORT_COUNTS",
+      "kind": "acts_on",
+      "to": "op_top"
+    },
+    {
+      "from": "REPORT_COUNTS",
+      "kind": "acts_on",
+      "to": "incremental"
+    },
+    {
+      "from": "PARAM_REGISTRY",
+      "kind": "acts_on",
+      "to": "ops_registry"
+    },
+    {
+      "from": "PARAM_REGISTRY",
+      "kind": "acts_on",
+      "to": "validation"
+    },
+    {
+      "from": "NULL_SEMANTICS",
+      "kind": "acts_on",
+      "to": "values"
+    },
+    {
+      "from": "NULL_SEMANTICS",
+      "kind": "acts_on",
+      "to": "conditions"
+    },
+    {
+      "from": "STATE_ATOMIC",
+      "kind": "acts_on",
+      "to": "state_store"
+    },
+    {
+      "from": "STATE_ATOMIC",
+      "kind": "acts_on",
+      "to": "reject_threshold"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "pkg_init",
+      "interface": "sensorium/__init__.py: exports Pipeline, PipelineError, Issue, Reject, StepReport, RunResult, CheckWarning, PlanStep",
+      "kind": "module"
+    },
+    {
+      "id": "model",
+      "interface": "sensorium/model.py: Issue(code, step, message); Reject(step, source, line, code, detail); StepReport(step, rows_in, rows_out, rows_used, filtered, rejected); CheckWarning(step, source, line, rule); RunResult(outputs, rejects, report, warnings); Row(values, source, line); PipelineError(issues, result=None)",
+      "kind": "module"
+    },
+    {
+      "id": "public_api",
+      "interface": "Pipeline(definition: dict, clock, state=None); validate() -> list[Issue] (never raises); run(inputs: dict[str, str|bytes]) -> RunResult, raises PipelineError(.issues, .result)",
+      "kind": "interface"
+    },
+    {
+      "id": "values",
+      "interface": "sensorium/values.py: TypeSpec(base, decimal_sep, format, allowed, ignore_case); SpecError; normalize_typespec(entry) -> TypeSpec; parse_text(text, ts) -> value (ValueError); parse_local_timestamp(naive) -> UTC datetime; format_value(value, base, *, decimal_sep='.', date_format='YYYY-MM-DD') -> str; sort_key(value)",
+      "kind": "module"
+    },
+    {
+      "id": "type_formats",
+      "interface": "values: TYPESPEC_KEYS; dict typespecs {'type','decimal_sep','format'}; base 'date' (datetime.date); format tokens YYYY MM DD HH MM(minutes after 'HH:') SS",
+      "kind": "interface"
+    },
+    {
+      "id": "allowed_values",
+      "interface": "values.apply_allowed(value, ts) -> value; raises values.NotAllowed -> reject NOT_ALLOWED; TYPESPEC_KEYS += {'allowed','ignore_case'}",
+      "kind": "interface"
+    },
+    {
+      "id": "csvio",
+      "interface": "sensorium/csvio.py: split_lines(text) -> list[str]; parse_records(lines, delimiter) -> iter[(line_no, fields|None)]; format_csv(header, rows, delimiter=',', quoting='minimal') -> str",
+      "kind": "module"
+    },
+    {
+      "id": "ops_registry",
+      "interface": "sensorium/ops/__init__.py: OpSpec(name, required, optional, reader, infer, execute); register(spec); OPS; READER_PARAMS: set[str]; READER_HOOKS: list[(priority, fn(ctx, rows, schema) -> rows)]",
+      "kind": "module"
+    },
+    {
+      "id": "engine",
+      "interface": "sensorium/engine.py: Pipeline; StepContext(step, inputs, clock, state, rows_in, rows_used, filter(n), reject(row, code, detail), reject_at(source, line, code, detail), warn(row, rule), pending_state)",
+      "kind": "module"
+    },
+    {
+      "id": "validation",
+      "interface": "infer(step, in_schema: Schema|None) -> (Schema|None, list[Issue]); issue codes DUPLICATE_ID, BAD_STEP, UNKNOWN_STEP, UNKNOWN_COLUMN, BAD_TYPE, MISSING_INPUT, TOO_MANY_REJECTS",
+      "kind": "interface"
+    },
+    {
+      "id": "readers",
+      "interface": "sensorium/readers.py: resolve_paths(pattern, inputs) -> list[str]; decode_lines(content, encoding) -> list[str|None]; run_reader(ctx, schema, raw_rows, convert) -> list[Row]",
+      "kind": "module"
+    },
+    {
+      "id": "glob_paths",
+      "interface": "readers.resolve_paths with '*' = [^/]*, code-point sorted; empty -> MISSING_INPUT",
+      "kind": "interface"
+    },
+    {
+      "id": "conditions",
+      "interface": "sensorium/conditions.py: check_condition(cond, schema) -> list[Issue]; eval_condition(cond, values, schema) -> bool",
+      "kind": "module"
+    },
+    {
+      "id": "op_read_csv",
+      "interface": "sensorium/ops/read_csv.py: read_csv(path, schema, delimiter=',', encoding='utf-8') + READER_PARAMS",
+      "kind": "module"
+    },
+    {
+      "id": "op_select",
+      "interface": "sensorium/ops/select.py: select(columns, rename={})",
+      "kind": "module"
+    },
+    {
+      "id": "op_filter",
+      "interface": "sensorium/ops/filter.py: filter(where)",
+      "kind": "module"
+    },
+    {
+      "id": "op_write_csv",
+      "interface": "sensorium/ops/write_csv.py: write_csv(path, columns=all) -> outputs[path]",
+      "kind": "module"
+    },
+    {
+      "id": "write_options",
+      "interface": "write_csv(delimiter, quoting='minimal'|'all', decimal_sep, date_format='YYYY-MM-DD', null='')",
+      "kind": "interface"
+    },
+    {
+      "id": "op_read_jsonl",
+      "interface": "sensorium/ops/read_jsonl.py: read_jsonl(path, schema) + READER_PARAMS",
+      "kind": "module"
+    },
+    {
+      "id": "op_read_fixed",
+      "interface": "sensorium/ops/read_fixed.py: read_fixed(path, fields=[{name,start,width,type}]) + READER_PARAMS",
+      "kind": "module"
+    },
+    {
+      "id": "keys",
+      "interface": "sensorium/keys.py: READER_PARAMS += {'key','on_duplicate'}; READER_HOOKS priority 20; codes NULL_KEY, DUPLICATE_KEY",
+      "kind": "module"
+    },
+    {
+      "id": "op_window",
+      "interface": "sensorium/ops/window.py: window(partition, order, fns{new: {fn, col, offset}})",
+      "kind": "module"
+    },
+    {
+      "id": "op_pivot",
+      "interface": "sensorium/ops/pivot.py: pivot(index, column, value, agg) -> static schema None",
+      "kind": "module"
+    },
+    {
+      "id": "op_unpivot",
+      "interface": "sensorium/ops/unpivot.py: unpivot(keep, columns, name_col, value_col)",
+      "kind": "module"
+    },
+    {
+      "id": "op_bucket",
+      "interface": "sensorium/ops/bucket.py: bucket(ts, size in 15m|1h|1d|7d) -> + bucket_start",
+      "kind": "module"
+    },
+    {
+      "id": "op_normalize",
+      "interface": "sensorium/ops/normalize.py: normalize(columns{col: [trim|lower|upper|nfc|collapse_spaces]})",
+      "kind": "module"
+    },
+    {
+      "id": "op_check",
+      "interface": "sensorium/ops/check.py: check(rules[{col, rule, min, max, pattern, level}]) -> CHECK_* rejects, CheckWarning",
+      "kind": "module"
+    },
+    {
+      "id": "reject_threshold",
+      "interface": "engine: max_reject_ratio (default 0.05); Fraction(rejects, reader rows_in) > ratio -> PipelineError(TOO_MANY_REJECTS, result=...) before state commit",
+      "kind": "interface"
+    },
+    {
+      "id": "op_top",
+      "interface": "sensorium/ops/top.py: top(by, n=5, desc=True, group=None)",
+      "kind": "module"
+    },
+    {
+      "id": "incremental",
+      "interface": "sensorium/incremental.py: READER_PARAMS += {'incremental'}; READER_HOOKS priority 10; ctx.pending_state[step_id] = canonical max",
+      "kind": "module"
+    },
+    {
+      "id": "state_store",
+      "interface": "dict-like state passed to Pipeline; key = reader step id, value = canonical watermark text; written only on successful run",
+      "kind": "data"
+    },
+    {
+      "id": "inputs_dict",
+      "interface": "inputs: dict path -> str|bytes",
+      "kind": "data"
+    },
+    {
+      "id": "outputs_dict",
+      "interface": "RunResult.outputs: dict path -> str",
+      "kind": "data"
+    },
+    {
+      "id": "G1",
+      "interface": "Global rule 1: timestamps to UTC on read, offset-less = Asia/Kolkata (ambiguous first, non-existent BAD_VALUE), all logic in UTC, written YYYY-MM-DDTHH:MM:SSZ",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "G2",
+      "interface": "Global rule 2: deterministic output; stable sorts; groups ascending with nulls last; no hash-order dependence",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "G3",
+      "interface": "Global rule 3: every non-emitted row is filtered (by a dropping step) or a Reject with closed code, source and original line; exceptions -> rejects",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "REPORT_COUNTS",
+      "interface": "StepReport accounting: rows_in, rows_out, rows_used, filtered, rejected per step",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "PARAM_REGISTRY",
+      "interface": "Every op/param is declared in the registry (OpSpec, READER_PARAMS, TYPESPEC_KEYS); anything undeclared is BAD_STEP; validate never raises",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "NULL_SEMANTICS",
+      "interface": "Empty field = null for every type; comparisons with null false; nulls sort last unless stated",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "STATE_ATOMIC",
+      "interface": "state changes only through pending_state committed after a successful run",
+      "kind": "crosscutting"
+    }
+  ],
+  "subtask_nodes": {
+    "all_1": [
+      "allowed_values",
+      "conditions",
+      "csvio",
+      "engine",
+      "glob_paths",
+      "incremental",
+      "inputs_dict",
+      "keys",
+      "model",
+      "op_bucket",
+      "op_check",
+      "op_filter",
+      "op_normalize",
+      "op_pivot",
+      "op_read_csv",
+      "op_read_fixed",
+      "op_read_jsonl",
+      "op_select",
+      "op_top",
+      "op_unpivot",
+      "op_window",
+      "op_write_csv",
+      "ops_registry",
+      "outputs_dict",
+      "pkg_init",
+      "public_api",
+      "readers",
+      "reject_threshold",
+      "state_store",
+      "type_formats",
+      "validation",
+      "values",
+      "write_options"
+    ]
+  }
+}

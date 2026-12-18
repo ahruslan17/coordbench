@@ -1,0 +1,1075 @@
+{
+  "edges": [
+    {
+      "from": "mod_service",
+      "kind": "imports",
+      "to": "mod_errors"
+    },
+    {
+      "from": "mod_service",
+      "kind": "imports",
+      "to": "mod_money"
+    },
+    {
+      "from": "mod_service",
+      "kind": "imports",
+      "to": "mod_time"
+    },
+    {
+      "from": "mod_service",
+      "kind": "imports",
+      "to": "mod_events"
+    },
+    {
+      "from": "mod_service",
+      "kind": "imports",
+      "to": "mod_model"
+    },
+    {
+      "from": "mod_service",
+      "kind": "imports",
+      "to": "mod_pricing"
+    },
+    {
+      "from": "mod_service",
+      "kind": "imports",
+      "to": "mod_promos"
+    },
+    {
+      "from": "mod_pricing",
+      "kind": "imports",
+      "to": "mod_money"
+    },
+    {
+      "from": "mod_pricing",
+      "kind": "imports",
+      "to": "mod_time"
+    },
+    {
+      "from": "mod_pricing",
+      "kind": "imports",
+      "to": "mod_promos"
+    },
+    {
+      "from": "mod_init",
+      "kind": "imports",
+      "to": "mod_service"
+    },
+    {
+      "from": "mod_init",
+      "kind": "imports",
+      "to": "mod_errors"
+    },
+    {
+      "from": "mod_init",
+      "kind": "imports",
+      "to": "mod_model"
+    },
+    {
+      "from": "mod_service",
+      "kind": "owns",
+      "to": "data_state"
+    },
+    {
+      "from": "data_state",
+      "kind": "contains",
+      "to": "data_ledger"
+    },
+    {
+      "from": "data_state",
+      "kind": "contains",
+      "to": "data_event_log"
+    },
+    {
+      "from": "data_state",
+      "kind": "contains",
+      "to": "data_waitlist"
+    },
+    {
+      "from": "mod_events",
+      "kind": "writes",
+      "to": "data_event_log"
+    },
+    {
+      "from": "api_book",
+      "kind": "calls",
+      "to": "hook_check_booking"
+    },
+    {
+      "from": "api_quote",
+      "kind": "calls",
+      "to": "hook_check_booking"
+    },
+    {
+      "from": "api_book",
+      "kind": "calls",
+      "to": "hook_create_booking"
+    },
+    {
+      "from": "api_book_bundle",
+      "kind": "calls",
+      "to": "hook_check_booking"
+    },
+    {
+      "from": "api_book_bundle",
+      "kind": "calls",
+      "to": "hook_create_booking"
+    },
+    {
+      "from": "api_reschedule",
+      "kind": "calls",
+      "to": "hook_check_available"
+    },
+    {
+      "from": "api_reschedule",
+      "kind": "calls",
+      "to": "mod_pricing"
+    },
+    {
+      "from": "api_reschedule",
+      "kind": "calls",
+      "to": "hook_refund"
+    },
+    {
+      "from": "api_join_waitlist",
+      "kind": "calls",
+      "to": "hook_check_available"
+    },
+    {
+      "from": "api_join_waitlist",
+      "kind": "writes",
+      "to": "data_waitlist"
+    },
+    {
+      "from": "hook_check_booking",
+      "kind": "calls",
+      "to": "hook_check_promo"
+    },
+    {
+      "from": "hook_check_booking",
+      "kind": "calls",
+      "to": "hook_member_may_book"
+    },
+    {
+      "from": "hook_check_booking",
+      "kind": "calls",
+      "to": "hook_check_available"
+    },
+    {
+      "from": "hook_member_may_book",
+      "kind": "calls",
+      "to": "hook_check_branch"
+    },
+    {
+      "from": "hook_member_may_book",
+      "kind": "calls",
+      "to": "hook_check_suspension"
+    },
+    {
+      "from": "hook_member_may_book",
+      "kind": "calls",
+      "to": "hook_check_debt"
+    },
+    {
+      "from": "hook_member_may_book",
+      "kind": "calls",
+      "to": "hook_check_limit"
+    },
+    {
+      "from": "hook_check_promo",
+      "kind": "reads",
+      "to": "mod_promos"
+    },
+    {
+      "from": "hook_check_limit",
+      "kind": "calls",
+      "to": "hook_current_tier"
+    },
+    {
+      "from": "hook_check_available",
+      "kind": "calls",
+      "to": "hook_conflicts"
+    },
+    {
+      "from": "hook_check_available",
+      "kind": "calls",
+      "to": "hook_item_blocked"
+    },
+    {
+      "from": "hook_create_booking",
+      "kind": "calls",
+      "to": "mod_pricing"
+    },
+    {
+      "from": "hook_create_booking",
+      "kind": "calls",
+      "to": "hook_current_tier"
+    },
+    {
+      "from": "hook_create_booking",
+      "kind": "writes",
+      "to": "data_ledger"
+    },
+    {
+      "from": "hook_create_booking",
+      "kind": "writes",
+      "to": "data_event_log"
+    },
+    {
+      "from": "mod_pricing",
+      "kind": "computes",
+      "to": "line_rental_seasonal"
+    },
+    {
+      "from": "mod_pricing",
+      "kind": "computes",
+      "to": "line_weekend"
+    },
+    {
+      "from": "mod_pricing",
+      "kind": "computes",
+      "to": "line_discount_select"
+    },
+    {
+      "from": "mod_pricing",
+      "kind": "computes",
+      "to": "line_tier"
+    },
+    {
+      "from": "line_weekend",
+      "kind": "data_flow",
+      "to": "line_rental_seasonal"
+    },
+    {
+      "from": "line_discount_select",
+      "kind": "data_flow",
+      "to": "line_weekend"
+    },
+    {
+      "from": "line_tier",
+      "kind": "data_flow",
+      "to": "line_discount_select"
+    },
+    {
+      "from": "hook_current_tier",
+      "kind": "calls",
+      "to": "hook_payments"
+    },
+    {
+      "from": "hook_payments",
+      "kind": "reads",
+      "to": "data_ledger"
+    },
+    {
+      "from": "api_cancel",
+      "kind": "calls",
+      "to": "hook_refund_fraction"
+    },
+    {
+      "from": "api_cancel",
+      "kind": "calls",
+      "to": "hook_refund"
+    },
+    {
+      "from": "api_cancel",
+      "kind": "calls",
+      "to": "hook_process_waitlist"
+    },
+    {
+      "from": "hook_refund",
+      "kind": "writes",
+      "to": "data_ledger"
+    },
+    {
+      "from": "api_pick_up",
+      "kind": "calls",
+      "to": "hook_item_blocked"
+    },
+    {
+      "from": "api_pick_up",
+      "kind": "calls",
+      "to": "hook_deposit"
+    },
+    {
+      "from": "api_return_item",
+      "kind": "calls",
+      "to": "hook_compute_charges"
+    },
+    {
+      "from": "api_return_item",
+      "kind": "calls",
+      "to": "hook_deposit"
+    },
+    {
+      "from": "api_return_item",
+      "kind": "calls",
+      "to": "hook_after_return_suspension"
+    },
+    {
+      "from": "api_return_item",
+      "kind": "calls",
+      "to": "hook_after_return_maintenance"
+    },
+    {
+      "from": "api_return_item",
+      "kind": "calls",
+      "to": "hook_after_return_branch"
+    },
+    {
+      "from": "api_return_item",
+      "kind": "calls",
+      "to": "hook_process_waitlist"
+    },
+    {
+      "from": "api_return_item",
+      "kind": "writes",
+      "to": "data_ledger"
+    },
+    {
+      "from": "hook_compute_charges",
+      "kind": "calls",
+      "to": "hook_grace"
+    },
+    {
+      "from": "hook_compute_charges",
+      "kind": "calls",
+      "to": "hook_fee_cap"
+    },
+    {
+      "from": "hook_grace",
+      "kind": "calls",
+      "to": "hook_current_tier"
+    },
+    {
+      "from": "hook_after_return_suspension",
+      "kind": "reads",
+      "to": "hook_grace"
+    },
+    {
+      "from": "hook_after_return_maintenance",
+      "kind": "calls",
+      "to": "hook_refund"
+    },
+    {
+      "from": "hook_process_waitlist",
+      "kind": "reads",
+      "to": "data_waitlist"
+    },
+    {
+      "from": "hook_process_waitlist",
+      "kind": "calls",
+      "to": "hook_check_available"
+    },
+    {
+      "from": "hook_process_waitlist",
+      "kind": "calls",
+      "to": "hook_member_may_book"
+    },
+    {
+      "from": "hook_process_waitlist",
+      "kind": "calls",
+      "to": "hook_create_booking"
+    },
+    {
+      "from": "hook_process_waitlist",
+      "kind": "calls",
+      "to": "hook_notify"
+    },
+    {
+      "from": "api_tick",
+      "kind": "calls",
+      "to": "hook_notify"
+    },
+    {
+      "from": "api_set_notifications",
+      "kind": "configures",
+      "to": "hook_notify"
+    },
+    {
+      "from": "hook_notify",
+      "kind": "writes",
+      "to": "data_event_log"
+    },
+    {
+      "from": "api_pay_debt",
+      "kind": "writes",
+      "to": "data_ledger"
+    },
+    {
+      "from": "api_member_status",
+      "kind": "calls",
+      "to": "hook_current_tier"
+    },
+    {
+      "from": "api_member_status",
+      "kind": "calls",
+      "to": "hook_suspended_until"
+    },
+    {
+      "from": "api_item_status",
+      "kind": "reads",
+      "to": "hook_item_blocked"
+    },
+    {
+      "from": "api_events",
+      "kind": "reads",
+      "to": "data_event_log"
+    },
+    {
+      "from": "api_invoice",
+      "kind": "reads",
+      "to": "data_state"
+    },
+    {
+      "from": "api_credit_notes",
+      "kind": "reads",
+      "to": "hook_refund"
+    },
+    {
+      "from": "api_complete_repair",
+      "kind": "configures",
+      "to": "hook_item_blocked"
+    },
+    {
+      "from": "api_transfer_item",
+      "kind": "configures",
+      "to": "hook_item_blocked"
+    },
+    {
+      "from": "api_item_branch",
+      "kind": "reads",
+      "to": "data_state"
+    },
+    {
+      "from": "api_add_bundle",
+      "kind": "writes",
+      "to": "data_state"
+    },
+    {
+      "from": "api_add_item",
+      "kind": "writes",
+      "to": "data_state"
+    },
+    {
+      "from": "api_add_member",
+      "kind": "writes",
+      "to": "data_state"
+    },
+    {
+      "from": "api_booking",
+      "kind": "reads",
+      "to": "data_state"
+    },
+    {
+      "from": "api_report",
+      "kind": "dispatches",
+      "to": "report_revenue"
+    },
+    {
+      "from": "api_report",
+      "kind": "dispatches",
+      "to": "report_utilization"
+    },
+    {
+      "from": "api_report",
+      "kind": "dispatches",
+      "to": "report_top_members"
+    },
+    {
+      "from": "api_report",
+      "kind": "dispatches",
+      "to": "report_overdue"
+    },
+    {
+      "from": "report_revenue",
+      "kind": "reads",
+      "to": "data_ledger"
+    },
+    {
+      "from": "report_utilization",
+      "kind": "reads",
+      "to": "data_state"
+    },
+    {
+      "from": "report_top_members",
+      "kind": "calls",
+      "to": "hook_payments"
+    },
+    {
+      "from": "report_overdue",
+      "kind": "calls",
+      "to": "hook_grace"
+    },
+    {
+      "from": "G1",
+      "kind": "enforces",
+      "to": "data_event_log"
+    },
+    {
+      "from": "G1",
+      "kind": "enforces",
+      "to": "mod_service"
+    },
+    {
+      "from": "G2",
+      "kind": "enforces",
+      "to": "mod_money"
+    },
+    {
+      "from": "G2",
+      "kind": "enforces",
+      "to": "mod_pricing"
+    },
+    {
+      "from": "G2",
+      "kind": "enforces",
+      "to": "hook_compute_charges"
+    },
+    {
+      "from": "G3",
+      "kind": "enforces",
+      "to": "mod_errors"
+    },
+    {
+      "from": "G3",
+      "kind": "enforces",
+      "to": "mod_service"
+    },
+    {
+      "from": "rule_CONV_TIME",
+      "kind": "enforces",
+      "to": "mod_time"
+    },
+    {
+      "from": "rule_BOOK_CHECK_ORDER",
+      "kind": "enforces",
+      "to": "hook_check_booking"
+    },
+    {
+      "from": "rule_RETURN_ORDER",
+      "kind": "enforces",
+      "to": "api_return_item"
+    },
+    {
+      "from": "rule_AVAILABILITY",
+      "kind": "enforces",
+      "to": "hook_check_available"
+    },
+    {
+      "from": "rule_TIER_DYNAMIC",
+      "kind": "enforces",
+      "to": "hook_current_tier"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "mod_errors",
+      "interface": "rental/errors.py: class DomainError(Exception) with .code: str; ERROR_CODES (11 codes)",
+      "kind": "module"
+    },
+    {
+      "id": "mod_money",
+      "interface": "rental/money.py: to_money(x: Decimal|str) -> Decimal (INVALID_ARGUMENT otherwise); q2(d) -> Decimal quantized 0.01 ROUND_HALF_EVEN",
+      "kind": "module"
+    },
+    {
+      "id": "mod_time",
+      "interface": "rental/timeutil.py: require_aware(dt) -> UTC datetime (INVALID_ARGUMENT if naive / not datetime); rental_days(start, end) -> int; DAY = timedelta(hours=24)",
+      "kind": "module"
+    },
+    {
+      "id": "mod_events",
+      "interface": "rental/events.py: EventLog.append(type, at, data) -> Event(seq, type, at, data); EventLog.since(seq) -> list[Event]",
+      "kind": "module"
+    },
+    {
+      "id": "mod_model",
+      "interface": "rental/model.py: Item, Member, BookingRecord, LedgerEntry, result views Booking, MemberStatus, Settlement, Event, Invoice, InvoiceLine, CreditNote",
+      "kind": "module"
+    },
+    {
+      "id": "mod_pricing",
+      "interface": "rental/pricing.py: CATEGORY_RATES, DEPOSITS, day_rate(category, day_start) -> Decimal, price_booking(category, start, end, tier, promo, now) -> PriceResult(lines: list[(kind, Decimal)], total: Decimal)",
+      "kind": "module"
+    },
+    {
+      "id": "mod_promos",
+      "interface": "rental/promos.py: PROMOS: dict[str, Promo(code, kind, value, valid_from, valid_to, max_uses)]",
+      "kind": "module"
+    },
+    {
+      "id": "mod_service",
+      "interface": "rental/service.py: class RentalService(clock) - in-memory state, _transactional decorator, all public methods",
+      "kind": "module"
+    },
+    {
+      "id": "mod_init",
+      "interface": "rental/__init__.py: exports RentalService, DomainError, Booking, MemberStatus, Settlement, Event, Invoice, InvoiceLine, CreditNote",
+      "kind": "module"
+    },
+    {
+      "id": "api_add_item",
+      "interface": "add_item(item_id: str, category: str, value: Decimal|str, branch_id: str = 'old_town') -> None; DUPLICATE_ID, INVALID_ARGUMENT, NOT_FOUND(branch); event ITEM_ADDED",
+      "kind": "interface"
+    },
+    {
+      "id": "api_add_member",
+      "interface": "add_member(member_id: str, name: str, tier: str = 'BRONZE', branch_id: str = 'old_town') -> None; DUPLICATE_ID, INVALID_ARGUMENT, NOT_FOUND(branch); event MEMBER_ADDED",
+      "kind": "interface"
+    },
+    {
+      "id": "api_book",
+      "interface": "book(member_id, item_id, start, end, promo_code=None) -> str booking id 'B<n>'; codes per BOOK_CHECK_ORDER; event BOOKED{auto: False}",
+      "kind": "interface"
+    },
+    {
+      "id": "api_quote",
+      "interface": "quote(member_id, item_id, start, end, promo_code=None) -> Decimal; same checks as book, read-only",
+      "kind": "interface"
+    },
+    {
+      "id": "api_booking",
+      "interface": "booking(booking_id) -> Booking(booking_id, member_id, item_id, start, end, status, price); NOT_FOUND",
+      "kind": "interface"
+    },
+    {
+      "id": "api_cancel",
+      "interface": "cancel(booking_id) -> Decimal refund; NOT_FOUND, INVALID_STATE; events CANCELLED{reason:'member'} then waitlist events",
+      "kind": "interface"
+    },
+    {
+      "id": "api_pick_up",
+      "interface": "pick_up(booking_id) -> None; NOT_FOUND, INVALID_STATE, ITEM_UNAVAILABLE; event PICKED_UP",
+      "kind": "interface"
+    },
+    {
+      "id": "api_return_item",
+      "interface": "return_item(booking_id, damaged=False, branch_id=None) -> Settlement(booking_id, charges, deposit_refund, debt_added); NOT_FOUND, INVALID_STATE, INVALID_ARGUMENT",
+      "kind": "interface"
+    },
+    {
+      "id": "api_pay_debt",
+      "interface": "pay_debt(member_id, amount) -> Decimal remaining debt; NOT_FOUND, INVALID_ARGUMENT; event DEBT_PAID",
+      "kind": "interface"
+    },
+    {
+      "id": "api_member_status",
+      "interface": "member_status(member_id) -> MemberStatus(member_id, tier, active_bookings, debt, suspended_until); NOT_FOUND",
+      "kind": "interface"
+    },
+    {
+      "id": "api_item_status",
+      "interface": "item_status(item_id) -> 'REPAIR'|'MAINTENANCE'|'IN_TRANSIT'|'RENTED'|'AVAILABLE'; NOT_FOUND",
+      "kind": "interface"
+    },
+    {
+      "id": "api_events",
+      "interface": "events(since_seq: int = 0) -> list[Event(seq, type, at, data)]",
+      "kind": "interface"
+    },
+    {
+      "id": "api_report",
+      "interface": "report(kind: str, arg) -> dispatch over _REPORTS registry; unknown kind -> INVALID_ARGUMENT",
+      "kind": "interface"
+    },
+    {
+      "id": "api_complete_repair",
+      "interface": "complete_repair(item_id) -> None; NOT_FOUND, INVALID_STATE; event REPAIR_COMPLETED",
+      "kind": "interface"
+    },
+    {
+      "id": "api_reschedule",
+      "interface": "reschedule(booking_id, new_start, new_end) -> Decimal delta; NOT_FOUND, INVALID_STATE, INVALID_PERIOD, ITEM_UNAVAILABLE; event RESCHEDULED",
+      "kind": "interface"
+    },
+    {
+      "id": "api_add_bundle",
+      "interface": "add_bundle(bundle_id, item_ids) -> None; INVALID_ARGUMENT, DUPLICATE_ID, NOT_FOUND; event BUNDLE_ADDED",
+      "kind": "interface"
+    },
+    {
+      "id": "api_book_bundle",
+      "interface": "book_bundle(member_id, bundle_id, start, end, promo_code=None) -> list[str]; all-or-nothing; BOOKED per item",
+      "kind": "interface"
+    },
+    {
+      "id": "api_join_waitlist",
+      "interface": "join_waitlist(member_id, item_id, start, end) -> int position; NOT_FOUND, INVALID_PERIOD, INVALID_STATE; event WAITLIST_JOINED",
+      "kind": "interface"
+    },
+    {
+      "id": "api_invoice",
+      "interface": "invoice(booking_id) -> Invoice(lines: list[InvoiceLine(kind, amount)], total); NOT_FOUND",
+      "kind": "interface"
+    },
+    {
+      "id": "api_credit_notes",
+      "interface": "credit_notes(booking_id) -> list[CreditNote(booking_id, amount<0, reason)]; NOT_FOUND",
+      "kind": "interface"
+    },
+    {
+      "id": "api_tick",
+      "interface": "tick() -> None; NOTIFICATION{kind:'reminder'} per due PICKED_UP booking, at most once",
+      "kind": "interface"
+    },
+    {
+      "id": "api_set_notifications",
+      "interface": "set_notifications(member_id, kinds: set[str]) -> None; NOT_FOUND, INVALID_ARGUMENT; event NOTIFICATIONS_SET{kinds: sorted list}",
+      "kind": "interface"
+    },
+    {
+      "id": "api_item_branch",
+      "interface": "item_branch(item_id) -> str; NOT_FOUND",
+      "kind": "interface"
+    },
+    {
+      "id": "api_transfer_item",
+      "interface": "transfer_item(item_id, to_branch) -> None; NOT_FOUND, INVALID_ARGUMENT, INVALID_STATE; event TRANSFER_STARTED{item_id, to_branch, until}",
+      "kind": "interface"
+    },
+    {
+      "id": "hook_check_booking",
+      "interface": "_check_booking(member_id, item_id, start, end, promo_code, now, ignore_booking_id=None) -> (member, item, promo); ordered steps 1-8",
+      "kind": "hook"
+    },
+    {
+      "id": "hook_member_may_book",
+      "interface": "_member_may_book(member, item, now) -> None, raises WRONG_BRANCH/MEMBER_SUSPENDED/DEBT_LIMIT/LIMIT_EXCEEDED (steps 4-7)",
+      "kind": "hook"
+    },
+    {
+      "id": "hook_check_promo",
+      "interface": "_check_promo(promo_code, now) -> Promo|None; PROMO_INVALID",
+      "kind": "hook"
+    },
+    {
+      "id": "hook_check_branch",
+      "interface": "_check_branch(member, item) -> None; WRONG_BRANCH",
+      "kind": "hook"
+    },
+    {
+      "id": "hook_check_suspension",
+      "interface": "_check_suspension(member, now) -> None; MEMBER_SUSPENDED",
+      "kind": "hook"
+    },
+    {
+      "id": "hook_check_debt",
+      "interface": "_check_debt(member) -> None; DEBT_LIMIT when debt > 20.00",
+      "kind": "hook"
+    },
+    {
+      "id": "hook_check_limit",
+      "interface": "_check_limit(member, now) -> None; LIMIT_EXCEEDED (BRONZE 1, SILVER 4, GOLD 5)",
+      "kind": "hook"
+    },
+    {
+      "id": "hook_check_available",
+      "interface": "_check_available(item, start, end, now, ignore_booking_id=None) -> None; ITEM_UNAVAILABLE",
+      "kind": "hook"
+    },
+    {
+      "id": "hook_conflicts",
+      "interface": "_conflicts(new_start, new_end, booking, now) -> bool; occupied interval incl. 4 h buffer",
+      "kind": "hook"
+    },
+    {
+      "id": "hook_item_blocked",
+      "interface": "_item_blocked_for(item, start, end, now) -> bool; _item_blocked_now(item, now) -> bool (repair, maintenance, transit)",
+      "kind": "hook"
+    },
+    {
+      "id": "hook_create_booking",
+      "interface": "_create_booking(member, item, start, end, promo_code, now, auto=False) -> BookingRecord; PRICE ledger, promo use, BOOKED event",
+      "kind": "hook"
+    },
+    {
+      "id": "hook_current_tier",
+      "interface": "_current_tier(member, now) -> 'BRONZE'|'SILVER'|'GOLD'",
+      "kind": "hook"
+    },
+    {
+      "id": "hook_payments",
+      "interface": "_payments(member_id, lo, hi, *, lo_open, hi_open) -> Decimal (PRICE - REFUND + DEBT_PAYMENT)",
+      "kind": "hook"
+    },
+    {
+      "id": "hook_grace",
+      "interface": "_grace(member, now) -> timedelta; _lateness(booking, member, at) -> timedelta; _is_overdue(booking, now) -> bool",
+      "kind": "hook"
+    },
+    {
+      "id": "hook_compute_charges",
+      "interface": "_compute_charges(booking, member, item, damaged, branch_id, now) -> dict[str, Decimal] in order late_fee, damage_fee, branch_fee",
+      "kind": "hook"
+    },
+    {
+      "id": "hook_fee_cap",
+      "interface": "fee cap inside _compute_charges: late_fee + damage_fee <= item value (late reduced first)",
+      "kind": "hook"
+    },
+    {
+      "id": "hook_deposit",
+      "interface": "_hold_deposit(booking) -> None; _settle_deposit(booking, total_charges) -> (deposit_refund, shortfall)",
+      "kind": "hook"
+    },
+    {
+      "id": "hook_refund_fraction",
+      "interface": "_refund_fraction(booking, now) -> Decimal 1 | 0.5 | 0",
+      "kind": "hook"
+    },
+    {
+      "id": "hook_refund",
+      "interface": "_refund(booking, amount, reason, now) -> None; REFUND ledger + CreditNote when amount > 0",
+      "kind": "hook"
+    },
+    {
+      "id": "hook_after_return_suspension",
+      "interface": "_after_return_suspension(member, booking, now) -> None; may emit SUSPENDED{member_id, until}",
+      "kind": "hook"
+    },
+    {
+      "id": "hook_after_return_maintenance",
+      "interface": "_after_return_maintenance(item, now) -> None; may emit MAINTENANCE_STARTED + CANCELLED{reason:'maintenance'}",
+      "kind": "hook"
+    },
+    {
+      "id": "hook_after_return_branch",
+      "interface": "_after_return_branch(item, branch_id) -> None; moves item",
+      "kind": "hook"
+    },
+    {
+      "id": "hook_process_waitlist",
+      "interface": "_process_waitlist(item, now) -> None; auto BOOKED + NOTIFICATION{kind:'waitlist'}",
+      "kind": "hook"
+    },
+    {
+      "id": "hook_notify",
+      "interface": "_notify(member_id, kind, booking_id) -> None; NOTIFICATION unless kind disabled",
+      "kind": "hook"
+    },
+    {
+      "id": "hook_suspended_until",
+      "interface": "_suspended_until(member, now) -> datetime|None",
+      "kind": "hook"
+    },
+    {
+      "id": "line_rental_seasonal",
+      "interface": "rental line: sum of day_rate (x1.15 for day starts in Jul/Aug/Sep)",
+      "kind": "price_line"
+    },
+    {
+      "id": "line_weekend",
+      "interface": "weekend_surcharge line: 10% of seasonal day rate on Sat/Sun day starts",
+      "kind": "price_line"
+    },
+    {
+      "id": "line_discount_select",
+      "interface": "_select_discount(gross, n_days, promo, now) -> (kind, amount): duration_discount 7.5/15/25% vs promo_discount (larger; tie -> duration)",
+      "kind": "price_line"
+    },
+    {
+      "id": "line_tier",
+      "interface": "tier_discount line: 0/5/8% of (gross - discount)",
+      "kind": "price_line"
+    },
+    {
+      "id": "report_revenue",
+      "interface": "_REPORTS['revenue'](arg=(year, month)) -> dict[category, Decimal]",
+      "kind": "report"
+    },
+    {
+      "id": "report_utilization",
+      "interface": "_REPORTS['utilization'](arg=(from_, to)) -> dict[item_id, Decimal 4dp]",
+      "kind": "report"
+    },
+    {
+      "id": "report_top_members",
+      "interface": "_REPORTS['top_members'](arg=(from_, to)) -> list[(member_id, Decimal)] max 3",
+      "kind": "report"
+    },
+    {
+      "id": "report_overdue",
+      "interface": "_REPORTS['overdue'](arg=None) -> list[booking_id]",
+      "kind": "report"
+    },
+    {
+      "id": "data_state",
+      "interface": "_State: items, members, bookings, counters, promo_uses, bundles, waitlists, ledger, events (deep-copied per transaction)",
+      "kind": "data"
+    },
+    {
+      "id": "data_ledger",
+      "interface": "ledger: list[LedgerEntry(at, member_id, booking_id, category, kind PRICE|REFUND|FEE|DEBT_PAYMENT, amount>0)]",
+      "kind": "data"
+    },
+    {
+      "id": "data_event_log",
+      "interface": "event log: seq from 1, +1 per event, no gaps",
+      "kind": "data"
+    },
+    {
+      "id": "data_waitlist",
+      "interface": "per-item FIFO queue of (member_id, start, end)",
+      "kind": "data"
+    },
+    {
+      "id": "G1",
+      "interface": "Global rule 1 (contract docs: rule_GR1_AUDIT_LOG): exact events per successful call in listed order; failing call records nothing and changes nothing; read-only calls never record",
+      "kind": "crosscutting_rule"
+    },
+    {
+      "id": "G2",
+      "interface": "Global rule 2 (contract docs: rule_GR2_MONEY): all returned money Decimal exponent -2; round once per line half-even; totals = sums of rounded lines",
+      "kind": "crosscutting_rule"
+    },
+    {
+      "id": "G3",
+      "interface": "Global rule 3 (contract docs: rule_GR3_ERRORS): only DomainError with one of 11 codes; malformed values -> INVALID_ARGUMENT",
+      "kind": "crosscutting_rule"
+    },
+    {
+      "id": "rule_CONV_TIME",
+      "interface": "Clock injected, now read once per call, aware UTC datetimes, half-open periods",
+      "kind": "crosscutting_rule"
+    },
+    {
+      "id": "rule_BOOK_CHECK_ORDER",
+      "interface": "NOT_FOUND, INVALID_PERIOD, PROMO_INVALID, WRONG_BRANCH, MEMBER_SUSPENDED, DEBT_LIMIT, LIMIT_EXCEEDED, ITEM_UNAVAILABLE",
+      "kind": "crosscutting_rule"
+    },
+    {
+      "id": "rule_RETURN_ORDER",
+      "interface": "return steps: RETURNED, charges, deposit, debt, suspension, maintenance, branch, waitlist",
+      "kind": "crosscutting_rule"
+    },
+    {
+      "id": "rule_AVAILABILITY",
+      "interface": "occupied intervals of active bookings (+4 h buffer, overdue -> +inf) and repair/maintenance/transit blocks",
+      "kind": "crosscutting_rule"
+    },
+    {
+      "id": "rule_TIER_DYNAMIC",
+      "interface": "tier = max(base, earned in (now-90d, now]) recomputed at every use",
+      "kind": "crosscutting_rule"
+    }
+  ],
+  "subtask_nodes": {
+    "s2_1": [
+      "G1",
+      "G2",
+      "G3",
+      "api_add_item",
+      "api_add_member",
+      "api_book",
+      "api_booking",
+      "api_cancel",
+      "api_complete_repair",
+      "api_events",
+      "api_item_status",
+      "api_member_status",
+      "api_pay_debt",
+      "api_pick_up",
+      "api_quote",
+      "api_report",
+      "api_return_item",
+      "data_event_log",
+      "data_ledger",
+      "data_state",
+      "hook_check_available",
+      "hook_check_booking",
+      "hook_compute_charges",
+      "hook_conflicts",
+      "hook_create_booking",
+      "hook_item_blocked",
+      "hook_member_may_book",
+      "hook_refund",
+      "line_rental_seasonal",
+      "mod_errors",
+      "mod_events",
+      "mod_init",
+      "mod_model",
+      "mod_money",
+      "mod_pricing",
+      "mod_service",
+      "mod_time",
+      "rule_AVAILABILITY",
+      "rule_BOOK_CHECK_ORDER",
+      "rule_CONV_TIME",
+      "rule_RETURN_ORDER"
+    ],
+    "s2_10": [
+      "api_join_waitlist",
+      "api_tick",
+      "data_waitlist",
+      "hook_notify",
+      "hook_process_waitlist"
+    ],
+    "s2_11": [
+      "api_invoice",
+      "hook_after_return_maintenance",
+      "hook_item_blocked"
+    ],
+    "s2_12": [
+      "api_credit_notes",
+      "api_reschedule",
+      "hook_refund"
+    ],
+    "s2_13": [
+      "report_revenue",
+      "report_utilization"
+    ],
+    "s2_14": [
+      "api_set_notifications",
+      "hook_notify",
+      "report_overdue"
+    ],
+    "s2_15": [
+      "api_item_branch",
+      "api_transfer_item",
+      "hook_check_branch",
+      "hook_item_blocked"
+    ],
+    "s2_16": [
+      "hook_after_return_branch",
+      "hook_compute_charges",
+      "hook_fee_cap"
+    ],
+    "s2_2": [
+      "line_tier",
+      "line_weekend"
+    ],
+    "s2_3": [
+      "hook_check_promo",
+      "line_discount_select",
+      "mod_promos"
+    ],
+    "s2_4": [
+      "hook_deposit"
+    ],
+    "s2_5": [
+      "hook_compute_charges",
+      "hook_grace"
+    ],
+    "s2_6": [
+      "hook_check_debt",
+      "hook_refund_fraction"
+    ],
+    "s2_7": [
+      "api_add_bundle",
+      "api_book_bundle",
+      "hook_check_limit"
+    ],
+    "s2_8": [
+      "hook_current_tier",
+      "hook_payments",
+      "report_top_members",
+      "rule_TIER_DYNAMIC"
+    ],
+    "s2_9": [
+      "hook_after_return_suspension",
+      "hook_check_suspension",
+      "hook_conflicts",
+      "hook_suspended_until"
+    ]
+  }
+}

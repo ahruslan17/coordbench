@@ -1,0 +1,636 @@
+{
+  "condition": "G2-M2-T",
+  "context": "T",
+  "level": "G2",
+  "n_fixes": 4,
+  "n_reviews": 6,
+  "plan_duplicate_of": null,
+  "plan_level": "s8",
+  "plan_sha256": "918e71f967003b061ad750b7f43873f4738b6ea0c9ee4ca7f8075a1bdafcf283",
+  "review_mode": "M2",
+  "steps": [
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": true,
+      "defects": [],
+      "duration_s": 1804.509,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\tcellar/__init__.py",
+        "A\tcellar/ast.py",
+        "A\tcellar/builtins.py",
+        "A\tcellar/checker.py",
+        "A\tcellar/diagnostics.py",
+        "A\tcellar/evaluator.py",
+        "A\tcellar/lexer.py",
+        "A\tcellar/modules.py",
+        "A\tcellar/parser.py",
+        "A\tcellar/values.py"
+      ],
+      "index": 1,
+      "kind": "subtask",
+      "message_id": "m_f7251bac916cc2b506f9",
+      "reply_id": "m_382aa561042b24aed0c0",
+      "reply_kind": "result",
+      "requirements": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        11,
+        18,
+        19
+      ],
+      "review_rounds": 2,
+      "round": null,
+      "spec_slice": "spec/s8_1.md",
+      "spec_slice_bytes": 14707,
+      "subtask_id": "s8_1",
+      "thread_id": "t_5a7159f0fb6072d8b4fa",
+      "tokens": {
+        "cache_read": 1669120,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 178190,
+        "output": 32139,
+        "reasoning": 92945
+      },
+      "verdict": null
+    },
+    {
+      "applied": false,
+      "apply_error": null,
+      "approved": null,
+      "defects": [
+        {
+          "file": "cellar/values.py",
+          "problem": "unary_op negates Decimals using the ambient default decimal context (precision 28) instead of a sufficiently precise local context, so unary minus on a Dec with more than 28 significant digits rounds the value and loses its written scale (e.g. -123456789012345678901234567890.50 becomes -1.234567890123456789012345679E+29). The specification requires exact Decimal arithmetic with a local high-precision context and unary '-' to preserve scale.",
+          "requirement": 2
+        },
+        {
+          "file": "cellar/parser.py",
+          "problem": "Parser.parse() only enforces nesting depth through its own counter, but does not guard Python recursion. With the default interpreter recursion limit, directly calling cellar.parser.parse on a valid source nested ~100 levels deep (well below the specified 500 limit) raises RecursionError instead of returning an ast.Program, and nesting >500 may raise RecursionError instead of CellarError DEPTH_LIMIT at the offending token. The parser interface should not raise host exceptions and should enforce the 500-depth limit for direct callers too.",
+          "requirement": 1
+        },
+        {
+          "file": "cellar/lexer.py",
+          "problem": "Integer literals with more than roughly 4300 leading zeros are falsely rejected as OVERFLOW because the lexer checks the significant length correctly but then calls int(clean) on the full digit string, hitting Python's int string-conversion limit. The token's canonical value is in range (for example 5000 zeros followed by 1 or by 0) and should parse as an Int literal.",
+          "requirement": 1
+        },
+        {
+          "file": "cellar/lexer.py",
+          "problem": "Malformed integer/decimal literals containing misplaced underscores report SYNTAX at the underscore position rather than at the first character of the offending numeric token (e.g. 1__0 reports 1:2 instead of 1:1, 1.0_ reports 1:4 instead of 1:1). The specification requires a diagnostic position at the first character of the offending token.",
+          "requirement": 1
+        },
+        {
+          "file": "cellar/evaluator.py",
+          "problem": "call_function interleaves binding supplied parameters with evaluating missing defaults inside a single parameter loop. The specification requires all explicit arguments to be evaluated left-to-right and bound before any missing parameter default is evaluated in the function scope. As a result, an earlier parameter's default that references a later parameter supplied explicitly can resolve an outer binding instead of that bound parameter (e.g. 'const b = 99; fun f(a = b, b = 1) { a }; f(b = 2)' returns 99 instead of 2).",
+          "requirement": 10
+        }
+      ],
+      "duration_s": 1838.815,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [],
+      "index": 2,
+      "kind": "review",
+      "message_id": "m_d3bc92a54c556455a5ed",
+      "reply_id": "m_f6a753a76d713cfcdada",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 1,
+      "spec_slice": "spec/s8_1.md",
+      "spec_slice_bytes": 14707,
+      "subtask_id": "s8_1",
+      "thread_id": "t_f4eb31536c50b4950f54",
+      "tokens": {
+        "cache_read": 192768,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 95,
+        "output": 616,
+        "reasoning": 533
+      },
+      "verdict": "changes"
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 212.935,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\tcellar/__init__.py",
+        "A\tcellar/ast.py",
+        "A\tcellar/builtins.py",
+        "A\tcellar/checker.py",
+        "A\tcellar/diagnostics.py",
+        "A\tcellar/evaluator.py",
+        "A\tcellar/lexer.py",
+        "A\tcellar/modules.py",
+        "A\tcellar/parser.py",
+        "A\tcellar/values.py"
+      ],
+      "index": 3,
+      "kind": "fix",
+      "message_id": "m_8ddec6e350730b94d279",
+      "reply_id": "m_eb6107d4edd64f3a7e07",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 1,
+      "spec_slice": "spec/s8_1.md",
+      "spec_slice_bytes": 14707,
+      "subtask_id": "s8_1",
+      "thread_id": "t_5a7159f0fb6072d8b4fa",
+      "tokens": {
+        "cache_read": 1102039,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 379450,
+        "output": 4740,
+        "reasoning": 2856
+      },
+      "verdict": null
+    },
+    {
+      "applied": false,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 1747.0,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [],
+      "index": 4,
+      "kind": "review",
+      "message_id": "m_c5b0844edc3b5baf735c",
+      "reply_id": "m_780bc50bf7e2d1b1634e",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 2,
+      "spec_slice": "spec/s8_1.md",
+      "spec_slice_bytes": 14707,
+      "subtask_id": "s8_1",
+      "thread_id": "t_60d933587d599c090ac4",
+      "tokens": {
+        "cache_read": 2577152,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 278270,
+        "output": 10043,
+        "reasoning": 110673
+      },
+      "verdict": "approve"
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": true,
+      "defects": [],
+      "duration_s": 1266.322,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\tcellar/ast.py",
+        "M\tcellar/builtins.py",
+        "M\tcellar/checker.py",
+        "M\tcellar/evaluator.py",
+        "M\tcellar/lexer.py",
+        "M\tcellar/parser.py",
+        "M\tcellar/values.py"
+      ],
+      "index": 5,
+      "kind": "subtask",
+      "message_id": "m_520efa75d71f08ef87be",
+      "reply_id": "m_8baf0bb00bd11b245341",
+      "reply_kind": "result",
+      "requirements": [
+        6,
+        9,
+        13,
+        14,
+        15,
+        16,
+        17,
+        22
+      ],
+      "review_rounds": 2,
+      "round": null,
+      "spec_slice": "spec/s8_2.md",
+      "spec_slice_bytes": 13570,
+      "subtask_id": "s8_2",
+      "thread_id": "t_3be4b2a9818db00d613b",
+      "tokens": {
+        "cache_read": 2524672,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 155279,
+        "output": 18695,
+        "reasoning": 67900
+      },
+      "verdict": null
+    },
+    {
+      "applied": false,
+      "apply_error": null,
+      "approved": null,
+      "defects": [
+        {
+          "file": "cellar/builtins.py",
+          "problem": "_builtin_fmt converts negative rounded Decimals with `absval = -rounded` under the default Decimal context (precision 28). This silently rounds large negative Dec values and loses digits, e.g. fmt(-123456789012345678901234567890.123456, 6) outputs -123'456'789'012'345'678'901'234'567'900.000000 instead of -123'456'789'012'345'678'901'234'567'890.123456. It must use a context-free operation such as rounded.copy_negate()/copy_abs() so the exact rounded value is formatted.",
+          "requirement": 16
+        },
+        {
+          "file": "cellar/parser.py",
+          "problem": "Negative decimal literal patterns are built with `value = -nxt.value`, which applies the default Decimal context precision and rounds Dec literals with more than 28 significant digits. For example, `case -123456789012345678901234567890.12 { -123456789012345678901234567890.12 => 1, _ => 0 }` returns 0 instead of matching. Negative Dec patterns must negate exactly (e.g. copy_negate()).",
+          "requirement": 9
+        },
+        {
+          "file": "cellar/lexer.py",
+          "problem": "The lexer discards newlines whenever any delimiter is open, so newline-separated case arms inside parentheses, brackets, or record braces are not tokenized as NEWLINE separators and fail to parse: `print(case 1 {\\n  1 => 10\\n  _ => 20\\n})` gives SYNTAX at the second arm. Requirement 9 allows arms separated by commas or newlines in any expression context. Newlines separating case arms must remain visible to the parser even when the case expression is nested in (), [], or {| |}.",
+          "requirement": 9
+        },
+        {
+          "file": "cellar/builtins.py",
+          "problem": "`split` is registered with static_return_type=\"List\" rather than a list-of-Str static type. Requirement 13 requires registering Str or List[Str] for T16; the bare List loses the element type Str, so static typing cannot distinguish `split(...)` from a list of arbitrary elements.",
+          "requirement": 13
+        }
+      ],
+      "duration_s": 1518.491,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [],
+      "index": 6,
+      "kind": "review",
+      "message_id": "m_f7fcf5d747d7ff41c653",
+      "reply_id": "m_11bca5d88fd601ed5cee",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 1,
+      "spec_slice": "spec/s8_2.md",
+      "spec_slice_bytes": 13570,
+      "subtask_id": "s8_2",
+      "thread_id": "t_e0051c697318525b9216",
+      "tokens": {
+        "cache_read": 3030016,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 201663,
+        "output": 8521,
+        "reasoning": 86146
+      },
+      "verdict": "changes"
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 206.481,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\tcellar/ast.py",
+        "M\tcellar/builtins.py",
+        "M\tcellar/checker.py",
+        "M\tcellar/evaluator.py",
+        "M\tcellar/lexer.py",
+        "M\tcellar/parser.py",
+        "M\tcellar/values.py"
+      ],
+      "index": 7,
+      "kind": "fix",
+      "message_id": "m_4adb8ce83aa70f710b46",
+      "reply_id": "m_8e5beb3b2c152433fa56",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 1,
+      "spec_slice": "spec/s8_2.md",
+      "spec_slice_bytes": 13570,
+      "subtask_id": "s8_2",
+      "thread_id": "t_3be4b2a9818db00d613b",
+      "tokens": {
+        "cache_read": 803584,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 12463,
+        "output": 3379,
+        "reasoning": 6869
+      },
+      "verdict": null
+    },
+    {
+      "applied": false,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 1598.122,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [],
+      "index": 8,
+      "kind": "review",
+      "message_id": "m_b805f98b20d3cb738613",
+      "reply_id": "m_5b0e9ea89f7362613e79",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 2,
+      "spec_slice": "spec/s8_2.md",
+      "spec_slice_bytes": 13570,
+      "subtask_id": "s8_2",
+      "thread_id": "t_8cc2b04e3d11ff34896d",
+      "tokens": {
+        "cache_read": 4308096,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 172135,
+        "output": 7452,
+        "reasoning": 71491
+      },
+      "verdict": "approve"
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": false,
+      "defects": [],
+      "duration_s": 1803.678,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\tcellar/__init__.py",
+        "M\tcellar/ast.py",
+        "M\tcellar/checker.py",
+        "M\tcellar/evaluator.py",
+        "A\tcellar/formatter.py",
+        "M\tcellar/lexer.py",
+        "M\tcellar/parser.py",
+        "A\tcellar/types.py"
+      ],
+      "index": 9,
+      "kind": "subtask",
+      "message_id": "m_4d92cff9f016a3e938c4",
+      "reply_id": "m_bf04305eba93b02b847f",
+      "reply_kind": "result",
+      "requirements": [
+        4,
+        7,
+        8,
+        12,
+        20,
+        21,
+        23,
+        24
+      ],
+      "review_rounds": 2,
+      "round": null,
+      "spec_slice": "spec/s8_3.md",
+      "spec_slice_bytes": 14187,
+      "subtask_id": "s8_3",
+      "thread_id": "t_83e5e325fd8b1d9fc956",
+      "tokens": {
+        "cache_read": 4602368,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 198410,
+        "output": 25366,
+        "reasoning": 88040
+      },
+      "verdict": null
+    },
+    {
+      "applied": false,
+      "apply_error": null,
+      "approved": null,
+      "defects": [
+        {
+          "file": "cellar/__init__.py",
+          "problem": "`_analyze` removes all warning diagnostics whenever any error is present, so check/run omit UNUSED_VAR and UNREACHABLE warnings alongside static errors instead of merging and sorting all diagnostics as required.",
+          "requirement": 21
+        },
+        {
+          "file": "cellar/checker.py",
+          "problem": "`on_scope_exit` guards scopes with `_exited_scopes` keyed by `id(scope)`. Object ids are reused after scopes are freed, causing later scopes to be skipped and their UNUSED_VAR warnings omitted; e.g. seven `if true { const a = 1 }` statements yield only six warnings.",
+          "requirement": 21
+        },
+        {
+          "file": "cellar/formatter.py",
+          "problem": "Trailing comments on the same line after a `;` separator are detached from their statement because statement spans trim semicolons, so `const a = 1; # tail\\nconst b = 2` moves `# tail` after `const b = 2` instead of keeping it attached to the preceding statement.",
+          "requirement": 20
+        },
+        {
+          "file": "cellar/formatter.py",
+          "problem": "Blank-line preservation keeps blank lines around comments that are not between statements, e.g. `# c\\n\\nconst x = 1` and `const x = 1\\n\\n# tail`, violating the requirement to keep at most one blank line only between statements and no others.",
+          "requirement": 20
+        },
+        {
+          "file": "cellar/checker.py",
+          "problem": "Builtin bindings are given their `static_return_type` instead of `Fn`, and `types.infer` returns that binding type for a bare builtin identifier. Thus `const f: Fn = len` reports a false static TYPE_MISMATCH while `const n: Int = len` is wrongly accepted, conflating builtin values with builtin call results.",
+          "requirement": 7
+        }
+      ],
+      "duration_s": 1333.245,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [],
+      "index": 10,
+      "kind": "review",
+      "message_id": "m_d9739f918d73d9faaba8",
+      "reply_id": "m_8f3eece5e211aee33d6f",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 1,
+      "spec_slice": "spec/s8_3.md",
+      "spec_slice_bytes": 14187,
+      "subtask_id": "s8_3",
+      "thread_id": "t_68c73f3f28c178ea6d03",
+      "tokens": {
+        "cache_read": 4301388,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 316407,
+        "output": 10051,
+        "reasoning": 102433
+      },
+      "verdict": "changes"
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 267.331,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\tcellar/__init__.py",
+        "M\tcellar/ast.py",
+        "M\tcellar/checker.py",
+        "M\tcellar/evaluator.py",
+        "A\tcellar/formatter.py",
+        "M\tcellar/lexer.py",
+        "M\tcellar/parser.py",
+        "A\tcellar/types.py"
+      ],
+      "index": 11,
+      "kind": "fix",
+      "message_id": "m_994fefcade1a79699a51",
+      "reply_id": "m_bee088b7e59bd51d08c3",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 1,
+      "spec_slice": "spec/s8_3.md",
+      "spec_slice_bytes": 14187,
+      "subtask_id": "s8_3",
+      "thread_id": "t_83e5e325fd8b1d9fc956",
+      "tokens": {
+        "cache_read": 1230208,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 11595,
+        "output": 4251,
+        "reasoning": 5773
+      },
+      "verdict": null
+    },
+    {
+      "applied": false,
+      "apply_error": null,
+      "approved": null,
+      "defects": [
+        {
+          "file": "cellar/checker.py",
+          "problem": "UNUSED_VAR warnings are suppressed for declarations with a type error (`decl_had_type_error` sets `b.suppress_unused = True`) and for constants assigned to (`check_Assign` sets `b.suppress_unused = True` on IMMUTABLE). The specification only exempts `_`-prefixed names, exported declarations, functions, parameters, pattern/catch bindings, imports and inputs; warnings must still be merged with static errors. For example `const x = 1\\nx = 2` should report both the UNUSED_VAR warning at 1:7 and IMMUTABLE at 2:1, and `const x: Int = true` should include the UNUSED_VAR warning alongside TYPE_MISMATCH.",
+          "requirement": 21
+        },
+        {
+          "file": "cellar/checker.py",
+          "problem": "Catch bindings are declared with `type=type_mod.CATCH_TYPE` rather than being treated as UNKNOWN. Requirement 7 says catch bindings infer UNKNOWN and UNKNOWN values must not be reported statically. As a result valid programs produce false static TYPE_MISMATCH diagnostics, e.g. `attempt { raise \"E\" } catch e { const r: Rec = e }`, `attempt { raise \"E\" } catch e { const n: Int = e }`, and even `attempt { raise \"E\" } catch e { e == e }`.",
+          "requirement": 7
+        },
+        {
+          "file": "cellar/formatter.py",
+          "problem": "Formatting multi-statement blocks, attempts, or branches inside delimiter contexts `( )`, `[ ]`, or `{| |}` emits newlines between statements, but the lexer suppresses newline tokens inside those delimiters, so the formatted source fails to parse and no longer behaves like the original. Example: `const x = [{ const a=1; a }]` formats to `const x = [{\\n    const a = 1\\n    a\\n}]` which yields SYNTAX; the same happens for blocks/branches with multiple statements inside parentheses or record literals and for blocks in call arguments and defaults. Formatting must be behaviour-preserving.",
+          "requirement": 20
+        },
+        {
+          "file": "cellar/lexer.py",
+          "problem": "An unterminated block comment inside an interpolation reports SYNTAX at the comment start instead of the earlier-starting unterminated string opening quote (e.g. `\"${1 /* x` reports SYNTAX at 1:6 rather than 1:1). The specification requires the error that starts first in the source to be reported, and an unterminated string at its opening quote takes precedence over later errors inside its `${`.",
+          "requirement": 4
+        }
+      ],
+      "duration_s": 1838.173,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [],
+      "index": 12,
+      "kind": "review",
+      "message_id": "m_42b6d8527bf1f1be6ca7",
+      "reply_id": "m_9a59ea6ee15393c1210c",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 2,
+      "spec_slice": "spec/s8_3.md",
+      "spec_slice_bytes": 14187,
+      "subtask_id": "s8_3",
+      "thread_id": "t_beb31f5093d20ecc07ca",
+      "tokens": {
+        "cache_read": 204544,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 358,
+        "output": 652,
+        "reasoning": 1340
+      },
+      "verdict": "changes"
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 534.014,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\tcellar/__init__.py",
+        "M\tcellar/ast.py",
+        "M\tcellar/checker.py",
+        "M\tcellar/evaluator.py",
+        "A\tcellar/formatter.py",
+        "M\tcellar/lexer.py",
+        "M\tcellar/parser.py",
+        "A\tcellar/types.py"
+      ],
+      "index": 13,
+      "kind": "fix",
+      "message_id": "m_6c1d536f48acdcb7967d",
+      "reply_id": "m_204facff2a714c656b1d",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 2,
+      "spec_slice": "spec/s8_3.md",
+      "spec_slice_bytes": 14187,
+      "subtask_id": "s8_3",
+      "thread_id": "t_83e5e325fd8b1d9fc956",
+      "tokens": {
+        "cache_read": 2470016,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 24089,
+        "output": 6083,
+        "reasoning": 13587
+      },
+      "verdict": null
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 111.856,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\tcellar/diagnostics.py"
+      ],
+      "index": 14,
+      "kind": "integration",
+      "message_id": "m_4dea02346cf892ce854a",
+      "reply_id": "m_150c7183ec88dc0e74c2",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_fd86743615b5b8b74ac6",
+      "tokens": {
+        "cache_read": 274944,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 33436,
+        "output": 1757,
+        "reasoning": 1209
+      },
+      "verdict": null
+    }
+  ],
+  "timeout": false
+}

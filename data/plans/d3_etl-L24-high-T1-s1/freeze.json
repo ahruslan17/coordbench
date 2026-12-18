@@ -1,0 +1,45 @@
+{
+ "frozen": true,
+ "levels": [
+  "s1",
+  "s2",
+  "s4",
+  "s8",
+  "all"
+ ],
+ "plan_sha256": "449e44b70a9ed14727d2183434522040fa7d74d0a52eb529b35bed00f8f3b002",
+ "status": "frozen",
+ "summary": {
+  "boundaries": 32,
+  "graph": true,
+  "ok": true,
+  "requirements": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "subtasks": 24
+ },
+ "task_id": "d3_etl-L24-high-T1-s1"
+}

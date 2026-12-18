@@ -1,0 +1,301 @@
+% INTELS'27 submission draft. Springer LNCS class (llncs.cls is fetched and compiled on the host).
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{hyperref}
+\newcommand{\tbd}[1]{\textcolor{red}{[#1]}}   % numbers still to be filled from analysis.paired (E32)
+
+\begin{document}
+
+\title{When the Task Fits One Agent: Decomposition Granularity and Same-Model Review in Planner--Executor Coding Pipelines}
+\titlerunning{Decomposition Granularity in Planner--Executor Coding}
+\author{Ruslan Akhmetzianov}
+\authorrunning{R. Akhmetzianov}
+\institute{\tbd{affiliation}\\ \email{\tbd{email}}}
+
+\maketitle
+
+\begin{abstract}
+A common way to cut the cost of LLM coding agents is to let a frontier model write the plan and a cheap model write the code. How finely to split that plan for the executor is usually decided by habit; we measure it. On CoordBench, a synthetic benchmark of 21 from-scratch library tasks with 16--32 requirements each and hidden acceptance tests, a frontier planner produced one fine-grained plan per task, which we deterministically coarsened into six granularity levels, from no plan at all to one subtask per requirement. A low-cost executor (DeepSeek V4.1 Flash) implemented every task at every level, alone or with an independent reviewer of the same model, in isolated containers: 252 runs in total. Splitting the plan did not raise quality at any level: paired against the no-plan baseline, the share of solved requirements changed by $-0.6$ to $-1.5$ percentage points (no difference significant), while token use grew from $1.3\times$ to $4.1\times$. The same-model reviewer lowered quality by 0.6 points at $2.1\times$ the tokens, and in 33 of 126 reviewed runs it approved every subtask although some requirements still failed. The executor alone already solved about 94\% of requirements, so these tasks sit near its ceiling. We therefore read the result as a boundary condition for decomposition: it does not pay when the task fits one executor. We release the benchmark and harness.
+\keywords{LLM agents \and multi-agent systems \and task decomposition \and code generation \and code review}
+\end{abstract}
+
+%======================================================================
+\section{Introduction}
+
+Multi-agent coding systems split a software task into pieces, hand the pieces to agents and often add a reviewer on top~\cite{metagpt,chatdev,caid}. A popular variant pairs a strong planner with a cheap executor: the expensive model reads the specification once and writes a plan, and a low-cost model does the many long implementation turns~\cite{strongweak,agentcard}. The design question that every such pipeline has to answer is how coarse the subtasks should be. One subtask per requirement keeps each executor context small; one subtask for the whole task avoids every handoff. Practitioners pick a point on this scale by intuition.
+
+Recent controlled studies give a mixed picture of when multi-agent structure helps at all. Gains depend on the task and shrink when the single-agent baseline is already strong~\cite{kim2025scaling}; under equal token budgets single agents match or beat multi-agent systems~\cite{trankiela,pace}; and a stylised model predicts an optimal chunk size that trades an \emph{attention tax} inside long contexts against a \emph{handoff tax} at every boundary~\cite{anchansen}. None of these studies varies the granularity of one fixed plan on coding tasks while holding the plan's information constant.
+
+In our setup a frontier model (Claude Opus 5.5) writes one plan per task with one subtask per requirement, dependency edges and interface contracts. A deterministic procedure merges neighbouring subtasks into coarser levels, so every level carries the same plan text and differs only in where the boundaries fall. The executor (DeepSeek V4.1 Flash in the OpenCode harness) then implements the task at each level, in a fresh session per subtask and with only its own slice of the specification, either alone or followed by an independent reviewer of the same model. Hidden tests decide which requirements are solved.
+
+Our findings on 21 tasks and 252 runs (Fig.~\ref{fig:main}):
+\begin{itemize}
+\item \textbf{No quality gain from splitting.} None of the five plan levels beats the no-plan executor; all point estimates are slightly negative ($-0.6$ to $-1.5$ pp of solved requirements).
+\item \textbf{Cost grows with the number of subtasks:} from $1.3\times$ the no-plan tokens for the whole plan in one subtask to $4.1\times$ for one subtask per requirement; wall time doubles.
+\item \textbf{Same-model review does not help:} $-0.6$ pp at $2.1\times$ tokens, and in 33 of 126 reviewed runs the reviewer approved every subtask of a run whose requirements still failed hidden tests.
+\item \textbf{The plan changes the architecture, not the result:} with any plan the code is split into 13--14 modules instead of about four, but grows in size and acquires import cycles.
+\end{itemize}
+
+The executor alone solves about 94\% of requirements on these tasks. Our results therefore describe the regime in which the task fits one executor: there, decomposition and same-model review are overhead. We state this boundary explicitly and discuss what a benchmark has to look like to probe the other regime (Section~\ref{sec:discussion}).
+
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=q, width=0.5\linewidth, height=4.6cm, ymin=-0.07, ymax=0.03,
+  xtick={1,...,5}, xticklabels={G1,G2,G3,G4,G5}, xmin=0.5, xmax=5.5,
+  ylabel={$\Delta$RSR vs.\ G0}, yticklabel style={/pgf/number format/fixed},
+  extra y ticks={0}, extra y tick style={grid=major}, title={Quality}, title style={font=\small}]
+\addplot+[only marks, mark=*, black, error bars/.cd, y dir=both, y explicit]
+  table[x=x, y=y, y error plus=ep, y error minus=em] {
+  x y ep em
+  1 -0.009 0.011 0.015
+  2 -0.006 0.013 0.014
+  3 -0.010 0.011 0.013
+  4 -0.015 0.014 0.018
+  5 -0.013 0.015 0.018
+  };
+\end{axis}
+\begin{axis}[at={(q.east)}, anchor=west, xshift=1.4cm, width=0.5\linewidth, height=4.6cm, ymin=0, ymax=5.5,
+  xtick={0,...,5}, xticklabels={G0,G1,G2,G3,G4,G5}, xmin=-0.5, xmax=5.5,
+  ylabel={tokens, $\times$ G0}, title={Cost}, title style={font=\small}]
+\addplot+[only marks, mark=square*, black, error bars/.cd, y dir=both, y explicit]
+  table[x=x, y=y, y error plus=ep, y error minus=em] {
+  x y ep em
+  0 1.00 0 0
+  1 1.27 0.27 0.24
+  2 2.09 0.38 0.33
+  3 2.51 0.42 0.36
+  4 3.13 0.57 0.48
+  5 4.10 0.87 0.69
+  };
+\end{axis}
+\end{tikzpicture}
+\caption{Splitting one fixed plan finer does not change quality but multiplies cost. Left: difference in requirement solve rate to the no-plan executor (G0), paired over 21 tasks, with 95\% bootstrap intervals. Right: token use relative to G0. G1 gives the whole plan in one subtask; G5 gives one subtask per requirement. Both review modes pooled.}
+\label{fig:main}
+\end{figure}
+
+%======================================================================
+\section{Related Work}
+
+\paragraph{When multi-agent structure pays.}
+Kim et al.\ compare single-agent and several multi-agent architectures under matched tools and compute and find effects from large gains to large losses depending on the task; gains saturate once the single agent is strong, and centralised verification limits error propagation~\cite{kim2025scaling}. Tran and Kiela show that single agents match multi-agent systems on multi-hop reasoning when thinking-token budgets are equal~\cite{trankiela}, and a meta-analysis of 516 configurations finds that multi-agent systems rarely beat sample- or budget-matched baselines~\cite{pace}. Automatically generated multi-agent systems lose to chain-of-thought with self-consistency at up to ten times the cost, although an expert decomposition can still help on context-heavy tasks~\cite{illusion}; a single agent can simulate a homogeneous multi-role workflow without loss~\cite{xu2026single}. Task depth and width moderate the gain~\cite{tang2025complexity}. Our study adds a controlled point for software tasks and isolates one lever, plan granularity.
+
+\paragraph{Decomposition and orchestration for code.}
+Role-based systems such as MetaGPT and ChatDev split development into a fixed process~\cite{metagpt,chatdev}; AgentCoder separates code, test generation and execution~\cite{agentcoder}. CAID delegates subtasks of a dependency graph to engineers in isolated worktrees and reports large gains on Commit0 and PaperBench~\cite{caid,commit0}. Co-Coder partitions work along weakly coupled communities of the dependency graph~\cite{cocoder}; RPG replaces a natural-language plan with an explicit repository graph~\cite{rpg}; VeriMAP attaches a verification function to every subtask~\cite{verimap}. MSEval varies the coordination topology on from-scratch projects~\cite{mseval}, and a study of native sub-agents in commercial harnesses finds more tokens and unstable effects on success~\cite{subagents}. CooperBench reports that two agents working in one repository succeed about 30\% less often than one agent doing both features~\cite{cooperbench}. ADaPT decomposes only when the executor fails~\cite{adapt}, and MAKER pushes decomposition to single steps with voting~\cite{maker}. These systems change several things at once (number of agents, plan content, topology, verification). We hold the plan fixed and vary only where it is cut.
+
+\paragraph{Planner--executor pairs.}
+Strong--weak collaboration on repository-level code reaches strong-model quality at lower cost with the right strategy~\cite{strongweak}, and heterogeneous teams lie on the cost--accuracy Pareto front, with the bottleneck in the planner or the executor depending on the domain~\cite{agentcard}. We use this pairing and ask how the executor should receive the plan.
+
+\paragraph{Review and false success.}
+Self-feedback loops such as Self-Refine and Reflexion improve outputs when the feedback signal is informative~\cite{selfrefine,reflexion}. Review in a fresh context works better than review inside the author's history~\cite{crosscontext}; agent reviewers miss bugs that require non-local reasoning~\cite{crbugbench}; agents often claim success that is not there, and LLM judges detect it poorly~\cite{falsesuccess}. SpecBench pairs a specification and visible tests with hidden compositional tests and shows that the gap between them widens with code size~\cite{specbench}. Our reviewer is independent by construction (fresh session, no access to the author's report) and uses the same model as the developer, which isolates the value of a second look from the value of a stronger model.
+
+\paragraph{Theory.}
+Anchan and Sen model decomposition as a trade between per-step degradation with context load and a fixed cost per handoff and derive a square-root law for the optimal chunk size~\cite{anchansen}. We extend their model with a cost for every dependency edge a boundary cuts (Section~\ref{sec:theory}).
+
+%======================================================================
+\section{Experimental Setup}
+\label{sec:setup}
+
+\subsection{Benchmark}
+
+CoordBench generates from-scratch tasks of type ``build a Python library to this specification''. A task has a fixed public API (one facade class), $L$ behavioural requirements drawn from a domain pool, $g=3$ cross-cutting invariants, a dependency graph between requirements and two test suites: visible tests shipped with the task and hidden acceptance tests used only for grading. Standard library only, no network, no file system; time comes through an injected clock, so tests are deterministic. Surface details (vocabulary, keywords, column names) are sampled to limit contamination.
+
+The three domains differ in the shape of the dependency graph:
+\begin{itemize}
+\item \textbf{d1 rental}: an equipment-rental service (bookings, pick-up, returns, pricing, reports); requirements interact through shared state;
+\item \textbf{d2 interpreter}: an interpreter for a small scripting language (strings, collections, closures, exceptions, pattern matching, imports, a formatter, diagnostics); requirements pass through a deep chain lexer$\to$parser$\to$checker$\to$evaluator;
+\item \textbf{d3 ETL}: a declarative data pipeline (readers, transforms, validation, writers, slowly changing dimensions); the graph is wide, and coupling comes from rules every step must respect (null semantics, time zones, row order, reject accounting).
+\end{itemize}
+
+The core set has 21 tasks: for each domain, $L\in\{16,24\}$ crossed with three coupling levels $\kappa$ (edge density of the requirement graph, low/mid/high), plus one task with $L=32$ (the whole pool). At $L=32$ the specification is about 400 lines long. The benchmark has no reference implementation; tests were checked against the specification only.
+
+\subsection{Plans and granularity levels}
+
+For each task a fresh Claude Opus 5.5 sub-agent received a clean copy of the task repository (specification, visible tests, starter files; no hidden tests and no metadata) and wrote one fine-grained plan: exactly one subtask per requirement, an implementation order, the dependency graph between subtasks and an interface contract with contract tests for every dependent pair. A transcript audit checked that the planner touched no file outside its copy. Plans were frozen before any executor run. The author did not write or edit plans.
+
+A deterministic procedure merges adjacent subtasks of the fine plan, respecting edges, into nested coarser plans. This yields six levels (Table~\ref{tab:levels}). Every level from G1 to G5 contains the same subtask texts and contracts; only the boundaries move. G1 vs.\ G0 therefore measures the information in the plan, and G2--G5 vs.\ G1 measure the effect of the boundaries.
+
+\begin{table}[t]
+\centering
+\caption{Granularity levels. $s$ is the number of requirements per subtask.}
+\label{tab:levels}
+\begin{tabular}{llrl}
+\toprule
+Level & Executor receives & $s$ & Subtasks at $L=16/24/32$ \\
+\midrule
+G0 & specification only, no plan & -- & 1 / 1 / 1 \\
+G1 & whole plan as one subtask & $L$ & 1 / 1 / 1 \\
+G2 & coarse & 8 & 2 / 3 / 4 \\
+G3 & medium & 4 & 4 / 6 / 8 \\
+G4 & fine & 2 & 8 / 12 / 16 \\
+G5 & atomic & 1 & 16 / 24 / 32 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Execution}
+
+A deterministic orchestrator (no LLM) runs subtasks in plan order. Each subtask is a new OpenCode session of DeepSeek V4.1 Flash started on the current repository state, so executors share code but no conversation. At G2--G5 the executor sees only a \emph{slice} of the specification: the general sections plus the sections of its own requirements, built from the plan's requirement list and independent of the planner's wording. It also receives its subtask text, its part of the graph and all contracts it participates in, and it may run visible and contract tests. At G0 and G1 the single session sees the full specification. After the last subtask, one integration session in all conditions is asked to make failing visible tests pass without touching the tests.
+
+Two review modes cross the six levels:
+\begin{itemize}
+\item \textbf{M1 (developer)}: the patch of each subtask is applied as is;
+\item \textbf{M2 (developer + reviewer)}: after each patch, a reviewer session of the same model sees the specification slice, the subtask, its diff and the tests, but not the developer's report, and answers either \texttt{APPROVE} or a structured list of defects. The developer fixes them in its own session; after at most two rounds the patch is applied anyway and marked if unapproved. Each review round is a fresh session.
+\end{itemize}
+
+Each of the 21 tasks was run in all 12 conditions once ($r=1$), 252 runs, in randomised order. Emergency limits were 30 minutes per executor turn and 6 hours per run; there were no token budgets.
+
+\subsection{Isolation and grading}
+
+Each run executes in a fresh container on the host with a read-only root and network access only to the model API. The executor never sees hidden tests, other runs' code, benchmark sources or agent logs. After a run, the archived repository is graded by the hidden tests in a separate step. We checked every archive for leaked credentials and for attachments outside the condition's specification; none were found.
+
+\subsection{Metrics and statistics}
+
+The main metric is the \textbf{requirement solve rate} (RSR): the share of a task's requirements whose hidden tests all pass. We also report the share of runs that solve every requirement, the hidden-test pass rate (appendix), tokens (input, output and cached input, from the OpenCode logs) and wall time. Architecture metrics come from the final repository: modules, lines of code, largest module, import cycles and duplicated code.
+
+Two hidden tests in the ETL domain turned out to be defective: no run in any condition passed them. One contradicts the specification; the other calls an API without a parameter that the specification lists without marking it optional. Before comparing conditions, we decided to compute the main metric without these two tests (dropping requirement R17 of ETL, and ignoring only the defective test for three other requirements); uncorrected numbers are in Appendix~\ref{app:raw}. The defect affects all conditions alike.
+
+Comparisons are paired by task. For each task we average the runs of each arm, take the per-task difference and report its mean with a 95\% percentile bootstrap interval over tasks (4000 resamples), the counts of tasks better/worse/tied and an exact two-sided sign test. Token ratios are computed the same way on log tokens.
+
+%======================================================================
+\section{A Cost Model for Plan Granularity}
+\label{sec:theory}
+
+We use a requirement-level version of the attention/handoff model of Anchan and Sen~\cite{anchansen}. Requirement $j$ passes with probability $P_j=\exp(-\eta_j)$, and the log-loss of a whole task cut into subtasks of $s$ requirements is
+\begin{equation}
+G(s) = L\,a + \lambda k\,\frac{L(s+1)}{2} + h_0\left(\frac{L}{s}-1\right) + h_1\,\mathrm{cut}(s),
+\end{equation}
+where $\lambda k$ is the attention tax per requirement already in context, $h_0$ the handoff tax per boundary and $h_1$ the cost of every dependency edge a boundary cuts. With $\mathrm{cut}(s)=\gamma\kappa L(L-s)/2$ for a plan that cuts a fraction $\gamma$ of the edges a random cut would, minimising $G$ gives
+\begin{equation}
+s^* = \sqrt{\frac{2h_0}{\lambda k - \gamma\kappa h_1}}, \qquad L^* = s^*, \qquad \kappa_c = \frac{\lambda k}{\gamma h_1}.
+\end{equation}
+Splitting beats a single executor only for tasks longer than $s^*$, and above the critical coupling $\kappa_c$ no split helps at any length. For $\kappa=0$ this is the square-root chunk-size law of~\cite{anchansen} (their Theorem~4, linear regime). The model predicts a gain from decomposition only when the attention tax $\lambda k$ is large compared to the handoff costs.
+
+We fit $\eta_j = a_{\mathrm{dom}} + \lambda k\,u_j + h_{0,m}b_j + h_{1,m}e_j + \delta_{\mathrm{plan}}[\text{level}\neq\mathrm{G0}] + \delta_{\mathrm{M2}}[m=\mathrm{M2}]$ by constrained maximum likelihood on requirement-level outcomes, where $u_j$ is the attention load of requirement $j$ in its subtask, $b_j$ marks a handoff, $e_j$ counts cut edges, and $m$ is the review mode. Section~\ref{sec:res-theory} reports what the data say about these parameters.
+
+%======================================================================
+\section{Results}
+\label{sec:results}
+
+All 252 runs completed and were graded. Three runs hit the 6-hour limit and 64 executor turns hit the 30-minute limit, almost all at coarse levels (G0: 15, G1: 11, G2: 11 turns; G4--G5: none); partial work is kept. Seven executor turns failed with an authentication error of the model provider in four runs. We keep all runs. Dropping the seven flagged runs (provider errors, run time-outs, one run that edited visible tests) leaves every comparison within 0.5 pp of Table~\ref{tab:paired} and changes no conclusion.
+
+\subsection{Quality does not improve with splitting}
+
+Table~\ref{tab:levels-res} shows the results by level. The solve rate is flat across levels, between 0.924 and 0.939 after the test correction, and the share of runs that solve every requirement stays between 43\% and 48\%. Paired against G0 (Table~\ref{tab:paired}), every plan level has a slightly negative mean difference. Only G4 has an interval that excludes zero, at its upper end ($-0.001$), and no sign test is significant. Per task, ties dominate: most tasks are solved equally well at every level.
+
+\begin{table}[t]
+\centering
+\caption{Results by level, both review modes pooled (42 runs per level). RSR corrected for the two defective tests; tokens and time are medians per run.}
+\label{tab:levels-res}
+\begin{tabular}{lrrrr}
+\toprule
+Level & RSR & All requirements solved & Tokens, M & Time, min \\
+\midrule
+G0 & 0.939 & 43\% & 3.4 & 31 \\
+G1 & 0.930 & 45\% & 5.0 & 34 \\
+G2 & 0.934 & 48\% & 6.7 & 39 \\
+G3 & 0.929 & 45\% & 9.0 & 60 \\
+G4 & 0.924 & 43\% & 9.8 & 61 \\
+G5 & 0.926 & 45\% & 13.7 & 69 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Paired comparisons over 21 tasks (mean of M1 and M2 runs per task). $\Delta$RSR in absolute units with 95\% bootstrap interval; +/$-$/= counts tasks; $p$ from an exact sign test; token ratio relative to the reference arm.}
+\label{tab:paired}
+\begin{tabular}{lrcrrrc}
+\toprule
+Comparison & $\Delta$RSR & 95\% CI & +/$-$/= & $p$ & Tokens & 95\% CI \\
+\midrule
+G1 vs G0 & $-0.009$ & [$-0.024$, $+0.002$] & 3/6/12 & 0.51 & 1.27$\times$ & [1.03, 1.54] \\
+G2 vs G0 & $-0.006$ & [$-0.020$, $+0.007$] & 5/5/11 & 1.00 & 2.09$\times$ & [1.76, 2.47] \\
+G3 vs G0 & $-0.010$ & [$-0.023$, $+0.001$] & 3/5/13 & 0.73 & 2.51$\times$ & [2.15, 2.93] \\
+G4 vs G0 & $-0.015$ & [$-0.033$, $-0.001$] & 2/6/13 & 0.29 & 3.13$\times$ & [2.65, 3.70] \\
+G5 vs G0 & $-0.013$ & [$-0.031$, $+0.002$] & 5/6/10 & 1.00 & 4.10$\times$ & [3.41, 4.97] \\
+\midrule
+M2 vs M1 & $-0.006$ & [$-0.011$, $-0.001$] & 3/9/9 & 0.15 & 2.10$\times$ & [1.91, 2.32] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The domains differ in headroom. The rental tasks are at the ceiling: across all 84 rental runs, the $L=32$ task included, a single run left a single requirement unsolved. The interpreter and ETL tasks leave about 9\% of requirements unsolved, and there the effect of the finest split is also negative: G5 vs.\ G0 is $-0.024$ [$-0.062$, $+0.012$] for the interpreter and $-0.019$ [$-0.051$, $+0.009$] for ETL, each on 7 tasks. In our data the plan does not recover the requirements the executor misses on its own.
+
+G1 isolates the information in the plan, since the executor receives the whole plan in one session. Its difference to G0 is $-0.009$: the plan text itself does not help either.
+
+\subsection{Cost grows with the number of subtasks}
+
+Tokens grow almost linearly with the number of subtasks: $1.27\times$ at G1, $2.1\times$ at G2 and $4.1\times$ at G5 (Table~\ref{tab:paired}). Every new session re-reads the repository and its slice of the specification, so input tokens dominate. Median wall time rises from 31 minutes at G0 to 69 at G5, and on the interpreter some G5 runs take about three hours. Because quality is flat, cost per solved requirement rises in proportion to tokens.
+
+\subsection{Same-model review}
+
+In M2 the reviewer ran 1.28 rounds per subtask on average; 70\% of subtasks were approved in the first round and 12\% were never approved; 4\% of reviewer answers could not be parsed. Paired by task, M2 is $0.6$ pp below M1 at $2.1\times$ the tokens and $2.5\times$ the median time. In 33 of 126 M2 runs the reviewer approved every subtask while at least one requirement failed the hidden tests. The reviewer can run the visible and contract tests, so its approvals add little beyond what those tests already check; we did not classify the defects it missed.
+
+\subsection{Architecture}
+
+Without a plan the executor writes about four modules, the largest around 1500 lines. With any plan, G1 included, it writes 13--14 modules with the largest around 800 lines. Splitting also enlarges the code (2.4k lines on average at G0, 2.8k at G1, 3.3k at G5) and introduces import cycles (none at G0, 0.3 per run at G1, 0.6 at G4--G5); the share of duplicated code stays at about 1.8\%. The plan changes how the code is organised, not how many requirements it solves.
+
+\subsection{Theory fit}
+\label{sec:res-theory}
+
+All coordination parameters of the fitted model are close to zero: per requirement, the attention tax is $\lambda k=0.0003$, the handoff tax $h_0\le0.001$ and the cost of a cut edge $h_1\le0.007$ in both review modes. A full 32-requirement session adds less than 0.01 to the log-loss of a requirement; 95\% of requirements have at most four cut edges, which adds less than 0.03, and the extreme case in our data (12 cut edges) adds about 0.08. The plan term is $\delta_{\mathrm{plan}}=-0.021$ and the review term $\delta_{\mathrm{M2}}=+0.011$ (both in log-loss units, so a plan slightly helps and review slightly hurts in the model, within the noise of Table~\ref{tab:paired}). Only the domain terms are clearly positive (interpreter 0.12, ETL 0.18, rental 0). We report point estimates only. Because the rental tasks are solved completely, part of the data sits at the boundary $\eta=0$ of the model, the likelihood is flat there, and the optimiser stops with a non-zero gradient; most bootstrap refits do not converge, so we do not trust their intervals.
+
+In the terms of the model, the executor pays no measurable attention tax over the task lengths we tested. This is the flat-curve case of Anchan and Sen, in which no chunk size gives a crossover~\cite{anchansen}: $s^*$ is not finite, no split is predicted to help, and this matches the observations. The data do not identify $h_0$ and $h_1$ well enough to test the model's predictions about $s^*$ and $\kappa_c$.
+
+%======================================================================
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+\paragraph{The ceiling is the main boundary.} On these tasks the executor alone solves about 94\% of requirements and passes about 98.6\% of hidden tests. The task fits in one session of the executor, and the cost model explains why splitting then cannot pay: with no measurable attention tax, every boundary only adds handoff cost. We do not claim that decomposition never helps. Our claim is narrower: when the executor already copes with the whole task, a fixed plan adds cost without adding quality at any granularity, and the plan text alone does not raise quality either. Probing the other regime needs tasks the executor fails alone, for example larger code bases, changes to existing code, or a weaker executor. We leave this to future work.
+
+\paragraph{Design limitations.}
+\begin{itemize}
+\item One run per cell ($r=1$); we estimate variance between tasks, not within a cell.
+\item One planner and one executor model; the reviewer is the same model as the developer by design.
+\item Coarse levels are merges of a fine plan, not plans the planner would write at that granularity.
+\item Specification context is confounded with level: G0 and G1 see the full specification, G2--G5 only a slice. A pilot on one task with the full specification at every level also showed no level effect, but that task was at the ceiling.
+\item The 30-minute turn limit cut coarse levels more often than fine ones. This biases against G0 and G1, so it weakens rather than creates our main finding.
+\item Synthetic tasks from three domains; two hidden tests were defective (handled identically in all conditions).
+\item The model provider's API keys were rotated during the batch; model and container image stayed the same.
+\end{itemize}
+
+\paragraph{Practical reading.} If a cheap executor already solves a task alone, adding a frontier plan, splitting it into subtasks, or adding a same-model reviewer multiplies the bill without improving the code. A short run of the executor alone is a cheap test of which regime a task is in.
+
+%======================================================================
+\section{Conclusion}
+
+We varied the granularity of one fixed plan for a low-cost coding executor and measured solved requirements on hidden tests. Across 21 tasks and 252 isolated runs, no granularity beat the executor working alone from the specification, while tokens grew up to fourfold; a reviewer of the same model doubled the cost and did not catch the failures that remained. Decomposition and same-model review are overhead when the task fits one executor. The benchmark, tasks, frozen plans, harness, per-run results and analysis code are available at \url{https://github.com/ahruslan17/coordbench}.
+
+\bibliographystyle{splncs04}
+\bibliography{references}
+
+\appendix
+\section{Uncorrected results}
+\label{app:raw}
+
+\begin{table}[h]
+\centering
+\caption{Results by level with all hidden tests (no correction for the two defective ETL tests).}
+\begin{tabular}{lrrr}
+\toprule
+Level & RSR & Whole task solved & Hidden tests \\
+\midrule
+G0 & 0.920 & 38\% & 98.6\% \\
+G1 & 0.910 & 40\% & 98.5\% \\
+G2 & 0.914 & 43\% & 98.6\% \\
+G3 & 0.909 & 40\% & 98.6\% \\
+G4 & 0.905 & 40\% & 98.5\% \\
+G5 & 0.906 & 40\% & 98.4\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

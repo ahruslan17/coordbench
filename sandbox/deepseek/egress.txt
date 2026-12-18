@@ -1,0 +1,86 @@
+# E12.2 §2. DeepSeek container egress allowlist
+
+Mechanism: one user-defined bridge network `cb-exp` on `172.31.255.0/24`
+(checked on 2026-11-24 against the existing docker networks: 172.17–172.20.0.0/16,
+192.168.16.0/20, 192.168.48.0/20, 192.168.160.0/20 — no overlap). Filtering lives
+in the host `DOCKER-USER` chain, applied by `egress.py apply|check|remove` through
+a short-lived `--net=host --cap-add NET_ADMIN` iptables helper container (the host
+user is in group `docker` but has no sudo). The filter matches only the cb-exp
+source subnet, does not terminate TLS, and needs no proxy. Containers get
+`--dns 192.0.2.1` (unreachable) and `--add-host <host>:<ip>` for the pinned IPs,
+so DNS is unusable and the allowlist is IP-based.
+
+Host policy routing note (checked 2026-11-24): this machine has Tailscale rules
+(`ip rule`) that send unmatched traffic to table 52 before `main`. Docker bridges
+created earlier each have a `from all to <subnet> lookup main` exception; without
+one, a new bridge has no working return path (symptom: outbound SYN leaves via
+tailscale0 with SNAT, replies are routed back into tailscale0 and die). So
+`egress.py apply`/`network` also ensures, idempotently and via the same helper
+(`ip rule`), one rule `to 172.31.255.0/24 lookup main priority 5260`. That is host
+routing, not egress filtering: `remove` does not delete it, because the network
+itself stays for the run. If the host's policy routing changes, this is the
+first thing to re-check.
+
+## Allowed destination
+
+| Host | Why | Source of the fact |
+| --- | --- | --- |
+| `opencode.ai` (HTTPS 443) | OpenCode Go inference API, baseURL `https://opencode.ai/inference/go/openai/v1` | Host config (provider `opencode-go`), docs `/console/go`; observed connection |
+
+IPs pinned per run = the current A records of `opencode.ai` resolved on the host
+when the container starts (`egress.py apply` resolves them, `container_dns_args`
+adds them to `/etc/hosts`).
+
+At observation time (2026-11-24) the A records were:
+
+| Host | IPv4 |
+| --- | --- |
+| `opencode.ai` | 104.18.10.66, 104.18.11.66 |
+| `models.opencode.ai` | 104.18.10.66, 104.18.11.66 (same Cloudflare anycast pair) |
+
+## Hosts OpenCode 2.3.0 contacts at start-up (measured)
+
+Method: official `opencode-linux-x64` v2.3.0 release binary run with a fresh,
+empty `HOME`/`XDG_CONFIG_HOME` (no user config, no credentials) under
+`strace -f -e trace=network`; DNS answers and TCP `connect()` targets extracted
+from the trace. No model request was made: the test config pointed the provider
+baseURL at an unreachable loopback port, so only connection attempts appear.
+
+Results:
+
+1. Default fresh config, `opencode --standalone` start-up:
+   - DNS: `models.opencode.ai` (models catalog fetch), optionally `opencode.ai`
+   - TCP 443 to `104.18.10.66` / `104.18.11.66` (same IPs for both names)
+   - loopback probes only for local providers: `127.0.0.1:11434` (Ollama),
+     `127.0.0.1:1234` (LM Studio), `127.0.0.1:8000`
+   - no update-check, npm registry, GitHub, telemetry or analytics hosts.
+
+2. `opencode run` with `OPENCODE_DISABLE_MODELS_FETCH=1` and
+   `OPENCODE_DISABLE_AUTOUPDATE=1`: **no external connection at all** — only
+   loopback (local server, local provider probes) and the configured baseURL.
+   So with those two switches the only external host is the inference host
+   `opencode.ai`.
+
+Consequence for the allowlist: pin `opencode.ai` only. The models catalog host
+`models.opencode.ai` shares the same A records and is not needed when
+`OPENCODE_DISABLE_MODELS_FETCH=1`; if a later part re-enables the catalog, it
+still fits the same pinned IPs. No other host must be added; if OpenCode turns
+out to need one, stop and report instead of widening the allowlist.
+
+Non-inference calls are switched off with env/config, not by network:
+`OPENCODE_DISABLE_MODELS_FETCH=1`, `OPENCODE_DISABLE_AUTOUPDATE=1` and
+`{"autoupdate": false}` in `opencode.json`. With those set, `opencode run`
+contacts no external host except the configured inference baseURL.
+
+## Rules (order matters)
+
+For source `172.31.255.0/24`, inserted at the top of `DOCKER-USER`:
+
+1. `-m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT`
+2. for each pinned IP: `-d <ip>/32 -p tcp -m tcp --dport 443 -j ACCEPT`
+3. `-j DROP`
+
+Every rule carries `-m comment --comment cb-exp`, which is how `check`/`remove`
+find them. `apply` first deletes all tagged rules, then re-inserts the block, so
+it is idempotent and cannot duplicate rules. Rules for other sources are never
+modified.

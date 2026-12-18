@@ -1,0 +1,60 @@
+{
+ "task_id": "d3_etl-L24-mid-T1-s1",
+ "domain": "d3_etl",
+ "requirements": [
+  "R01",
+  "R02",
+  "R03",
+  "R04",
+  "R05",
+  "R06",
+  "R07",
+  "R08",
+  "R11",
+  "R12",
+  "R13",
+  "R14",
+  "R17",
+  "R18",
+  "R21",
+  "R24",
+  "R25",
+  "R26",
+  "R27",
+  "R28",
+  "R29",
+  "R30",
+  "R31",
+  "R32"
+ ],
+ "invariants": [
+  "G3",
+  "G4",
+  "G5"
+ ],
+ "constants": {
+  "engine_name": "Sensorium",
+  "pkg": "sensorium",
+  "wrapper_desc": "readings from environmental sensors",
+  "zone": "Australia/Sydney",
+  "delims": [
+   ",",
+   ";",
+   "\t",
+   "|"
+  ],
+  "decimal_sep": ",",
+  "date_format": "MM/DD/YYYY",
+  "ts_format": "YYYY/MM/DD HH:MM:SS",
+  "extra_default": "ignore",
+  "dup_policy": "reject",
+  "div_scale": 4,
+  "avg_scale": 4,
+  "bucket_size": "1h",
+  "target_currency": "EUR",
+  "reject_ratio": "0.2",
+  "top_n": 5,
+  "grace": "1d",
+  "null_literal": null
+ }
+}

@@ -1,0 +1,643 @@
+{
+  "edges": [
+    {
+      "from": "mod.service",
+      "kind": "imports",
+      "to": "mod.money"
+    },
+    {
+      "from": "mod.service",
+      "kind": "imports",
+      "to": "mod.model"
+    },
+    {
+      "from": "mod.service",
+      "kind": "imports",
+      "to": "mod.pricing"
+    },
+    {
+      "from": "mod.pricing",
+      "kind": "imports",
+      "to": "mod.money"
+    },
+    {
+      "from": "mod.service",
+      "kind": "owns",
+      "to": "store.events"
+    },
+    {
+      "from": "mod.service",
+      "kind": "owns",
+      "to": "store.ledger"
+    },
+    {
+      "from": "mod.service",
+      "kind": "exposes",
+      "to": "api.catalog"
+    },
+    {
+      "from": "mod.service",
+      "kind": "exposes",
+      "to": "api.booking"
+    },
+    {
+      "from": "mod.service",
+      "kind": "exposes",
+      "to": "api.return"
+    },
+    {
+      "from": "mod.service",
+      "kind": "exposes",
+      "to": "api.debt"
+    },
+    {
+      "from": "mod.service",
+      "kind": "exposes",
+      "to": "api.reports"
+    },
+    {
+      "from": "api.booking",
+      "kind": "calls",
+      "to": "fn.check_bookable"
+    },
+    {
+      "from": "api.booking",
+      "kind": "calls",
+      "to": "fn.create_booking"
+    },
+    {
+      "from": "api.booking",
+      "kind": "calls",
+      "to": "fn.cancel_refund"
+    },
+    {
+      "from": "api.booking",
+      "kind": "calls",
+      "to": "fn.deposit"
+    },
+    {
+      "from": "api.booking",
+      "kind": "calls",
+      "to": "api.waitlist"
+    },
+    {
+      "from": "fn.check_bookable",
+      "kind": "calls",
+      "to": "api.branches"
+    },
+    {
+      "from": "fn.check_bookable",
+      "kind": "calls",
+      "to": "fn.suspension"
+    },
+    {
+      "from": "fn.check_bookable",
+      "kind": "calls",
+      "to": "fn.limit"
+    },
+    {
+      "from": "fn.check_bookable",
+      "kind": "calls",
+      "to": "fn.availability"
+    },
+    {
+      "from": "fn.check_bookable",
+      "kind": "calls",
+      "to": "fn.tier"
+    },
+    {
+      "from": "fn.availability",
+      "kind": "calls",
+      "to": "fn.buffer"
+    },
+    {
+      "from": "fn.availability",
+      "kind": "calls",
+      "to": "fn.maintenance"
+    },
+    {
+      "from": "fn.create_booking",
+      "kind": "calls",
+      "to": "mod.pricing"
+    },
+    {
+      "from": "fn.create_booking",
+      "kind": "calls",
+      "to": "fn.tier"
+    },
+    {
+      "from": "fn.create_booking",
+      "kind": "writes",
+      "to": "store.ledger"
+    },
+    {
+      "from": "fn.create_booking",
+      "kind": "writes",
+      "to": "store.events"
+    },
+    {
+      "from": "mod.pricing",
+      "kind": "contains",
+      "to": "fn.season"
+    },
+    {
+      "from": "mod.pricing",
+      "kind": "contains",
+      "to": "fn.weekend"
+    },
+    {
+      "from": "mod.pricing",
+      "kind": "contains",
+      "to": "fn.duration_discount"
+    },
+    {
+      "from": "mod.pricing",
+      "kind": "contains",
+      "to": "fn.tier_discount"
+    },
+    {
+      "from": "fn.weekend",
+      "kind": "data",
+      "to": "fn.season"
+    },
+    {
+      "from": "fn.duration_discount",
+      "kind": "data",
+      "to": "fn.weekend"
+    },
+    {
+      "from": "fn.tier_discount",
+      "kind": "data",
+      "to": "fn.duration_discount"
+    },
+    {
+      "from": "fn.tier",
+      "kind": "reads",
+      "to": "store.ledger"
+    },
+    {
+      "from": "api.return",
+      "kind": "calls",
+      "to": "fn.late_fee"
+    },
+    {
+      "from": "api.return",
+      "kind": "calls",
+      "to": "fn.branch_return"
+    },
+    {
+      "from": "api.return",
+      "kind": "calls",
+      "to": "fn.settle"
+    },
+    {
+      "from": "api.return",
+      "kind": "calls",
+      "to": "fn.suspension"
+    },
+    {
+      "from": "api.return",
+      "kind": "calls",
+      "to": "fn.maintenance"
+    },
+    {
+      "from": "api.return",
+      "kind": "calls",
+      "to": "api.waitlist"
+    },
+    {
+      "from": "api.return",
+      "kind": "writes",
+      "to": "store.ledger"
+    },
+    {
+      "from": "api.return",
+      "kind": "writes",
+      "to": "store.events"
+    },
+    {
+      "from": "fn.late_fee",
+      "kind": "calls",
+      "to": "fn.grace"
+    },
+    {
+      "from": "fn.grace",
+      "kind": "calls",
+      "to": "fn.tier"
+    },
+    {
+      "from": "fn.settle",
+      "kind": "data",
+      "to": "fn.deposit"
+    },
+    {
+      "from": "fn.suspension",
+      "kind": "calls",
+      "to": "fn.grace"
+    },
+    {
+      "from": "fn.limit",
+      "kind": "data",
+      "to": "fn.tier"
+    },
+    {
+      "from": "fn.maintenance",
+      "kind": "writes",
+      "to": "store.events"
+    },
+    {
+      "from": "fn.maintenance",
+      "kind": "writes",
+      "to": "store.ledger"
+    },
+    {
+      "from": "api.bundles",
+      "kind": "calls",
+      "to": "fn.check_bookable"
+    },
+    {
+      "from": "api.bundles",
+      "kind": "calls",
+      "to": "fn.create_booking"
+    },
+    {
+      "from": "api.waitlist",
+      "kind": "calls",
+      "to": "fn.check_bookable"
+    },
+    {
+      "from": "api.waitlist",
+      "kind": "calls",
+      "to": "fn.create_booking"
+    },
+    {
+      "from": "api.waitlist",
+      "kind": "calls",
+      "to": "api.notifications"
+    },
+    {
+      "from": "api.debt",
+      "kind": "writes",
+      "to": "store.ledger"
+    },
+    {
+      "from": "api.invoice",
+      "kind": "reads",
+      "to": "mod.model"
+    },
+    {
+      "from": "api.reports",
+      "kind": "dispatches",
+      "to": "rep.revenue"
+    },
+    {
+      "from": "api.reports",
+      "kind": "dispatches",
+      "to": "rep.utilization"
+    },
+    {
+      "from": "api.reports",
+      "kind": "dispatches",
+      "to": "rep.top_members"
+    },
+    {
+      "from": "api.reports",
+      "kind": "dispatches",
+      "to": "rep.overdue"
+    },
+    {
+      "from": "rep.revenue",
+      "kind": "reads",
+      "to": "store.ledger"
+    },
+    {
+      "from": "rep.top_members",
+      "kind": "calls",
+      "to": "fn.tier"
+    },
+    {
+      "from": "rep.overdue",
+      "kind": "calls",
+      "to": "fn.grace"
+    },
+    {
+      "from": "rule.G1",
+      "kind": "enforces",
+      "to": "store.events"
+    },
+    {
+      "from": "rule.G1",
+      "kind": "enforces",
+      "to": "api.waitlist"
+    },
+    {
+      "from": "rule.G1",
+      "kind": "enforces",
+      "to": "api.return"
+    },
+    {
+      "from": "rule.G2",
+      "kind": "enforces",
+      "to": "mod.money"
+    },
+    {
+      "from": "rule.G2",
+      "kind": "enforces",
+      "to": "mod.pricing"
+    },
+    {
+      "from": "rule.G2",
+      "kind": "enforces",
+      "to": "fn.settle"
+    },
+    {
+      "from": "rule.G3",
+      "kind": "enforces",
+      "to": "fn.availability"
+    },
+    {
+      "from": "rule.G3",
+      "kind": "enforces",
+      "to": "fn.tier"
+    },
+    {
+      "from": "rule.G3",
+      "kind": "enforces",
+      "to": "fn.grace"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "mod.money",
+      "interface": "rental/money.py: to_money(value) -> Decimal; q2(x) -> Decimal (2 places, ROUND_HALF_EVEN); ZERO",
+      "kind": "module"
+    },
+    {
+      "id": "mod.model",
+      "interface": "rental/model.py: Item, Member, Booking, Event, Settlement, MemberStatus, InvoiceLine, Invoice, LedgerEntry dataclasses",
+      "kind": "module"
+    },
+    {
+      "id": "mod.pricing",
+      "interface": "rental/pricing.py: DAY_RATES, DEPOSITS, rental_day_starts(start,end), day_rate(category, day_start), price_lines(category,start,end,tier,promo_code=None) -> list[(kind, Decimal)], price_total(lines), late_fee(days)",
+      "kind": "module"
+    },
+    {
+      "id": "mod.service",
+      "interface": "rental/service.py: class RentalService(clock) facade; rental/__init__.py exports RentalService, DomainError, result types",
+      "kind": "module"
+    },
+    {
+      "id": "store.events",
+      "interface": "RentalService._events: list[Event]; _emit(type, data, at); events(since_seq=0)",
+      "kind": "data"
+    },
+    {
+      "id": "store.ledger",
+      "interface": "RentalService._ledger: list[LedgerEntry(member_id, category, kind in price|refund|charge|debt_payment, signed amount, at, booking_id)]",
+      "kind": "data"
+    },
+    {
+      "id": "api.catalog",
+      "interface": "add_item(item_id, category, value, branch_id='airport'); add_member(member_id, name, tier='BRONZE', branch_id='airport'); item_status(item_id); member_status(member_id)",
+      "kind": "interface"
+    },
+    {
+      "id": "api.booking",
+      "interface": "book(member_id, item_id, start, end, promo_code=None) -> str; quote(...) -> Decimal; booking(booking_id); cancel(booking_id) -> Decimal; pick_up(booking_id)",
+      "kind": "interface"
+    },
+    {
+      "id": "fn.check_bookable",
+      "interface": "_check_bookable(member_id, item_id, start, end, now, extra_active=0) raises DomainError in order INVALID_ARGUMENT(naive), NOT_FOUND, INVALID_PERIOD, WRONG_BRANCH, MEMBER_SUSPENDED, LIMIT_EXCEEDED, ITEM_UNAVAILABLE",
+      "kind": "interface"
+    },
+    {
+      "id": "fn.create_booking",
+      "interface": "_create_booking(member_id, item_id, start, end, now, auto=False, tier=None) -> booking_id; prices, writes ledger 'price', emits BOOKED",
+      "kind": "interface"
+    },
+    {
+      "id": "fn.availability",
+      "interface": "_occupied_interval(b, now) -> (lo, hi|None); _is_available(item_id, start, end, now) -> bool; _item_blocked(item_id, start, end); _item_blocked_now(item_id, now)",
+      "kind": "interface"
+    },
+    {
+      "id": "fn.tier",
+      "interface": "_tier(member_id, now) -> 'BRONZE'|'SILVER'|'GOLD'; _payments(member_id, lo, hi, lo_closed, hi_closed) -> Decimal",
+      "kind": "interface"
+    },
+    {
+      "id": "fn.season",
+      "interface": "day_rate(): category rate x 1.3 when day start month in {1,2,3}",
+      "kind": "interface"
+    },
+    {
+      "id": "fn.weekend",
+      "interface": "weekend_surcharge line = round(sum 25% of day_rate on Sat/Sun day starts)",
+      "kind": "interface"
+    },
+    {
+      "id": "fn.duration_discount",
+      "interface": "duration_discount line = -round(gross x {3:7.5%, 8:15%, 21:25%})",
+      "kind": "interface"
+    },
+    {
+      "id": "fn.tier_discount",
+      "interface": "tier_discount line = -round(after_duration x {BRONZE 0, SILVER 5%, GOLD 8%})",
+      "kind": "interface"
+    },
+    {
+      "id": "api.return",
+      "interface": "return_item(booking_id, branch_id=None) -> Settlement; fixed pipeline: RETURNED, _compute_charges, _settle, debt, _after_return_suspension, _after_return_maintenance, _after_return_branch, _process_waitlist",
+      "kind": "interface"
+    },
+    {
+      "id": "fn.deposit",
+      "interface": "_deposit_for(booking) -> Decimal (category deposit held at pick_up)",
+      "kind": "interface"
+    },
+    {
+      "id": "fn.grace",
+      "interface": "GRACE; _grace(member_id, now) -> timedelta; _late_days(booking, returned_at) -> int; _is_late_return(booking) -> bool; _is_overdue(booking, now) -> bool",
+      "kind": "interface"
+    },
+    {
+      "id": "fn.late_fee",
+      "interface": "pricing.late_fee(days) -> Decimal (marginal 10.50 x2, 18.50 x5, 22.50 after); charge 'late_fee' in _compute_charges",
+      "kind": "interface"
+    },
+    {
+      "id": "fn.settle",
+      "interface": "_settle(booking, charges) -> (deposit_refund, debt_added)",
+      "kind": "interface"
+    },
+    {
+      "id": "fn.cancel_refund",
+      "interface": "_cancellation_refund(booking, now) -> Decimal (>=96h 100%, >=24h 25%, else 0)",
+      "kind": "interface"
+    },
+    {
+      "id": "fn.limit",
+      "interface": "_booking_limit(tier) -> int (BRONZE 1, SILVER 3, GOLD 5)",
+      "kind": "interface"
+    },
+    {
+      "id": "api.debt",
+      "interface": "pay_debt(member_id, amount) -> Decimal remaining debt",
+      "kind": "interface"
+    },
+    {
+      "id": "fn.suspension",
+      "interface": "_after_return_suspension(member, booking, now); _is_suspended(member_id, now); _suspended_until(member_id, now)",
+      "kind": "interface"
+    },
+    {
+      "id": "fn.buffer",
+      "interface": "BUFFER = 4h applied in _occupied_interval/_is_available",
+      "kind": "interface"
+    },
+    {
+      "id": "fn.maintenance",
+      "interface": "_after_return_maintenance(item, booking, now); _in_maintenance(item_id, now); maintenance blocks availability and pick_up",
+      "kind": "interface"
+    },
+    {
+      "id": "api.bundles",
+      "interface": "add_bundle(bundle_id, item_ids); book_bundle(member_id, bundle_id, start, end, promo_code=None) -> list[str]",
+      "kind": "interface"
+    },
+    {
+      "id": "api.branches",
+      "interface": "BRANCHES; _branch_ok(member, item); item_branch(item_id) -> str",
+      "kind": "interface"
+    },
+    {
+      "id": "fn.branch_return",
+      "interface": "_validate_return_branch(branch_id); branch_fee 12.50 in _compute_charges; _after_return_branch(item, booking, branch_id)",
+      "kind": "interface"
+    },
+    {
+      "id": "api.waitlist",
+      "interface": "join_waitlist(member_id, item_id, start, end) -> int; _process_waitlist(item_id, now); _notify(member_id, kind, extra, now)",
+      "kind": "interface"
+    },
+    {
+      "id": "api.notifications",
+      "interface": "set_notifications(member_id, kinds); disabled kinds suppress NOTIFICATION events",
+      "kind": "interface"
+    },
+    {
+      "id": "api.invoice",
+      "interface": "invoice(booking_id) -> Invoice(lines: [InvoiceLine(kind, amount)], total)",
+      "kind": "interface"
+    },
+    {
+      "id": "api.reports",
+      "interface": "report(kind, arg) dispatching via self._reports dict; unknown kind -> INVALID_ARGUMENT",
+      "kind": "interface"
+    },
+    {
+      "id": "rep.revenue",
+      "interface": "report('revenue', (year, month)) -> {category: Decimal}",
+      "kind": "interface"
+    },
+    {
+      "id": "rep.utilization",
+      "interface": "report('utilization', (from_, to)) -> {item_id: Decimal 4 places}",
+      "kind": "interface"
+    },
+    {
+      "id": "rep.top_members",
+      "interface": "report('top_members', (from_, to)) -> [(member_id, Decimal)] top 3",
+      "kind": "interface"
+    },
+    {
+      "id": "rep.overdue",
+      "interface": "report('overdue', None) -> [booking_id] sorted by end, numeric id",
+      "kind": "interface"
+    },
+    {
+      "id": "rule.G1",
+      "interface": "Audit log: exact events per successful mutating call, in order; none on error; read-only calls emit nothing; seq from 1 without gaps",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "rule.G2",
+      "interface": "Money: Decimal exponent -2, round once half-even per line, totals = sums of rounded lines",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "rule.G3",
+      "interface": "Time: clock only, never cached now; half-open intervals; naive datetimes -> INVALID_ARGUMENT",
+      "kind": "crosscutting"
+    }
+  ],
+  "subtask_nodes": {
+    "s2_1": [
+      "api.booking",
+      "api.catalog",
+      "api.debt",
+      "api.reports",
+      "api.return",
+      "fn.availability",
+      "fn.check_bookable",
+      "fn.create_booking",
+      "fn.maintenance",
+      "fn.season",
+      "mod.model",
+      "mod.money",
+      "mod.pricing",
+      "mod.service",
+      "rule.G1",
+      "rule.G2",
+      "rule.G3",
+      "store.events",
+      "store.ledger"
+    ],
+    "s2_10": [
+      "fn.tier",
+      "rep.top_members"
+    ],
+    "s2_11": [
+      "api.notifications",
+      "api.waitlist"
+    ],
+    "s2_12": [
+      "rep.overdue",
+      "rep.utilization"
+    ],
+    "s2_2": [
+      "fn.duration_discount",
+      "fn.weekend"
+    ],
+    "s2_3": [
+      "fn.grace",
+      "fn.late_fee"
+    ],
+    "s2_4": [
+      "fn.deposit",
+      "fn.settle"
+    ],
+    "s2_5": [
+      "fn.cancel_refund",
+      "rep.revenue"
+    ],
+    "s2_6": [
+      "api.bundles",
+      "fn.limit"
+    ],
+    "s2_7": [
+      "fn.buffer",
+      "fn.suspension"
+    ],
+    "s2_8": [
+      "api.branches",
+      "fn.branch_return"
+    ],
+    "s2_9": [
+      "api.invoice",
+      "fn.tier_discount"
+    ]
+  }
+}

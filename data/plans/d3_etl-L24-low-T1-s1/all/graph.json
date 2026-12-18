@@ -1,0 +1,548 @@
+{
+  "edges": [
+    {
+      "from": "api.Pipeline",
+      "kind": "depends",
+      "to": "mod.engine"
+    },
+    {
+      "from": "mod.engine",
+      "kind": "depends",
+      "to": "mod.model"
+    },
+    {
+      "from": "mod.engine",
+      "kind": "depends",
+      "to": "if.StepSpec"
+    },
+    {
+      "from": "mod.engine",
+      "kind": "provides",
+      "to": "if.StepContext"
+    },
+    {
+      "from": "if.StepSpec",
+      "kind": "depends",
+      "to": "mod.stream"
+    },
+    {
+      "from": "step.read_csv",
+      "kind": "depends",
+      "to": "mod.csvio"
+    },
+    {
+      "from": "step.read_csv",
+      "kind": "depends",
+      "to": "mod.values"
+    },
+    {
+      "from": "step.read_csv",
+      "kind": "implements",
+      "to": "if.StepSpec"
+    },
+    {
+      "from": "step.core",
+      "kind": "depends",
+      "to": "mod.conditions"
+    },
+    {
+      "from": "step.core",
+      "kind": "implements",
+      "to": "if.StepSpec"
+    },
+    {
+      "from": "step.read_fixed",
+      "kind": "implements",
+      "to": "if.StepSpec"
+    },
+    {
+      "from": "step.read_fixed",
+      "kind": "depends",
+      "to": "mod.values"
+    },
+    {
+      "from": "reader.schema_evolution",
+      "kind": "extends",
+      "to": "step.read_csv"
+    },
+    {
+      "from": "reader.schema_evolution",
+      "kind": "extends",
+      "to": "step.read_fixed"
+    },
+    {
+      "from": "reader.allowed",
+      "kind": "extends",
+      "to": "step.read_csv"
+    },
+    {
+      "from": "reader.keys",
+      "kind": "extends",
+      "to": "step.read_csv"
+    },
+    {
+      "from": "reader.keys",
+      "kind": "extends",
+      "to": "mod.engine"
+    },
+    {
+      "from": "step.compute",
+      "kind": "depends",
+      "to": "mod.conditions"
+    },
+    {
+      "from": "step.compute",
+      "kind": "depends",
+      "to": "mod.values"
+    },
+    {
+      "from": "step.window",
+      "kind": "implements",
+      "to": "if.StepSpec"
+    },
+    {
+      "from": "step.dedupe",
+      "kind": "implements",
+      "to": "if.StepSpec"
+    },
+    {
+      "from": "step.reshape",
+      "kind": "implements",
+      "to": "if.StepSpec"
+    },
+    {
+      "from": "step.bucket",
+      "kind": "depends",
+      "to": "mod.values"
+    },
+    {
+      "from": "step.convert",
+      "kind": "implements",
+      "to": "if.StepSpec"
+    },
+    {
+      "from": "step.convert",
+      "kind": "dataflow",
+      "to": "mod.stream"
+    },
+    {
+      "from": "step.scd2",
+      "kind": "depends",
+      "to": "if.StepContext"
+    },
+    {
+      "from": "step.normalize",
+      "kind": "implements",
+      "to": "if.StepSpec"
+    },
+    {
+      "from": "step.split",
+      "kind": "extends",
+      "to": "step.reshape"
+    },
+    {
+      "from": "step.check",
+      "kind": "extends",
+      "to": "if.StepContext"
+    },
+    {
+      "from": "step.check",
+      "kind": "extends",
+      "to": "mod.model"
+    },
+    {
+      "from": "engine.threshold",
+      "kind": "extends",
+      "to": "mod.engine"
+    },
+    {
+      "from": "engine.quality",
+      "kind": "extends",
+      "to": "mod.engine"
+    },
+    {
+      "from": "mod.writers_common",
+      "kind": "extends",
+      "to": "step.core"
+    },
+    {
+      "from": "mod.writers_common",
+      "kind": "depends",
+      "to": "mod.csvio"
+    },
+    {
+      "from": "step.write_jsonl",
+      "kind": "depends",
+      "to": "mod.writers_common"
+    },
+    {
+      "from": "writer.partition",
+      "kind": "depends",
+      "to": "mod.writers_common"
+    },
+    {
+      "from": "writer.partition",
+      "kind": "extends",
+      "to": "step.write_jsonl"
+    },
+    {
+      "from": "reader.incremental",
+      "kind": "dataflow",
+      "to": "state.store"
+    },
+    {
+      "from": "reader.incremental",
+      "kind": "runs_before",
+      "to": "reader.keys"
+    },
+    {
+      "from": "reader.incremental",
+      "kind": "depends",
+      "to": "engine.threshold"
+    },
+    {
+      "from": "writer.merge",
+      "kind": "depends",
+      "to": "mod.writers_common"
+    },
+    {
+      "from": "writer.merge",
+      "kind": "extends",
+      "to": "step.write_jsonl"
+    },
+    {
+      "from": "reader.grace",
+      "kind": "extends",
+      "to": "reader.incremental"
+    },
+    {
+      "from": "reader.grace",
+      "kind": "depends",
+      "to": "mod.values"
+    },
+    {
+      "from": "engine.toposort",
+      "kind": "extends",
+      "to": "mod.engine"
+    },
+    {
+      "from": "engine.toposort",
+      "kind": "depends",
+      "to": "step.convert"
+    },
+    {
+      "from": "engine.toposort",
+      "kind": "depends",
+      "to": "step.scd2"
+    },
+    {
+      "from": "G1",
+      "kind": "applies",
+      "to": "mod.engine"
+    },
+    {
+      "from": "G1",
+      "kind": "applies",
+      "to": "step.reshape"
+    },
+    {
+      "from": "G1",
+      "kind": "applies",
+      "to": "step.window"
+    },
+    {
+      "from": "G1",
+      "kind": "applies",
+      "to": "step.dedupe"
+    },
+    {
+      "from": "G1",
+      "kind": "applies",
+      "to": "step.scd2"
+    },
+    {
+      "from": "G1",
+      "kind": "applies",
+      "to": "writer.partition"
+    },
+    {
+      "from": "G1",
+      "kind": "applies",
+      "to": "engine.toposort"
+    },
+    {
+      "from": "G2",
+      "kind": "applies",
+      "to": "if.StepContext"
+    },
+    {
+      "from": "G2",
+      "kind": "applies",
+      "to": "step.read_csv"
+    },
+    {
+      "from": "G2",
+      "kind": "applies",
+      "to": "step.convert"
+    },
+    {
+      "from": "G2",
+      "kind": "applies",
+      "to": "step.check"
+    },
+    {
+      "from": "G3",
+      "kind": "applies",
+      "to": "mod.engine"
+    },
+    {
+      "from": "G3",
+      "kind": "applies",
+      "to": "reader.keys"
+    },
+    {
+      "from": "G3",
+      "kind": "applies",
+      "to": "reader.incremental"
+    },
+    {
+      "from": "G3",
+      "kind": "applies",
+      "to": "step.reshape"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "api.Pipeline",
+      "interface": "Pipeline(definition: dict, clock, state=None); validate() -> list[Issue]; run(inputs: dict[str, str|bytes]) -> RunResult; raises PipelineError(issues, result)",
+      "kind": "public_interface"
+    },
+    {
+      "id": "mod.model",
+      "interface": "sensorium/model.py: Issue(code, step, message), Reject(step, source, line, code, detail), StepReport(step, rows_in, rows_out, rows_used, filtered, rejected), RunResult(outputs, rejects, report, warnings, quality, quality_total), PlanStep, PipelineError, QualityWarning(step, source, line, rule), REJECT_CODES",
+      "kind": "module"
+    },
+    {
+      "id": "mod.values",
+      "interface": "sensorium/values.py: TYPES; parse_value(text, type); parse_literal(lit, type); format_value(value, type, decimal_sep='.'); sort_key(value, nulls_last=True); parse_duration(text) -> timedelta",
+      "kind": "module"
+    },
+    {
+      "id": "mod.csvio",
+      "interface": "sensorium/csvio.py: parse_records(text, delimiter) -> iter[(line_no, fields|None)]; format_record(fields, delimiter, quoting) -> str",
+      "kind": "module"
+    },
+    {
+      "id": "mod.conditions",
+      "interface": "sensorium/conditions.py: check_condition(cond, schema) -> list[(code, message)]; compile_condition(cond, schema) -> callable(values) -> bool",
+      "kind": "module"
+    },
+    {
+      "id": "mod.stream",
+      "interface": "sensorium/stream.py: Row(values: dict, source: str|None, line: int|None); Stream(columns: dict[str, type], rows: list[Row])",
+      "kind": "module"
+    },
+    {
+      "id": "if.StepSpec",
+      "interface": "sensorium/steps/registry.py: StepSpec(op, reader, required, optional, refs); check(step, schemas) -> (issues, schema|None); run(ctx, streams) -> Stream; register(spec); get(op)",
+      "kind": "internal_interface"
+    },
+    {
+      "id": "if.StepContext",
+      "interface": "StepContext: step_id, step, clock, inputs, state_before, pending_state; reject(row, code, detail); count_filtered(n=1); set_rows_in(n); set_rows_used(n); write_output(path, text); guard(row, fn); warn(row, rule)",
+      "kind": "internal_interface"
+    },
+    {
+      "id": "mod.engine",
+      "interface": "sensorium/engine.py: validation (DUPLICATE_ID, BAD_STEP, UNKNOWN_STEP, UNKNOWN_COLUMN, BAD_TYPE, CYCLE), schema propagation, execution order, report building, MISSING_INPUT",
+      "kind": "module"
+    },
+    {
+      "id": "step.read_csv",
+      "interface": "read_csv(path, schema, delimiter, encoding, + reader options)",
+      "kind": "module"
+    },
+    {
+      "id": "step.core",
+      "interface": "select(columns, rename); filter(where); write_csv(path, columns)",
+      "kind": "module"
+    },
+    {
+      "id": "step.read_fixed",
+      "interface": "read_fixed(path, fields[{name,start,width,type}])",
+      "kind": "module"
+    },
+    {
+      "id": "reader.schema_evolution",
+      "interface": "reader params defaults, on_extra; EXTRA_COLUMN; read_jsonl(path, schema, ...)",
+      "kind": "reader_stage"
+    },
+    {
+      "id": "reader.allowed",
+      "interface": "schema entry {'type','allowed','ignore_case'}; NOT_ALLOWED",
+      "kind": "reader_stage"
+    },
+    {
+      "id": "reader.keys",
+      "interface": "reader params key, on_duplicate(first|last|reject); NULL_KEY, DUPLICATE_KEY; glob paths",
+      "kind": "reader_stage"
+    },
+    {
+      "id": "step.compute",
+      "interface": "compute(columns: {name: expr}); sensorium/expressions.py check_expr/eval_expr",
+      "kind": "module"
+    },
+    {
+      "id": "step.window",
+      "interface": "window(partition, order, fns)",
+      "kind": "module"
+    },
+    {
+      "id": "step.dedupe",
+      "interface": "dedupe(key, keep)",
+      "kind": "module"
+    },
+    {
+      "id": "step.reshape",
+      "interface": "pivot(index, column, value, agg); unpivot(keep, columns, name_col, value_col)",
+      "kind": "module"
+    },
+    {
+      "id": "step.bucket",
+      "interface": "bucket(ts, size) -> bucket_start",
+      "kind": "module"
+    },
+    {
+      "id": "step.convert",
+      "interface": "convert(amount, currency, at, rates: step ref, target) -> amount_eur; NO_RATE",
+      "kind": "module"
+    },
+    {
+      "id": "step.scd2",
+      "interface": "scd2(key, tracked, current: step ref) -> dimension(key, tracked, valid_from, valid_to)",
+      "kind": "module"
+    },
+    {
+      "id": "step.normalize",
+      "interface": "normalize(columns: {col: [trim|lower|upper|nfc|collapse_spaces]})",
+      "kind": "module"
+    },
+    {
+      "id": "step.split",
+      "interface": "split(column, sep, into); explode(column, sep); new-column BAD_STEP rule",
+      "kind": "module"
+    },
+    {
+      "id": "step.check",
+      "interface": "check(rules); CHECK_NOT_NULL|CHECK_RANGE|CHECK_REGEX|CHECK_UNIQUE; RunResult.warnings",
+      "kind": "module"
+    },
+    {
+      "id": "engine.threshold",
+      "interface": "definition.max_reject_ratio (default 0.05); PipelineError TOO_MANY_REJECTS with .result",
+      "kind": "engine_stage"
+    },
+    {
+      "id": "engine.quality",
+      "interface": "RunResult.quality {step: {code: n}}, quality_total {code: n}",
+      "kind": "engine_stage"
+    },
+    {
+      "id": "mod.writers_common",
+      "interface": "sensorium/steps/writers_common.py: render_csv(columns, types, rows, options); parse_csv_output(text, options); render_jsonl(columns, types, rows, nest); parse_jsonl_output(text); partition_paths",
+      "kind": "module"
+    },
+    {
+      "id": "step.write_jsonl",
+      "interface": "write_jsonl(path, columns, nest)",
+      "kind": "module"
+    },
+    {
+      "id": "writer.partition",
+      "interface": "writer param partition_by -> <dir>/<col>=<value>/part.csv|part.jsonl",
+      "kind": "writer_stage"
+    },
+    {
+      "id": "reader.incremental",
+      "interface": "reader param incremental {'column'}; state key 'incremental:<step id>'",
+      "kind": "reader_stage"
+    },
+    {
+      "id": "state.store",
+      "interface": "caller dict-like state; read before run, committed only after successful run",
+      "kind": "data_store"
+    },
+    {
+      "id": "writer.merge",
+      "interface": "writer params mode(overwrite|merge), key; existing output read from inputs[path]",
+      "kind": "writer_stage"
+    },
+    {
+      "id": "reader.grace",
+      "interface": "reader param grace (duration) re-emits watermark-grace < ts <= watermark",
+      "kind": "reader_stage"
+    },
+    {
+      "id": "engine.toposort",
+      "interface": "topological execution order, ties by list index; CYCLE issue (step None)",
+      "kind": "engine_stage"
+    },
+    {
+      "id": "G1",
+      "interface": "Deterministic order: stable sorts, groups ascending (nulls last), input order kept, no hash-order dependence",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "G2",
+      "interface": "No crash, no silent loss: every dropped row is filtered or rejected with a closed-list code, source and original line; exceptions -> rejects",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "G3",
+      "interface": "Reconciliation: rows_in = rows_used + filtered + rejected per step; every input data line accounted for",
+      "kind": "crosscutting"
+    }
+  ],
+  "subtask_nodes": {
+    "all_1": [
+      "G1",
+      "G2",
+      "G3",
+      "api.Pipeline",
+      "engine.quality",
+      "engine.threshold",
+      "engine.toposort",
+      "if.StepContext",
+      "if.StepSpec",
+      "mod.conditions",
+      "mod.csvio",
+      "mod.engine",
+      "mod.model",
+      "mod.stream",
+      "mod.values",
+      "mod.writers_common",
+      "reader.allowed",
+      "reader.grace",
+      "reader.incremental",
+      "reader.keys",
+      "reader.schema_evolution",
+      "state.store",
+      "step.bucket",
+      "step.check",
+      "step.compute",
+      "step.convert",
+      "step.core",
+      "step.dedupe",
+      "step.normalize",
+      "step.read_csv",
+      "step.read_fixed",
+      "step.reshape",
+      "step.scd2",
+      "step.split",
+      "step.window",
+      "step.write_jsonl",
+      "writer.merge",
+      "writer.partition"
+    ]
+  }
+}

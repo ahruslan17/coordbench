@@ -1,0 +1,176 @@
+{
+ "task_id": "d1_rental-L32-high-T1-s1",
+ "domain": "d1_rental",
+ "requirements": [
+  "R01",
+  "R02",
+  "R03",
+  "R04",
+  "R05",
+  "R06",
+  "R07",
+  "R08",
+  "R09",
+  "R10",
+  "R11",
+  "R12",
+  "R13",
+  "R14",
+  "R15",
+  "R16",
+  "R17",
+  "R18",
+  "R19",
+  "R20",
+  "R21",
+  "R22",
+  "R23",
+  "R24",
+  "R25",
+  "R26",
+  "R27",
+  "R28",
+  "R29",
+  "R30",
+  "R31",
+  "R32"
+ ],
+ "invariants": [
+  "G1",
+  "G2",
+  "G3"
+ ],
+ "constants": {
+  "wrapper": "photo",
+  "shop_name": "Lumen Gear Library",
+  "wrapper_items": "photo and video equipment",
+  "t0": "2031-02-13T09:00:00+00:00",
+  "categories": [
+   {
+    "name": "camera",
+    "rate": "34.45",
+    "deposit": "440.00"
+   },
+   {
+    "name": "lens",
+    "rate": "56.25",
+    "deposit": "150.00"
+   },
+   {
+    "name": "drone",
+    "rate": "46.75",
+    "deposit": "380.00"
+   }
+  ],
+  "season_months": [
+   7,
+   8,
+   9
+  ],
+  "season_mult": "1.15",
+  "weekend_pct": "10",
+  "dur_days": [
+   4,
+   7,
+   14
+  ],
+  "dur_pct": [
+   "7.5",
+   "15",
+   "25"
+  ],
+  "tier_pct": {
+   "SILVER": "5",
+   "GOLD": "8"
+  },
+  "promos": [
+   {
+    "code": "YUGYP75",
+    "kind": "percent",
+    "value": "12",
+    "valid_from": "2031-01-14T09:00:00+00:00",
+    "valid_to": "2031-04-14T09:00:00+00:00",
+    "max_uses": 100
+   },
+   {
+    "code": "GQVYB50",
+    "kind": "fixed",
+    "value": "11.00",
+    "valid_from": "2031-01-14T09:00:00+00:00",
+    "valid_to": "2031-04-14T09:00:00+00:00",
+    "max_uses": 2
+   },
+   {
+    "code": "GXZQB55",
+    "kind": "percent",
+    "value": "50",
+    "valid_from": "2030-11-15T09:00:00+00:00",
+    "valid_to": "2031-02-12T09:00:00+00:00",
+    "max_uses": 100
+   },
+   {
+    "code": "XNXHJ43",
+    "kind": "fixed",
+    "value": "10.00",
+    "valid_from": "2031-02-23T09:00:00+00:00",
+    "valid_to": "2031-03-25T09:00:00+00:00",
+    "max_uses": 100
+   }
+  ],
+  "late_brackets": [
+   3,
+   7
+  ],
+  "late_prices": [
+   "11.50",
+   "21.00",
+   "32.00"
+  ],
+  "grace_h": {
+   "BRONZE": 1,
+   "SILVER": 6,
+   "GOLD": 24
+  },
+  "damage_pct": "15",
+  "cancel": [
+   [
+    72,
+    100
+   ],
+   [
+    12,
+    50
+   ]
+  ],
+  "limits": {
+   "BRONZE": 1,
+   "SILVER": 4,
+   "GOLD": 5
+  },
+  "tier_window_days": 90,
+  "tier_thr": {
+   "SILVER": "350.00",
+   "GOLD": "1350.00"
+  },
+  "susp": {
+   "n": 2,
+   "window_days": 90,
+   "days": 14
+  },
+  "debt_limit": "20.00",
+  "buffer_h": 4,
+  "maint": {
+   "k": 3,
+   "h": 24
+  },
+  "remind_h": 2,
+  "top_n": 3,
+  "branches": [
+   "old_town",
+   "harbor",
+   "central"
+  ],
+  "transfer_h": 24,
+  "branch_fee": "12.50"
+ }
+}

@@ -1,0 +1,779 @@
+{
+  "edges": [
+    {
+      "from": "m.facade",
+      "kind": "imports",
+      "to": "m.model"
+    },
+    {
+      "from": "m.facade",
+      "kind": "imports",
+      "to": "m.engine"
+    },
+    {
+      "from": "m.engine",
+      "kind": "imports",
+      "to": "m.model"
+    },
+    {
+      "from": "m.engine",
+      "kind": "imports",
+      "to": "m.registry"
+    },
+    {
+      "from": "m.engine",
+      "kind": "calls",
+      "to": "m.order"
+    },
+    {
+      "from": "api.validate",
+      "kind": "implemented_by",
+      "to": "m.engine"
+    },
+    {
+      "from": "api.run",
+      "kind": "implemented_by",
+      "to": "m.engine"
+    },
+    {
+      "from": "api.explain",
+      "kind": "implemented_by",
+      "to": "m.engine"
+    },
+    {
+      "from": "api.run",
+      "kind": "calls",
+      "to": "api.validate"
+    },
+    {
+      "from": "api.explain",
+      "kind": "calls",
+      "to": "api.validate"
+    },
+    {
+      "from": "api.explain",
+      "kind": "calls",
+      "to": "m.order"
+    },
+    {
+      "from": "m.registry",
+      "kind": "imports",
+      "to": "m.types"
+    },
+    {
+      "from": "m.readers",
+      "kind": "registers",
+      "to": "m.registry"
+    },
+    {
+      "from": "m.readers",
+      "kind": "imports",
+      "to": "m.types"
+    },
+    {
+      "from": "m.readers",
+      "kind": "imports",
+      "to": "m.csvio"
+    },
+    {
+      "from": "op.read_csv",
+      "kind": "implemented_by",
+      "to": "m.readers"
+    },
+    {
+      "from": "op.read_jsonl",
+      "kind": "implemented_by",
+      "to": "m.readers"
+    },
+    {
+      "from": "op.read_fixed",
+      "kind": "implemented_by",
+      "to": "m.readers"
+    },
+    {
+      "from": "hook.glob",
+      "kind": "extends",
+      "to": "m.readers"
+    },
+    {
+      "from": "hook.header",
+      "kind": "extends",
+      "to": "m.readers"
+    },
+    {
+      "from": "hook.allowed",
+      "kind": "extends",
+      "to": "m.readers"
+    },
+    {
+      "from": "hook.allowed",
+      "kind": "extends",
+      "to": "m.type_formats"
+    },
+    {
+      "from": "hook.keys",
+      "kind": "extends",
+      "to": "m.readers"
+    },
+    {
+      "from": "hook.incremental",
+      "kind": "extends",
+      "to": "m.readers"
+    },
+    {
+      "from": "hook.grace",
+      "kind": "extends",
+      "to": "hook.incremental"
+    },
+    {
+      "from": "m.type_formats",
+      "kind": "extends",
+      "to": "m.types"
+    },
+    {
+      "from": "m.transform",
+      "kind": "registers",
+      "to": "m.registry"
+    },
+    {
+      "from": "op.select",
+      "kind": "implemented_by",
+      "to": "m.transform"
+    },
+    {
+      "from": "op.filter",
+      "kind": "implemented_by",
+      "to": "m.transform"
+    },
+    {
+      "from": "op.filter",
+      "kind": "calls",
+      "to": "m.conditions"
+    },
+    {
+      "from": "m.conditions",
+      "kind": "imports",
+      "to": "m.types"
+    },
+    {
+      "from": "m.writers",
+      "kind": "registers",
+      "to": "m.registry"
+    },
+    {
+      "from": "m.writers",
+      "kind": "imports",
+      "to": "m.csvio"
+    },
+    {
+      "from": "op.write_csv",
+      "kind": "implemented_by",
+      "to": "m.writers"
+    },
+    {
+      "from": "op.write_jsonl",
+      "kind": "implemented_by",
+      "to": "m.writers"
+    },
+    {
+      "from": "hook.csv_options",
+      "kind": "extends",
+      "to": "op.write_csv"
+    },
+    {
+      "from": "hook.csv_options",
+      "kind": "calls",
+      "to": "m.type_formats"
+    },
+    {
+      "from": "hook.partition",
+      "kind": "extends",
+      "to": "op.write_csv"
+    },
+    {
+      "from": "hook.partition",
+      "kind": "extends",
+      "to": "op.write_jsonl"
+    },
+    {
+      "from": "hook.merge",
+      "kind": "extends",
+      "to": "op.write_csv"
+    },
+    {
+      "from": "hook.merge",
+      "kind": "extends",
+      "to": "op.write_jsonl"
+    },
+    {
+      "from": "hook.merge",
+      "kind": "calls",
+      "to": "op.read_jsonl"
+    },
+    {
+      "from": "hook.merge",
+      "kind": "calls",
+      "to": "hook.csv_options"
+    },
+    {
+      "from": "op.join",
+      "kind": "registers",
+      "to": "m.registry"
+    },
+    {
+      "from": "op.window",
+      "kind": "registers",
+      "to": "m.registry"
+    },
+    {
+      "from": "op.dedupe",
+      "kind": "registers",
+      "to": "m.registry"
+    },
+    {
+      "from": "op.pivot",
+      "kind": "registers",
+      "to": "m.registry"
+    },
+    {
+      "from": "op.unpivot",
+      "kind": "registers",
+      "to": "m.registry"
+    },
+    {
+      "from": "op.scd2",
+      "kind": "registers",
+      "to": "m.registry"
+    },
+    {
+      "from": "op.normalize",
+      "kind": "registers",
+      "to": "m.registry"
+    },
+    {
+      "from": "op.check",
+      "kind": "registers",
+      "to": "m.registry"
+    },
+    {
+      "from": "op.top",
+      "kind": "registers",
+      "to": "m.registry"
+    },
+    {
+      "from": "api.explain",
+      "kind": "reads_infer",
+      "to": "op.join"
+    },
+    {
+      "from": "api.explain",
+      "kind": "reads_infer",
+      "to": "op.pivot"
+    },
+    {
+      "from": "api.explain",
+      "kind": "reads_infer",
+      "to": "op.scd2"
+    },
+    {
+      "from": "data.inputs",
+      "kind": "dataflow",
+      "to": "m.readers"
+    },
+    {
+      "from": "data.inputs",
+      "kind": "dataflow",
+      "to": "hook.merge"
+    },
+    {
+      "from": "m.readers",
+      "kind": "dataflow",
+      "to": "op.select"
+    },
+    {
+      "from": "op.select",
+      "kind": "dataflow",
+      "to": "op.filter"
+    },
+    {
+      "from": "op.filter",
+      "kind": "dataflow",
+      "to": "m.writers"
+    },
+    {
+      "from": "m.writers",
+      "kind": "dataflow",
+      "to": "data.outputs"
+    },
+    {
+      "from": "m.engine",
+      "kind": "dataflow",
+      "to": "data.rejects"
+    },
+    {
+      "from": "m.engine",
+      "kind": "dataflow",
+      "to": "data.report"
+    },
+    {
+      "from": "op.check",
+      "kind": "dataflow",
+      "to": "data.warnings"
+    },
+    {
+      "from": "data.state",
+      "kind": "dataflow",
+      "to": "hook.incremental"
+    },
+    {
+      "from": "hook.incremental",
+      "kind": "dataflow",
+      "to": "data.state"
+    },
+    {
+      "from": "data.clock",
+      "kind": "dataflow",
+      "to": "m.engine"
+    },
+    {
+      "from": "data.clock",
+      "kind": "dataflow",
+      "to": "op.scd2"
+    },
+    {
+      "from": "rule.G1",
+      "kind": "enforces",
+      "to": "m.order"
+    },
+    {
+      "from": "rule.G1",
+      "kind": "enforces",
+      "to": "hook.glob"
+    },
+    {
+      "from": "rule.G1",
+      "kind": "enforces",
+      "to": "op.join"
+    },
+    {
+      "from": "rule.G1",
+      "kind": "enforces",
+      "to": "op.pivot"
+    },
+    {
+      "from": "rule.G1",
+      "kind": "enforces",
+      "to": "op.window"
+    },
+    {
+      "from": "rule.G1",
+      "kind": "enforces",
+      "to": "op.dedupe"
+    },
+    {
+      "from": "rule.G1",
+      "kind": "enforces",
+      "to": "op.top"
+    },
+    {
+      "from": "rule.G1",
+      "kind": "enforces",
+      "to": "op.scd2"
+    },
+    {
+      "from": "rule.G1",
+      "kind": "enforces",
+      "to": "hook.partition"
+    },
+    {
+      "from": "rule.G1",
+      "kind": "enforces",
+      "to": "hook.merge"
+    },
+    {
+      "from": "rule.G2",
+      "kind": "enforces",
+      "to": "m.engine"
+    },
+    {
+      "from": "rule.G2",
+      "kind": "enforces",
+      "to": "m.readers"
+    },
+    {
+      "from": "rule.G2",
+      "kind": "enforces",
+      "to": "data.rejects"
+    },
+    {
+      "from": "rule.G2",
+      "kind": "enforces",
+      "to": "op.check"
+    },
+    {
+      "from": "rule.G2",
+      "kind": "enforces",
+      "to": "hook.keys"
+    },
+    {
+      "from": "rule.G3",
+      "kind": "enforces",
+      "to": "data.report"
+    },
+    {
+      "from": "rule.G3",
+      "kind": "enforces",
+      "to": "op.join"
+    },
+    {
+      "from": "rule.G3",
+      "kind": "enforces",
+      "to": "op.pivot"
+    },
+    {
+      "from": "rule.G3",
+      "kind": "enforces",
+      "to": "op.scd2"
+    },
+    {
+      "from": "rule.G3",
+      "kind": "enforces",
+      "to": "hook.incremental"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "m.facade",
+      "interface": "sensorium/__init__.py: re-exports Pipeline, PipelineError, Issue, Reject, StepReport, PlanStep, RunResult, Warning",
+      "kind": "module"
+    },
+    {
+      "id": "m.model",
+      "interface": "sensorium/model.py: Issue(code, step, message); Reject(step, source, line, code, detail); StepReport(step, rows_in, rows_out, rows_used, filtered, rejected); PlanStep(step, op, inputs, columns); Warning(step, source, line, rule, detail); RunResult(outputs, rejects, report, warnings); PipelineError(issues)",
+      "kind": "module"
+    },
+    {
+      "id": "m.types",
+      "interface": "sensorium/types.py: ColType(name, options); parse_type_spec(entry) -> ColType | ValueError; parse_value(text, ct); parse_field(text, ct) -> value | None; format_value(value, ct) -> str",
+      "kind": "module"
+    },
+    {
+      "id": "m.type_formats",
+      "interface": "sensorium/types.py (S05): dict schema entries, decimal_sep, date type, format codes YYYY MM DD HH MM SS; format_with(value, ct, fmt) -> str",
+      "kind": "module"
+    },
+    {
+      "id": "m.csvio",
+      "interface": "sensorium/csvio.py: read_records(text, delimiter) -> iter[(line_no, fields)]; format_row(fields, delimiter, quoting) -> str",
+      "kind": "module"
+    },
+    {
+      "id": "m.conditions",
+      "interface": "sensorium/conditions.py: check_condition(cond, schema) -> list[(code, message)]; evaluate(cond, values) -> bool",
+      "kind": "module"
+    },
+    {
+      "id": "m.registry",
+      "interface": "sensorium/ops/__init__.py: Row(values, source, line); StepOutput(rows, rows_in, rows_used, filtered, rejected); OpSpec(name, is_reader, required, optional, refs, infer, execute); register(spec); get_op(name)",
+      "kind": "module"
+    },
+    {
+      "id": "m.engine",
+      "interface": "sensorium/engine.py: Pipeline(definition, clock, state=None); RunContext(inputs, now, reject, warn, write, state_get, state_set, missing_input)",
+      "kind": "module"
+    },
+    {
+      "id": "m.order",
+      "interface": "Pipeline.execution_order() -> list[int]; list order (S01), topological order with list-position tie break and CYCLE issues (S24)",
+      "kind": "module"
+    },
+    {
+      "id": "api.validate",
+      "interface": "Pipeline.validate() -> list[Issue]; never raises; codes DUPLICATE_ID, BAD_STEP, UNKNOWN_STEP, UNKNOWN_COLUMN, BAD_TYPE, CYCLE",
+      "kind": "interface"
+    },
+    {
+      "id": "api.run",
+      "interface": "Pipeline.run(inputs: dict[str, str|bytes]) -> RunResult; raises PipelineError(issues) for validation issues or MISSING_INPUT",
+      "kind": "interface"
+    },
+    {
+      "id": "api.explain",
+      "interface": "Pipeline.explain() -> list[PlanStep(step, op, inputs: list[str], columns: list[(name, type)])]; raises PipelineError like run",
+      "kind": "interface"
+    },
+    {
+      "id": "m.readers",
+      "interface": "sensorium/ops/readers.py: shared reader pipeline run_reader(ctx, step, schema, read_file) : resolve paths -> per file decode/header/parse/value checks -> key hook -> incremental hook",
+      "kind": "module"
+    },
+    {
+      "id": "op.read_csv",
+      "interface": "read_csv(path, schema, delimiter=',', encoding='utf-8', + reader options)",
+      "kind": "op"
+    },
+    {
+      "id": "op.read_jsonl",
+      "interface": "read_jsonl(path, schema, + reader options)",
+      "kind": "op"
+    },
+    {
+      "id": "op.read_fixed",
+      "interface": "read_fixed(path, fields=[{name, start, width, type}])",
+      "kind": "op"
+    },
+    {
+      "id": "hook.glob",
+      "interface": "resolve_paths(pattern, inputs) -> sorted list[str]; '*' = any chars except '/'",
+      "kind": "hook"
+    },
+    {
+      "id": "hook.header",
+      "interface": "reader options defaults: dict[col, literal], on_extra: 'ignore'|'error' -> EXTRA_COLUMN",
+      "kind": "hook"
+    },
+    {
+      "id": "hook.allowed",
+      "interface": "str schema entry {'type':'str','allowed':[...],'ignore_case':bool} -> NOT_ALLOWED",
+      "kind": "hook"
+    },
+    {
+      "id": "hook.keys",
+      "interface": "reader options key: list[col], on_duplicate: first|last|reject -> NULL_KEY, DUPLICATE_KEY",
+      "kind": "hook"
+    },
+    {
+      "id": "hook.incremental",
+      "interface": "reader option incremental: {'column': c}; state key 'watermark:<step id>'",
+      "kind": "hook"
+    },
+    {
+      "id": "hook.grace",
+      "interface": "reader option grace: '<n>d|h|m|s'; W - G < ts <= W re-emitted",
+      "kind": "hook"
+    },
+    {
+      "id": "m.transform",
+      "interface": "sensorium/ops/transform.py: ops select(columns, rename), filter(where)",
+      "kind": "module"
+    },
+    {
+      "id": "op.select",
+      "interface": "select(columns, rename={})",
+      "kind": "op"
+    },
+    {
+      "id": "op.filter",
+      "interface": "filter(where: condition)",
+      "kind": "op"
+    },
+    {
+      "id": "m.writers",
+      "interface": "sensorium/ops/writers.py: render_csv(rows, columns, options) -> str; render_jsonl(rows, columns, nest) -> str",
+      "kind": "module"
+    },
+    {
+      "id": "op.write_csv",
+      "interface": "write_csv(path, columns=None, delimiter, quoting, decimal_sep, date_format, null, partition_by, mode, key)",
+      "kind": "op"
+    },
+    {
+      "id": "hook.csv_options",
+      "interface": "write_csv options delimiter, quoting minimal|all, decimal_sep, date_format, null",
+      "kind": "hook"
+    },
+    {
+      "id": "op.write_jsonl",
+      "interface": "write_jsonl(path, columns=None, nest=False, partition_by, mode, key)",
+      "kind": "op"
+    },
+    {
+      "id": "hook.partition",
+      "interface": "writer option partition_by: col -> <dir>/<col>=<value>/part.csv|part.jsonl, __null__ last",
+      "kind": "hook"
+    },
+    {
+      "id": "hook.merge",
+      "interface": "writer options mode: overwrite|merge, key: list[col]; existing output from inputs[path]",
+      "kind": "hook"
+    },
+    {
+      "id": "op.join",
+      "interface": "join(right: step id, on: [[l, r], ...], how: inner|left, suffix='_r')",
+      "kind": "op"
+    },
+    {
+      "id": "op.window",
+      "interface": "window(partition, order: [[col, asc|desc]], fns: {new: {fn, col, offset}})",
+      "kind": "op"
+    },
+    {
+      "id": "op.dedupe",
+      "interface": "dedupe(key, keep: first|last|{max: c}|{min: c})",
+      "kind": "op"
+    },
+    {
+      "id": "op.pivot",
+      "interface": "pivot(index, column, value, agg: sum|count|first)",
+      "kind": "op"
+    },
+    {
+      "id": "op.unpivot",
+      "interface": "unpivot(keep, columns, name_col, value_col)",
+      "kind": "op"
+    },
+    {
+      "id": "op.scd2",
+      "interface": "scd2(key, tracked, current: step id) -> dimension with valid_from, valid_to",
+      "kind": "op"
+    },
+    {
+      "id": "op.normalize",
+      "interface": "normalize(columns: {col: [trim|lower|upper|nfc|collapse_spaces]})",
+      "kind": "op"
+    },
+    {
+      "id": "op.check",
+      "interface": "check(rules: [{col, rule, min, max, pattern, level}]) -> CHECK_* rejects, RunResult.warnings",
+      "kind": "op"
+    },
+    {
+      "id": "op.top",
+      "interface": "top(by, n=5, desc=True, group=None)",
+      "kind": "op"
+    },
+    {
+      "id": "data.inputs",
+      "interface": "inputs: dict path -> str | bytes (read by readers, by merge writers for existing outputs)",
+      "kind": "dataflow"
+    },
+    {
+      "id": "data.outputs",
+      "interface": "RunResult.outputs: dict path -> str written by writers",
+      "kind": "dataflow"
+    },
+    {
+      "id": "data.rejects",
+      "interface": "RunResult.rejects: list[Reject] with closed code list",
+      "kind": "dataflow"
+    },
+    {
+      "id": "data.report",
+      "interface": "RunResult.report: list[StepReport] in execution order",
+      "kind": "dataflow"
+    },
+    {
+      "id": "data.warnings",
+      "interface": "RunResult.warnings: list[Warning(step, source, line, rule)]",
+      "kind": "dataflow"
+    },
+    {
+      "id": "data.state",
+      "interface": "state: dict-like; staged during run, committed only when run() returns",
+      "kind": "dataflow"
+    },
+    {
+      "id": "data.clock",
+      "interface": "clock.now() -> aware UTC datetime; read once per run as ctx.now",
+      "kind": "dataflow"
+    },
+    {
+      "id": "rule.G1",
+      "interface": "G1 deterministic order: stable sorts, groups ascending with nulls last, joins in left then right order, no hash/dict-order dependence",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "rule.G2",
+      "interface": "G2 no crash, no silent loss: every non-emitted row is filtered or rejected with a closed-list code, source and original line; per-row exceptions become rejects",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "rule.G3",
+      "interface": "G3 reconciliation: rows_in = rows_used + filtered + rejected per step (join: right rows excluded)",
+      "kind": "crosscutting"
+    }
+  ],
+  "subtask_nodes": {
+    "s2_1": [
+      "api.run",
+      "api.validate",
+      "data.clock",
+      "data.inputs",
+      "data.outputs",
+      "data.rejects",
+      "data.report",
+      "m.conditions",
+      "m.csvio",
+      "m.engine",
+      "m.facade",
+      "m.model",
+      "m.order",
+      "m.readers",
+      "m.registry",
+      "m.transform",
+      "m.types",
+      "m.writers",
+      "op.filter",
+      "op.read_csv",
+      "op.read_jsonl",
+      "op.select",
+      "op.write_csv",
+      "rule.G1",
+      "rule.G2",
+      "rule.G3"
+    ],
+    "s2_10": [
+      "hook.csv_options",
+      "hook.merge",
+      "op.write_csv"
+    ],
+    "s2_11": [
+      "hook.partition",
+      "m.order"
+    ],
+    "s2_12": [
+      "data.state",
+      "hook.grace",
+      "hook.incremental"
+    ],
+    "s2_2": [
+      "hook.glob",
+      "m.readers",
+      "op.read_fixed"
+    ],
+    "s2_3": [
+      "hook.allowed",
+      "m.type_formats",
+      "m.types"
+    ],
+    "s2_4": [
+      "hook.header",
+      "hook.keys",
+      "m.readers"
+    ],
+    "s2_5": [
+      "op.dedupe",
+      "op.window"
+    ],
+    "s2_6": [
+      "data.clock",
+      "op.pivot",
+      "op.scd2",
+      "op.unpivot"
+    ],
+    "s2_7": [
+      "api.explain",
+      "op.join"
+    ],
+    "s2_8": [
+      "data.warnings",
+      "op.check",
+      "op.normalize"
+    ],
+    "s2_9": [
+      "m.writers",
+      "op.top",
+      "op.write_jsonl"
+    ]
+  }
+}

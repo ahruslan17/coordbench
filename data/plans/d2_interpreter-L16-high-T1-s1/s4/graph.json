@@ -1,0 +1,514 @@
+{
+  "edges": [
+    {
+      "from": "pkg.facade",
+      "kind": "calls",
+      "to": "pkg.parser"
+    },
+    {
+      "from": "pkg.facade",
+      "kind": "calls",
+      "to": "pkg.checker.resolver"
+    },
+    {
+      "from": "pkg.facade",
+      "kind": "calls",
+      "to": "pkg.evaluator"
+    },
+    {
+      "from": "pkg.facade",
+      "kind": "calls",
+      "to": "pkg.inputs"
+    },
+    {
+      "from": "pkg.facade",
+      "kind": "depends",
+      "to": "pkg.diagnostics"
+    },
+    {
+      "from": "pkg.parser",
+      "kind": "calls",
+      "to": "pkg.lexer"
+    },
+    {
+      "from": "pkg.parser",
+      "kind": "produces",
+      "to": "pkg.ast"
+    },
+    {
+      "from": "pkg.checker.resolver",
+      "kind": "consumes",
+      "to": "pkg.ast"
+    },
+    {
+      "from": "pkg.checker.control",
+      "kind": "extends",
+      "to": "pkg.checker.resolver"
+    },
+    {
+      "from": "pkg.checker.types",
+      "kind": "extends",
+      "to": "pkg.checker.resolver"
+    },
+    {
+      "from": "pkg.checker.types",
+      "kind": "depends",
+      "to": "pkg.types"
+    },
+    {
+      "from": "pkg.checker.warnings",
+      "kind": "extends",
+      "to": "pkg.checker.resolver"
+    },
+    {
+      "from": "pkg.checker.constfold",
+      "kind": "extends",
+      "to": "pkg.checker.resolver"
+    },
+    {
+      "from": "pkg.checker.constfold",
+      "kind": "depends",
+      "to": "pkg.values"
+    },
+    {
+      "from": "pkg.checker.resolver",
+      "kind": "calls",
+      "to": "pkg.modules"
+    },
+    {
+      "from": "pkg.modules",
+      "kind": "calls",
+      "to": "pkg.parser"
+    },
+    {
+      "from": "pkg.evaluator",
+      "kind": "depends",
+      "to": "pkg.values"
+    },
+    {
+      "from": "pkg.evaluator",
+      "kind": "calls",
+      "to": "pkg.builtins"
+    },
+    {
+      "from": "pkg.evaluator",
+      "kind": "calls",
+      "to": "pkg.modules"
+    },
+    {
+      "from": "pkg.evaluator.loops",
+      "kind": "extends",
+      "to": "pkg.evaluator"
+    },
+    {
+      "from": "pkg.evaluator.functions",
+      "kind": "extends",
+      "to": "pkg.evaluator"
+    },
+    {
+      "from": "pkg.evaluator.closures",
+      "kind": "extends",
+      "to": "pkg.evaluator.functions"
+    },
+    {
+      "from": "pkg.evaluator.closures",
+      "kind": "depends",
+      "to": "pkg.evaluator.loops"
+    },
+    {
+      "from": "pkg.ensure",
+      "kind": "extends",
+      "to": "pkg.evaluator"
+    },
+    {
+      "from": "pkg.builtins.dates",
+      "kind": "extends",
+      "to": "pkg.builtins"
+    },
+    {
+      "from": "pkg.builtins.sort",
+      "kind": "extends",
+      "to": "pkg.builtins"
+    },
+    {
+      "from": "pkg.builtins.sort",
+      "kind": "calls",
+      "to": "pkg.evaluator.functions"
+    },
+    {
+      "from": "pkg.builtins.sort",
+      "kind": "depends",
+      "to": "pkg.values"
+    },
+    {
+      "from": "pkg.inputs",
+      "kind": "depends",
+      "to": "pkg.values"
+    },
+    {
+      "from": "feat.strings",
+      "kind": "implemented_in",
+      "to": "pkg.lexer"
+    },
+    {
+      "from": "feat.strings",
+      "kind": "implemented_in",
+      "to": "pkg.values"
+    },
+    {
+      "from": "feat.decimals",
+      "kind": "implemented_in",
+      "to": "pkg.values"
+    },
+    {
+      "from": "feat.decimals",
+      "kind": "implemented_in",
+      "to": "pkg.lexer"
+    },
+    {
+      "from": "feat.lists",
+      "kind": "implemented_in",
+      "to": "pkg.values"
+    },
+    {
+      "from": "feat.lists",
+      "kind": "implemented_in",
+      "to": "pkg.parser"
+    },
+    {
+      "from": "feat.generics",
+      "kind": "implemented_in",
+      "to": "pkg.types"
+    },
+    {
+      "from": "feat.dates",
+      "kind": "implemented_in",
+      "to": "pkg.lexer"
+    },
+    {
+      "from": "feat.dates",
+      "kind": "implemented_in",
+      "to": "pkg.values"
+    },
+    {
+      "from": "pkg.parser",
+      "kind": "dataflow",
+      "to": "flow.static_diags"
+    },
+    {
+      "from": "pkg.checker.resolver",
+      "kind": "dataflow",
+      "to": "flow.static_diags"
+    },
+    {
+      "from": "pkg.modules",
+      "kind": "dataflow",
+      "to": "flow.static_diags"
+    },
+    {
+      "from": "flow.static_diags",
+      "kind": "dataflow",
+      "to": "pkg.facade"
+    },
+    {
+      "from": "pkg.evaluator",
+      "kind": "dataflow",
+      "to": "flow.runtime_diags"
+    },
+    {
+      "from": "pkg.ensure",
+      "kind": "dataflow",
+      "to": "flow.runtime_diags"
+    },
+    {
+      "from": "flow.runtime_diags",
+      "kind": "dataflow",
+      "to": "pkg.facade"
+    },
+    {
+      "from": "pkg.builtins",
+      "kind": "dataflow",
+      "to": "flow.output"
+    },
+    {
+      "from": "flow.output",
+      "kind": "dataflow",
+      "to": "pkg.facade"
+    },
+    {
+      "from": "rule.G1",
+      "kind": "enforced_at",
+      "to": "pkg.facade"
+    },
+    {
+      "from": "rule.G1",
+      "kind": "enforced_at",
+      "to": "pkg.lexer"
+    },
+    {
+      "from": "rule.G1",
+      "kind": "enforced_at",
+      "to": "pkg.parser"
+    },
+    {
+      "from": "rule.G1",
+      "kind": "enforced_at",
+      "to": "pkg.evaluator"
+    },
+    {
+      "from": "rule.G1",
+      "kind": "enforced_at",
+      "to": "pkg.inputs"
+    },
+    {
+      "from": "rule.G2",
+      "kind": "enforced_at",
+      "to": "pkg.diagnostics"
+    },
+    {
+      "from": "rule.G2",
+      "kind": "enforced_at",
+      "to": "pkg.modules"
+    },
+    {
+      "from": "rule.G2",
+      "kind": "enforced_at",
+      "to": "pkg.builtins.sort"
+    },
+    {
+      "from": "rule.G3",
+      "kind": "enforced_at",
+      "to": "pkg.evaluator"
+    },
+    {
+      "from": "rule.G3",
+      "kind": "enforced_at",
+      "to": "pkg.evaluator.functions"
+    },
+    {
+      "from": "rule.G3",
+      "kind": "enforced_at",
+      "to": "pkg.parser"
+    },
+    {
+      "from": "rule.G3",
+      "kind": "enforced_at",
+      "to": "pkg.values"
+    },
+    {
+      "from": "rule.G3",
+      "kind": "enforced_at",
+      "to": "pkg.facade"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "pkg.facade",
+      "interface": "tally/__init__.py + tally/interpreter.py: Interpreter(files: dict[str,str]|None); check(source, filename='main') -> list[Diagnostic]; run(source, inputs=None, filename='main') -> RunResult; worker thread + last-resort exception guard",
+      "kind": "module"
+    },
+    {
+      "id": "pkg.diagnostics",
+      "interface": "tally/diagnostics.py: Diagnostic(code,message,file,line,col,severity); RunResult(value,output,diagnostics); ERROR_CODES; TallyError(.diag); sort_diagnostics(ds) key (line,col,error<warning)",
+      "kind": "module"
+    },
+    {
+      "id": "pkg.lexer",
+      "interface": "tally/lexer.py: Token(kind,value,line,col); tokenize(source,file) -> list[Token] (INT, DEC, STR, DATE, IDENT, KW, OP, NEWLINE, EOF, ERROR)",
+      "kind": "module"
+    },
+    {
+      "id": "pkg.ast",
+      "interface": "tally/ast.py: dataclass nodes with line/col: Program, Let(type_ann, exported), Assign, ExprStmt, Int, Dec, Str, DateLit, Bool, Name, Unary, Binary(op_line,op_col), Call(args,named,lparen), Index, Slice, ListLit, If, Block, While, For, Break, Continue, FnDecl, Ret, Use, Ensure, TypeExpr",
+      "kind": "module"
+    },
+    {
+      "id": "pkg.parser",
+      "interface": "tally/parser.py: parse(source,file) -> (Program|None, Diagnostic|None); first syntax error only; nesting guard MAX_NESTING=1000 -> DEPTH_LIMIT",
+      "kind": "module"
+    },
+    {
+      "id": "pkg.checker.resolver",
+      "interface": "tally/checker.py: Checker / check_program(program,file,ctx) -> list[Diagnostic]; StaticScope(parent,kind), Binding(name,kind,decl pos, assigned, read, exported); UNDEFINED, REDECLARED, IMMUTABLE, literal OVERFLOW",
+      "kind": "module"
+    },
+    {
+      "id": "pkg.checker.control",
+      "interface": "checker hook: loop/function context -> SYNTAX for break/continue outside loop and ret outside function",
+      "kind": "module"
+    },
+    {
+      "id": "pkg.types",
+      "interface": "tally/types.py: T_INT,T_BOOL,T_STR,T_DEC,T_DATE,T_FN,TList(elem),TRec(elem),UNKNOWN; type_from_ann, conforms, value_conforms, binary_result_type, unary_result_type, BUILTIN_RESULT_TYPES",
+      "kind": "module"
+    },
+    {
+      "id": "pkg.checker.types",
+      "interface": "checker pass: static type inference + static TYPE_MISMATCH (operators, if condition, annotated let/assign, list literal elements)",
+      "kind": "module"
+    },
+    {
+      "id": "pkg.checker.warnings",
+      "interface": "checker pass: UNUSED_VAR at let name, UNREACHABLE at first statement after ret/break/continue (severity warning)",
+      "kind": "module"
+    },
+    {
+      "id": "pkg.checker.constfold",
+      "interface": "checker pass: fold literal-only expressions with evaluator arithmetic; static DIV_ZERO/OVERFLOW at operator",
+      "kind": "module"
+    },
+    {
+      "id": "pkg.values",
+      "interface": "tally/values.py: Int=int, Bool=bool, Str=str, Dec=Decimal (exact context), List=tuple, Date=datetime.date, Fn=Function|Builtin, NO_VALUE; type_name, format_value(v,nested), to_python, values_equal, compare, int/dec arithmetic helpers; limits constants",
+      "kind": "module"
+    },
+    {
+      "id": "pkg.evaluator",
+      "interface": "tally/evaluator.py: Evaluator, Env(parent), RunContext(output, steps, depth, runtime_diags, modules, inputs); eval_expr(node,env), exec_stmt(node,env); STEP_LIMIT/DEPTH_LIMIT/SIZE_LIMIT; internal Break/Continue/Return signals",
+      "kind": "module"
+    },
+    {
+      "id": "pkg.evaluator.loops",
+      "interface": "evaluator: While/For execution, fresh Env per iteration, break/continue",
+      "kind": "module"
+    },
+    {
+      "id": "pkg.evaluator.functions",
+      "interface": "evaluator: Function(name,params,body,closure_env); call binding positional/named/defaults; ARITY at '('; DEPTH_LIMIT at 501st nested call; ret",
+      "kind": "module"
+    },
+    {
+      "id": "pkg.evaluator.closures",
+      "interface": "evaluator: by-reference Env capture; assignment walks Env chain",
+      "kind": "module"
+    },
+    {
+      "id": "pkg.builtins",
+      "interface": "tally/builtins.py: BUILTINS registry name -> Builtin(name, impl(ev, call_node, args)); print, len, push",
+      "kind": "module"
+    },
+    {
+      "id": "pkg.builtins.dates",
+      "interface": "builtins add_days(Date,Int)->Date, diff_days(Date,Date)->Int, weekday(Date)->Int 1..7",
+      "kind": "module"
+    },
+    {
+      "id": "pkg.builtins.sort",
+      "interface": "builtin sort(xs[, key]) -> new stable sorted list; TYPE_MISMATCH at callee name",
+      "kind": "module"
+    },
+    {
+      "id": "pkg.modules",
+      "interface": "tally/modules.py: ModuleLoader (static, per call: stack, cache, IMPORT, IMPORT_CYCLE), runtime module cache (run once), module_exports(program) -> list[(name, decl)]",
+      "kind": "module"
+    },
+    {
+      "id": "pkg.inputs",
+      "interface": "validate_inputs(inputs) -> (converted dict, list[INPUT Diagnostic]); inputs scope/Env between prelude and every top-level scope; IMMUTABLE on assignment",
+      "kind": "module"
+    },
+    {
+      "id": "pkg.ensure",
+      "interface": "Ensure statement: runtime TYPE_MISMATCH at ensure for non-Bool; ASSERT diagnostic (message exact) recorded, execution continues",
+      "kind": "module"
+    },
+    {
+      "id": "feat.strings",
+      "interface": "Str literals/escapes (SYNTAX at opening quote), +, comparisons, len, s[i] (INDEX at '['), printed raw / quoted when nested",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.decimals",
+      "interface": "Dec literals with scale; + - * exact; Int->Dec promotion; '/' '%' TYPE_MISMATCH; printed with scale",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.lists",
+      "interface": "ListLit, len, index (negative ok), slices clamped, +, push, ==, printed [a, b]",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.generics",
+      "interface": "List[T], Rec[T] annotations; literal element checks at first offending element",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.dates",
+      "interface": "@YYYY-MM-DD literal, Date comparisons, printed ISO",
+      "kind": "feature"
+    },
+    {
+      "id": "flow.static_diags",
+      "interface": "list[Diagnostic] from parser/checker passes/modules -> sort_diagnostics -> check() result / run() gate",
+      "kind": "dataflow"
+    },
+    {
+      "id": "flow.runtime_diags",
+      "interface": "RunContext.runtime_diags (ASSERT ...) + terminating TallyError -> RunResult.diagnostics after static warnings",
+      "kind": "dataflow"
+    },
+    {
+      "id": "flow.output",
+      "interface": "print lines (main and modules) -> RunContext.output -> RunResult.output",
+      "kind": "dataflow"
+    },
+    {
+      "id": "rule.G1",
+      "interface": "Global rule 1: diagnostics are total; no exception escapes check/run; exact line:col; no Python text in messages",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "rule.G2",
+      "interface": "Global rule 2: determinism; insertion order; diagnostics sorted (line,col) errors before warnings; no hashing/time/address dependence",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "rule.G3",
+      "interface": "Global rule 3: 50000 steps (STEP_LIMIT), 500 nested calls (DEPTH_LIMIT), 10000 elements/code points (SIZE_LIMIT); no hang, no RecursionError",
+      "kind": "crosscutting"
+    }
+  ],
+  "subtask_nodes": {
+    "s4_1": [
+      "feat.decimals",
+      "feat.lists",
+      "feat.strings",
+      "flow.output",
+      "flow.runtime_diags",
+      "flow.static_diags",
+      "pkg.ast",
+      "pkg.builtins",
+      "pkg.checker.constfold",
+      "pkg.checker.resolver",
+      "pkg.diagnostics",
+      "pkg.evaluator",
+      "pkg.facade",
+      "pkg.lexer",
+      "pkg.parser",
+      "pkg.values",
+      "rule.G1",
+      "rule.G2",
+      "rule.G3"
+    ],
+    "s4_2": [
+      "feat.dates",
+      "feat.generics",
+      "pkg.builtins.dates",
+      "pkg.checker.types",
+      "pkg.ensure",
+      "pkg.types"
+    ],
+    "s4_3": [
+      "pkg.builtins.sort",
+      "pkg.checker.control",
+      "pkg.evaluator.closures",
+      "pkg.evaluator.functions",
+      "pkg.evaluator.loops"
+    ],
+    "s4_4": [
+      "pkg.checker.warnings",
+      "pkg.inputs",
+      "pkg.modules"
+    ]
+  }
+}

@@ -1,0 +1,618 @@
+{
+  "edges": [
+    {
+      "from": "facade",
+      "kind": "depends",
+      "to": "engine"
+    },
+    {
+      "from": "facade",
+      "kind": "depends",
+      "to": "model"
+    },
+    {
+      "from": "pipeline_api",
+      "kind": "implemented_by",
+      "to": "engine"
+    },
+    {
+      "from": "engine",
+      "kind": "depends",
+      "to": "registry"
+    },
+    {
+      "from": "engine",
+      "kind": "depends",
+      "to": "model"
+    },
+    {
+      "from": "readers",
+      "kind": "registers",
+      "to": "registry"
+    },
+    {
+      "from": "basic_ops",
+      "kind": "registers",
+      "to": "registry"
+    },
+    {
+      "from": "writers",
+      "kind": "registers",
+      "to": "registry"
+    },
+    {
+      "from": "read_fixed",
+      "kind": "registers",
+      "to": "registry"
+    },
+    {
+      "from": "compute",
+      "kind": "registers",
+      "to": "registry"
+    },
+    {
+      "from": "group",
+      "kind": "registers",
+      "to": "registry"
+    },
+    {
+      "from": "join",
+      "kind": "registers",
+      "to": "registry"
+    },
+    {
+      "from": "convert",
+      "kind": "registers",
+      "to": "registry"
+    },
+    {
+      "from": "normalize",
+      "kind": "registers",
+      "to": "registry"
+    },
+    {
+      "from": "write_jsonl",
+      "kind": "registers",
+      "to": "registry"
+    },
+    {
+      "from": "top",
+      "kind": "registers",
+      "to": "registry"
+    },
+    {
+      "from": "readers",
+      "kind": "depends",
+      "to": "csvio"
+    },
+    {
+      "from": "readers",
+      "kind": "depends",
+      "to": "values"
+    },
+    {
+      "from": "readers",
+      "kind": "provides",
+      "to": "parse_row"
+    },
+    {
+      "from": "readers",
+      "kind": "provides",
+      "to": "finish_reader"
+    },
+    {
+      "from": "csv_dialects",
+      "kind": "extends",
+      "to": "readers"
+    },
+    {
+      "from": "basic_ops",
+      "kind": "depends",
+      "to": "conditions"
+    },
+    {
+      "from": "writers",
+      "kind": "depends",
+      "to": "csvio"
+    },
+    {
+      "from": "writers",
+      "kind": "depends",
+      "to": "values"
+    },
+    {
+      "from": "read_fixed",
+      "kind": "depends",
+      "to": "parse_row"
+    },
+    {
+      "from": "read_fixed",
+      "kind": "depends",
+      "to": "finish_reader"
+    },
+    {
+      "from": "type_formats",
+      "kind": "extends",
+      "to": "values"
+    },
+    {
+      "from": "schema_evolution",
+      "kind": "extends",
+      "to": "parse_row"
+    },
+    {
+      "from": "schema_evolution",
+      "kind": "depends",
+      "to": "type_formats"
+    },
+    {
+      "from": "allowed_values",
+      "kind": "extends",
+      "to": "parse_row"
+    },
+    {
+      "from": "allowed_values",
+      "kind": "depends",
+      "to": "type_formats"
+    },
+    {
+      "from": "primary_keys",
+      "kind": "extends",
+      "to": "finish_reader"
+    },
+    {
+      "from": "incremental",
+      "kind": "extends",
+      "to": "finish_reader"
+    },
+    {
+      "from": "incremental",
+      "kind": "dataflow",
+      "to": "state_store"
+    },
+    {
+      "from": "engine",
+      "kind": "dataflow",
+      "to": "state_store"
+    },
+    {
+      "from": "compute",
+      "kind": "depends",
+      "to": "conditions"
+    },
+    {
+      "from": "compute",
+      "kind": "provides",
+      "to": "decimal_helpers"
+    },
+    {
+      "from": "compute",
+      "kind": "depends",
+      "to": "type_formats"
+    },
+    {
+      "from": "decimal_helpers",
+      "kind": "extends",
+      "to": "values"
+    },
+    {
+      "from": "group",
+      "kind": "depends",
+      "to": "decimal_helpers"
+    },
+    {
+      "from": "group",
+      "kind": "depends",
+      "to": "type_formats"
+    },
+    {
+      "from": "convert",
+      "kind": "depends",
+      "to": "decimal_helpers"
+    },
+    {
+      "from": "write_jsonl",
+      "kind": "depends",
+      "to": "type_formats"
+    },
+    {
+      "from": "write_jsonl",
+      "kind": "depends",
+      "to": "values"
+    },
+    {
+      "from": "merge_writer",
+      "kind": "extends",
+      "to": "writers"
+    },
+    {
+      "from": "merge_writer",
+      "kind": "extends",
+      "to": "write_jsonl"
+    },
+    {
+      "from": "merge_writer",
+      "kind": "depends",
+      "to": "csvio"
+    },
+    {
+      "from": "explain",
+      "kind": "extends",
+      "to": "engine"
+    },
+    {
+      "from": "explain",
+      "kind": "depends",
+      "to": "join"
+    },
+    {
+      "from": "explain",
+      "kind": "depends",
+      "to": "convert"
+    },
+    {
+      "from": "inputs_flow",
+      "kind": "dataflow",
+      "to": "readers"
+    },
+    {
+      "from": "inputs_flow",
+      "kind": "dataflow",
+      "to": "read_fixed"
+    },
+    {
+      "from": "inputs_flow",
+      "kind": "dataflow",
+      "to": "merge_writer"
+    },
+    {
+      "from": "readers",
+      "kind": "dataflow",
+      "to": "stream_flow"
+    },
+    {
+      "from": "stream_flow",
+      "kind": "dataflow",
+      "to": "result_flow"
+    },
+    {
+      "from": "engine",
+      "kind": "dataflow",
+      "to": "result_flow"
+    },
+    {
+      "from": "G1",
+      "kind": "enforces",
+      "to": "group"
+    },
+    {
+      "from": "G1",
+      "kind": "enforces",
+      "to": "join"
+    },
+    {
+      "from": "G1",
+      "kind": "enforces",
+      "to": "top"
+    },
+    {
+      "from": "G1",
+      "kind": "enforces",
+      "to": "primary_keys"
+    },
+    {
+      "from": "G1",
+      "kind": "enforces",
+      "to": "merge_writer"
+    },
+    {
+      "from": "G1",
+      "kind": "enforces",
+      "to": "convert"
+    },
+    {
+      "from": "G2",
+      "kind": "enforces",
+      "to": "registry"
+    },
+    {
+      "from": "G2",
+      "kind": "enforces",
+      "to": "parse_row"
+    },
+    {
+      "from": "G2",
+      "kind": "enforces",
+      "to": "csv_dialects"
+    },
+    {
+      "from": "G2",
+      "kind": "enforces",
+      "to": "read_fixed"
+    },
+    {
+      "from": "G2",
+      "kind": "enforces",
+      "to": "compute"
+    },
+    {
+      "from": "G2",
+      "kind": "enforces",
+      "to": "convert"
+    },
+    {
+      "from": "G2",
+      "kind": "enforces",
+      "to": "primary_keys"
+    },
+    {
+      "from": "G3",
+      "kind": "enforces",
+      "to": "result_flow"
+    },
+    {
+      "from": "G3",
+      "kind": "enforces",
+      "to": "finish_reader"
+    },
+    {
+      "from": "G3",
+      "kind": "enforces",
+      "to": "group"
+    },
+    {
+      "from": "G3",
+      "kind": "enforces",
+      "to": "join"
+    },
+    {
+      "from": "G3",
+      "kind": "enforces",
+      "to": "top"
+    },
+    {
+      "from": "G3",
+      "kind": "enforces",
+      "to": "incremental"
+    },
+    {
+      "from": "G3",
+      "kind": "enforces",
+      "to": "merge_writer"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "facade",
+      "interface": "freightflow/__init__.py: exports Pipeline, PipelineError, Issue, Reject, StepReport, PlanStep, RunResult; imports freightflow.ops to fill the registry",
+      "kind": "module"
+    },
+    {
+      "id": "model",
+      "interface": "freightflow/model.py: dataclasses Issue(code, step, message), Reject(step, source, line, code, detail), StepReport(step, rows_in, rows_out, rows_used, filtered, rejected), PlanStep(step, op, inputs, columns), RunResult(outputs, rejects, report); PipelineError(issues); REJECT_CODES",
+      "kind": "module"
+    },
+    {
+      "id": "pipeline_api",
+      "interface": "Pipeline(definition: dict, clock, state=None); validate() -> list[Issue]; run(inputs: dict[str, str|bytes]) -> RunResult; explain() -> list[PlanStep]",
+      "kind": "interface"
+    },
+    {
+      "id": "engine",
+      "interface": "freightflow/engine.py: step validation (DUPLICATE_ID, BAD_STEP, UNKNOWN_STEP), input resolution, op infer chain, execution loop, report/reject collection, path/glob resolution (MISSING_INPUT), pending state commit after success",
+      "kind": "module"
+    },
+    {
+      "id": "registry",
+      "interface": "freightflow/registry.py: OpSpec(name, params_required, params_optional, is_reader, refs, infer(StepCtx)->list[(name,type)], run(RunCtx)->StepOutcome); register(spec); get(name); Stream(columns, rows); Rec(values, source, line); StepCtx.issue(code, msg); RunCtx.reject/guard/set_state",
+      "kind": "interface"
+    },
+    {
+      "id": "values",
+      "interface": "freightflow/values.py: TypeSpec(name, options); type_spec(entry); parse_value(text, spec); format_value(value, type_name); parse_literal(value, type_name)",
+      "kind": "module"
+    },
+    {
+      "id": "type_formats",
+      "interface": "values.type_spec dict entries: decimal_sep, format for date/timestamp; date type; format codes DD MM YYYY HH MM SS",
+      "kind": "module"
+    },
+    {
+      "id": "decimal_helpers",
+      "interface": "values.scale_of(d) -> int; values.round_half_even(d, scale) -> Decimal",
+      "kind": "interface"
+    },
+    {
+      "id": "csvio",
+      "interface": "freightflow/csvio.py: parse_csv(text, delimiter) -> list[(line, fields|None)]; write_csv_text(header, rows) -> str",
+      "kind": "module"
+    },
+    {
+      "id": "conditions",
+      "interface": "freightflow/conditions.py: check_condition(cond, columns) -> list[code]; eval_condition(cond, row, columns) -> bool|None (Kleene, not-unknown = true)",
+      "kind": "module"
+    },
+    {
+      "id": "readers",
+      "interface": "freightflow/ops/readers.py: op read_csv (path, schema, delimiter, encoding, defaults, on_extra, key, on_duplicate, incremental)",
+      "kind": "module"
+    },
+    {
+      "id": "parse_row",
+      "interface": "readers.parse_row(ctx, fields_by_column, source, line) -> Rec|None: absent column -> default/null, parse_value -> BAD_VALUE, allowed -> NOT_ALLOWED",
+      "kind": "interface"
+    },
+    {
+      "id": "finish_reader",
+      "interface": "readers.finish_reader(ctx, recs, rows_in, rejects, filtered) -> StepOutcome: NULL_KEY/duplicate handling then incremental watermark filter",
+      "kind": "interface"
+    },
+    {
+      "id": "csv_dialects",
+      "interface": "read_csv delimiter (, ; \\t |) and encoding (utf-8, utf-8-sig); bytes decoding per line; invalid bytes -> BAD_ROW",
+      "kind": "module"
+    },
+    {
+      "id": "basic_ops",
+      "interface": "freightflow/ops/basic.py: select(columns, rename), filter(where)",
+      "kind": "module"
+    },
+    {
+      "id": "writers",
+      "interface": "freightflow/ops/writers.py: write_csv(path, columns, mode, key) -> outputs[path]; passes stream unchanged",
+      "kind": "module"
+    },
+    {
+      "id": "read_fixed",
+      "interface": "freightflow/ops/fixed.py: read_fixed(path, fields[{name,start,width,type}], key, on_duplicate, incremental)",
+      "kind": "module"
+    },
+    {
+      "id": "schema_evolution",
+      "interface": "readers: defaults (column -> literal text), on_extra ignore|error -> EXTRA_COLUMN",
+      "kind": "module"
+    },
+    {
+      "id": "allowed_values",
+      "interface": "schema entry options allowed: list[str], ignore_case: bool -> NOT_ALLOWED or canonical spelling",
+      "kind": "module"
+    },
+    {
+      "id": "primary_keys",
+      "interface": "reader params key: list[str], on_duplicate first|last|reject -> NULL_KEY, DUPLICATE_KEY, filtered duplicates",
+      "kind": "module"
+    },
+    {
+      "id": "compute",
+      "interface": "freightflow/ops/compute.py: compute(columns: {name: expr}); expr col|lit|+ - * /|concat|if",
+      "kind": "module"
+    },
+    {
+      "id": "group",
+      "interface": "freightflow/ops/group.py: group(by, aggs{name: {fn, col}}) sum avg min max count count_distinct",
+      "kind": "module"
+    },
+    {
+      "id": "join",
+      "interface": "freightflow/ops/join.py: join(right, on[[l, r]], how inner|left, suffix='_r'); refs=('right',)",
+      "kind": "module"
+    },
+    {
+      "id": "convert",
+      "interface": "freightflow/ops/convert.py: convert(amount, currency, at, rates, target='CZK') -> + amount_czk decimal; refs=('rates',); NO_RATE",
+      "kind": "module"
+    },
+    {
+      "id": "normalize",
+      "interface": "freightflow/ops/normalize.py: normalize(columns{col: [trim|lower|upper|nfc|collapse_spaces]})",
+      "kind": "module"
+    },
+    {
+      "id": "write_jsonl",
+      "interface": "freightflow/ops/jsonl.py: write_jsonl(path, columns, nest, mode, key)",
+      "kind": "module"
+    },
+    {
+      "id": "top",
+      "interface": "freightflow/ops/top.py: top(by, n=5, desc=True, group=None)",
+      "kind": "module"
+    },
+    {
+      "id": "incremental",
+      "interface": "reader param incremental {column}; watermark key 'freightflow:watermark:<step>' -> {'type', 'value'}; committed only after successful run",
+      "kind": "module"
+    },
+    {
+      "id": "state_store",
+      "interface": "dict-like state passed to Pipeline; read by incremental readers, written by engine after success",
+      "kind": "dataflow"
+    },
+    {
+      "id": "merge_writer",
+      "interface": "writers mode overwrite|merge with key; existing output read from inputs[path]; replace in place, append new",
+      "kind": "module"
+    },
+    {
+      "id": "explain",
+      "interface": "Pipeline.explain() -> list[PlanStep(step, op, inputs=[input, right, rates, current, table], columns=[(name, type)])]",
+      "kind": "module"
+    },
+    {
+      "id": "inputs_flow",
+      "interface": "run inputs dict path -> str|bytes into readers (and merge writers)",
+      "kind": "dataflow"
+    },
+    {
+      "id": "stream_flow",
+      "interface": "Stream(columns, rows: list[Rec]) passed from step to step, provenance (source, line) kept",
+      "kind": "dataflow"
+    },
+    {
+      "id": "result_flow",
+      "interface": "rejects + StepReport per step + writer outputs -> RunResult",
+      "kind": "dataflow"
+    },
+    {
+      "id": "G1",
+      "interface": "Deterministic order: stable sorts, groups ascending nulls last, joins in left then right order, no hash-order dependence",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "G2",
+      "interface": "No crash, no silent loss: every dropped row filtered or rejected with a closed-list code, source and original line; exceptions -> rejects",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "G3",
+      "interface": "Reconciliation: rows_in = rows_used + filtered + rejected per step; whole run accountable via report",
+      "kind": "crosscutting"
+    }
+  ],
+  "subtask_nodes": {
+    "s4_1": [
+      "G1",
+      "G2",
+      "G3",
+      "basic_ops",
+      "conditions",
+      "csv_dialects",
+      "csvio",
+      "engine",
+      "facade",
+      "finish_reader",
+      "incremental",
+      "inputs_flow",
+      "model",
+      "parse_row",
+      "pipeline_api",
+      "read_fixed",
+      "readers",
+      "registry",
+      "result_flow",
+      "state_store",
+      "stream_flow",
+      "top",
+      "values",
+      "writers"
+    ],
+    "s4_2": [
+      "compute",
+      "decimal_helpers",
+      "group",
+      "schema_evolution",
+      "type_formats"
+    ],
+    "s4_3": [
+      "allowed_values",
+      "merge_writer",
+      "primary_keys",
+      "write_jsonl"
+    ],
+    "s4_4": [
+      "convert",
+      "explain",
+      "join",
+      "normalize"
+    ]
+  }
+}

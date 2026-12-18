@@ -1,0 +1,45 @@
+{
+ "frozen": true,
+ "levels": [
+  "s1",
+  "s2",
+  "s4",
+  "s8",
+  "all"
+ ],
+ "plan_sha256": "60af56c5269080d7a2e1d93713a1ac91e9156f3d54fc475159ce021aab161dff",
+ "status": "frozen",
+ "summary": {
+  "boundaries": 30,
+  "graph": true,
+  "ok": true,
+  "requirements": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "subtasks": 24
+ },
+ "task_id": "d1_rental-L24-low-T1-s1"
+}

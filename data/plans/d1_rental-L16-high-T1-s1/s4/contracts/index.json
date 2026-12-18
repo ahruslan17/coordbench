@@ -1,0 +1,342 @@
+{
+  "s01_s02": {
+    "between": [
+      "s4_1",
+      "s4_3"
+    ],
+    "crosscutting": [
+      "G1",
+      "G3"
+    ],
+    "files": [
+      "contracts/s01_s02.md",
+      "contracts/test_s01_s02.py"
+    ],
+    "internal": false
+  },
+  "s01_s03": {
+    "between": [
+      "s4_1",
+      "s4_4"
+    ],
+    "crosscutting": [
+      "G1",
+      "G2"
+    ],
+    "files": [
+      "contracts/s01_s03.md",
+      "contracts/test_s01_s03.py"
+    ],
+    "internal": false
+  },
+  "s01_s04": {
+    "between": [
+      "s4_1",
+      "s4_2"
+    ],
+    "crosscutting": [
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "files": [
+      "contracts/s01_s04.md",
+      "contracts/test_s01_s04.py"
+    ],
+    "internal": false
+  },
+  "s01_s06": {
+    "between": [
+      "s4_1",
+      "s4_2"
+    ],
+    "crosscutting": [
+      "G1",
+      "G2"
+    ],
+    "files": [
+      "contracts/s01_s06.md",
+      "contracts/test_s01_s06.py"
+    ],
+    "internal": false
+  },
+  "s01_s09": {
+    "between": [
+      "s4_1",
+      "s4_3"
+    ],
+    "crosscutting": [
+      "G3"
+    ],
+    "files": [
+      "contracts/s01_s09.md",
+      "contracts/test_s01_s09.py"
+    ],
+    "internal": false
+  },
+  "s01_s11": {
+    "between": [
+      "s4_1",
+      "s4_1"
+    ],
+    "crosscutting": [
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "files": [
+      "contracts/s01_s11.md",
+      "contracts/test_s01_s11.py"
+    ],
+    "internal": true
+  },
+  "s01_s12": {
+    "between": [
+      "s4_1",
+      "s4_3"
+    ],
+    "crosscutting": [
+      "G1",
+      "G2"
+    ],
+    "files": [
+      "contracts/s01_s12.md",
+      "contracts/test_s01_s12.py"
+    ],
+    "internal": false
+  },
+  "s01_s13": {
+    "between": [
+      "s4_1",
+      "s4_4"
+    ],
+    "crosscutting": [
+      "G1",
+      "G3"
+    ],
+    "files": [
+      "contracts/s01_s13.md",
+      "contracts/test_s01_s13.py"
+    ],
+    "internal": false
+  },
+  "s01_s15": {
+    "between": [
+      "s4_1",
+      "s4_1"
+    ],
+    "crosscutting": [
+      "G1",
+      "G2"
+    ],
+    "files": [
+      "contracts/s01_s15.md",
+      "contracts/test_s01_s15.py"
+    ],
+    "internal": true
+  },
+  "s01_s16": {
+    "between": [
+      "s4_1",
+      "s4_1"
+    ],
+    "crosscutting": [
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "files": [
+      "contracts/s01_s16.md",
+      "contracts/test_s01_s16.py"
+    ],
+    "internal": true
+  },
+  "s02_s09": {
+    "between": [
+      "s4_3",
+      "s4_3"
+    ],
+    "crosscutting": [
+      "G3"
+    ],
+    "files": [
+      "contracts/s02_s09.md",
+      "contracts/test_s02_s09.py"
+    ],
+    "internal": true
+  },
+  "s03_s08": {
+    "between": [
+      "s4_4",
+      "s4_4"
+    ],
+    "crosscutting": [
+      "G1"
+    ],
+    "files": [
+      "contracts/s03_s08.md",
+      "contracts/test_s03_s08.py"
+    ],
+    "internal": true
+  },
+  "s04_s05": {
+    "between": [
+      "s4_2",
+      "s4_2"
+    ],
+    "crosscutting": [
+      "G3"
+    ],
+    "files": [
+      "contracts/s04_s05.md",
+      "contracts/test_s04_s05.py"
+    ],
+    "internal": true
+  },
+  "s04_s07": {
+    "between": [
+      "s4_2",
+      "s4_2"
+    ],
+    "crosscutting": [
+      "G1"
+    ],
+    "files": [
+      "contracts/s04_s07.md",
+      "contracts/test_s04_s07.py"
+    ],
+    "internal": true
+  },
+  "s04_s08": {
+    "between": [
+      "s4_2",
+      "s4_4"
+    ],
+    "crosscutting": [
+      "G1",
+      "G2"
+    ],
+    "files": [
+      "contracts/s04_s08.md",
+      "contracts/test_s04_s08.py"
+    ],
+    "internal": false
+  },
+  "s05_s09": {
+    "between": [
+      "s4_2",
+      "s4_3"
+    ],
+    "crosscutting": [
+      "G3"
+    ],
+    "files": [
+      "contracts/s05_s09.md",
+      "contracts/test_s05_s09.py"
+    ],
+    "internal": false
+  },
+  "s05_s10": {
+    "between": [
+      "s4_2",
+      "s4_3"
+    ],
+    "crosscutting": [
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "files": [
+      "contracts/s05_s10.md",
+      "contracts/test_s05_s10.py"
+    ],
+    "internal": false
+  },
+  "s06_s07": {
+    "between": [
+      "s4_2",
+      "s4_2"
+    ],
+    "crosscutting": [
+      "G1"
+    ],
+    "files": [
+      "contracts/s06_s07.md",
+      "contracts/test_s06_s07.py"
+    ],
+    "internal": true
+  },
+  "s07_s13": {
+    "between": [
+      "s4_2",
+      "s4_4"
+    ],
+    "crosscutting": [
+      "G3"
+    ],
+    "files": [
+      "contracts/s07_s13.md",
+      "contracts/test_s07_s13.py"
+    ],
+    "internal": false
+  },
+  "s09_s14": {
+    "between": [
+      "s4_3",
+      "s4_4"
+    ],
+    "crosscutting": [
+      "G3"
+    ],
+    "files": [
+      "contracts/s09_s14.md",
+      "contracts/test_s09_s14.py"
+    ],
+    "internal": false
+  },
+  "s11_s12": {
+    "between": [
+      "s4_1",
+      "s4_3"
+    ],
+    "crosscutting": [
+      "G1",
+      "G2"
+    ],
+    "files": [
+      "contracts/s11_s12.md",
+      "contracts/test_s11_s12.py"
+    ],
+    "internal": false
+  },
+  "s13_s14": {
+    "between": [
+      "s4_4",
+      "s4_4"
+    ],
+    "crosscutting": [
+      "G1",
+      "G3"
+    ],
+    "files": [
+      "contracts/s13_s14.md",
+      "contracts/test_s13_s14.py"
+    ],
+    "internal": true
+  },
+  "s15_s16": {
+    "between": [
+      "s4_1",
+      "s4_1"
+    ],
+    "crosscutting": [
+      "G1",
+      "G2"
+    ],
+    "files": [
+      "contracts/s15_s16.md",
+      "contracts/test_s15_s16.py"
+    ],
+    "internal": true
+  }
+}

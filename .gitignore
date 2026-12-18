@@ -1,0 +1,10 @@
+.venv/
+tasks_out/
+__pycache__/
+*.pyc
+
+# E12.2 DeepSeek image build artefacts (fetched and verified by build.sh)
+sandbox/deepseek/image/opencode
+sandbox/deepseek/image/opencode-*.tar.gz
+sandbox/deepseek/image/opencode-*.tar.gz.part
+sandbox/deepseek/**/*.env

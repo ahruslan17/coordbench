@@ -1,0 +1,160 @@
+{
+ "task_id": "d1_rental-L16-low-T1-s1",
+ "domain": "d1_rental",
+ "requirements": [
+  "R02",
+  "R04",
+  "R05",
+  "R06",
+  "R07",
+  "R10",
+  "R15",
+  "R17",
+  "R20",
+  "R21",
+  "R23",
+  "R27",
+  "R28",
+  "R29",
+  "R30",
+  "R31"
+ ],
+ "invariants": [
+  "G1",
+  "G2",
+  "G4"
+ ],
+ "constants": {
+  "wrapper": "outdoor",
+  "shop_name": "Cedar Ridge Gear Hire",
+  "wrapper_items": "outdoor gear",
+  "t0": "2034-09-18T09:00:00+00:00",
+  "categories": [
+   {
+    "name": "tent",
+    "rate": "49.40",
+    "deposit": "210.00"
+   },
+   {
+    "name": "kayak",
+    "rate": "39.75",
+    "deposit": "80.00"
+   },
+   {
+    "name": "sleeping_bag",
+    "rate": "20.85",
+    "deposit": "430.00"
+   }
+  ],
+  "season_months": [
+   11,
+   12,
+   1
+  ],
+  "season_mult": "1.2",
+  "weekend_pct": "25",
+  "dur_days": [
+   4,
+   7,
+   14
+  ],
+  "dur_pct": [
+   "10",
+   "15",
+   "20"
+  ],
+  "tier_pct": {
+   "SILVER": "3",
+   "GOLD": "8"
+  },
+  "promos": [
+   {
+    "code": "PXSCC76",
+    "kind": "percent",
+    "value": "25",
+    "valid_from": "2034-08-19T09:00:00+00:00",
+    "valid_to": "2034-11-17T09:00:00+00:00",
+    "max_uses": 100
+   },
+   {
+    "code": "GDMEK20",
+    "kind": "fixed",
+    "value": "35.50",
+    "valid_from": "2034-08-19T09:00:00+00:00",
+    "valid_to": "2034-11-17T09:00:00+00:00",
+    "max_uses": 2
+   },
+   {
+    "code": "DRSBS54",
+    "kind": "percent",
+    "value": "40",
+    "valid_from": "2034-06-20T09:00:00+00:00",
+    "valid_to": "2034-09-17T09:00:00+00:00",
+    "max_uses": 100
+   },
+   {
+    "code": "URYHT16",
+    "kind": "fixed",
+    "value": "27.00",
+    "valid_from": "2034-09-28T09:00:00+00:00",
+    "valid_to": "2034-10-28T09:00:00+00:00",
+    "max_uses": 100
+   }
+  ],
+  "late_brackets": [
+   3,
+   5
+  ],
+  "late_prices": [
+   "4.50",
+   "14.00",
+   "17.50"
+  ],
+  "grace_h": {
+   "BRONZE": 0,
+   "SILVER": 6,
+   "GOLD": 24
+  },
+  "damage_pct": "15",
+  "cancel": [
+   [
+    48,
+    100
+   ],
+   [
+    24,
+    25
+   ]
+  ],
+  "limits": {
+   "BRONZE": 1,
+   "SILVER": 3,
+   "GOLD": 5
+  },
+  "tier_window_days": 60,
+  "tier_thr": {
+   "SILVER": "450.00",
+   "GOLD": "900.00"
+  },
+  "susp": {
+   "n": 2,
+   "window_days": 90,
+   "days": 14
+  },
+  "debt_limit": "0.00",
+  "buffer_h": 1,
+  "maint": {
+   "k": 3,
+   "h": 12
+  },
+  "remind_h": 12,
+  "top_n": 5,
+  "branches": [
+   "harbor",
+   "old_town",
+   "airport"
+  ],
+  "transfer_h": 24,
+  "branch_fee": "10.00"
+ }
+}

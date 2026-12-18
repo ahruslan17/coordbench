@@ -1,0 +1,762 @@
+{
+  "edges": [
+    {
+      "from": "api",
+      "kind": "exports",
+      "to": "pipeline"
+    },
+    {
+      "from": "api",
+      "kind": "exports",
+      "to": "model"
+    },
+    {
+      "from": "pipeline",
+      "kind": "depends",
+      "to": "validate"
+    },
+    {
+      "from": "pipeline",
+      "kind": "depends",
+      "to": "engine"
+    },
+    {
+      "from": "pipeline",
+      "kind": "depends",
+      "to": "explain"
+    },
+    {
+      "from": "explain",
+      "kind": "depends",
+      "to": "validate"
+    },
+    {
+      "from": "validate",
+      "kind": "depends",
+      "to": "scheduler"
+    },
+    {
+      "from": "validate",
+      "kind": "depends",
+      "to": "registry"
+    },
+    {
+      "from": "validate",
+      "kind": "depends",
+      "to": "conditions"
+    },
+    {
+      "from": "engine",
+      "kind": "depends",
+      "to": "validate"
+    },
+    {
+      "from": "engine",
+      "kind": "depends",
+      "to": "registry"
+    },
+    {
+      "from": "engine",
+      "kind": "depends",
+      "to": "model"
+    },
+    {
+      "from": "engine",
+      "kind": "dataflow",
+      "to": "state_store"
+    },
+    {
+      "from": "reader_frame",
+      "kind": "depends",
+      "to": "values"
+    },
+    {
+      "from": "reader_frame",
+      "kind": "depends",
+      "to": "engine"
+    },
+    {
+      "from": "read_csv",
+      "kind": "depends",
+      "to": "reader_frame"
+    },
+    {
+      "from": "read_csv",
+      "kind": "depends",
+      "to": "csvcodec"
+    },
+    {
+      "from": "read_jsonl",
+      "kind": "depends",
+      "to": "reader_frame"
+    },
+    {
+      "from": "read_fixed",
+      "kind": "depends",
+      "to": "reader_frame"
+    },
+    {
+      "from": "glob",
+      "kind": "extends",
+      "to": "reader_frame"
+    },
+    {
+      "from": "schema_evolution",
+      "kind": "extends",
+      "to": "reader_frame"
+    },
+    {
+      "from": "schema_evolution",
+      "kind": "extends",
+      "to": "read_jsonl"
+    },
+    {
+      "from": "primary_keys",
+      "kind": "extends",
+      "to": "reader_frame"
+    },
+    {
+      "from": "incremental",
+      "kind": "extends",
+      "to": "reader_frame"
+    },
+    {
+      "from": "incremental",
+      "kind": "runs_after",
+      "to": "primary_keys"
+    },
+    {
+      "from": "incremental",
+      "kind": "dataflow",
+      "to": "state_store"
+    },
+    {
+      "from": "typeformats",
+      "kind": "extends",
+      "to": "values"
+    },
+    {
+      "from": "ops_core",
+      "kind": "depends",
+      "to": "registry"
+    },
+    {
+      "from": "ops_core",
+      "kind": "depends",
+      "to": "conditions"
+    },
+    {
+      "from": "conditions",
+      "kind": "depends",
+      "to": "values"
+    },
+    {
+      "from": "compute",
+      "kind": "depends",
+      "to": "registry"
+    },
+    {
+      "from": "compute",
+      "kind": "depends",
+      "to": "conditions"
+    },
+    {
+      "from": "compute",
+      "kind": "depends",
+      "to": "values"
+    },
+    {
+      "from": "join",
+      "kind": "depends",
+      "to": "registry"
+    },
+    {
+      "from": "window",
+      "kind": "depends",
+      "to": "registry"
+    },
+    {
+      "from": "dedupe",
+      "kind": "depends",
+      "to": "registry"
+    },
+    {
+      "from": "pivot",
+      "kind": "depends",
+      "to": "registry"
+    },
+    {
+      "from": "unpivot",
+      "kind": "depends",
+      "to": "registry"
+    },
+    {
+      "from": "bucket",
+      "kind": "depends",
+      "to": "registry"
+    },
+    {
+      "from": "convert",
+      "kind": "depends",
+      "to": "registry"
+    },
+    {
+      "from": "scd2",
+      "kind": "depends",
+      "to": "registry"
+    },
+    {
+      "from": "scd2",
+      "kind": "dataflow",
+      "to": "engine"
+    },
+    {
+      "from": "lookup",
+      "kind": "depends",
+      "to": "registry"
+    },
+    {
+      "from": "split_explode",
+      "kind": "depends",
+      "to": "registry"
+    },
+    {
+      "from": "check",
+      "kind": "depends",
+      "to": "registry"
+    },
+    {
+      "from": "check",
+      "kind": "dataflow",
+      "to": "model"
+    },
+    {
+      "from": "newcol_rule",
+      "kind": "applies",
+      "to": "split_explode"
+    },
+    {
+      "from": "newcol_rule",
+      "kind": "applies",
+      "to": "unpivot"
+    },
+    {
+      "from": "newcol_rule",
+      "kind": "applies",
+      "to": "lookup"
+    },
+    {
+      "from": "write_csv",
+      "kind": "depends",
+      "to": "writer_frame"
+    },
+    {
+      "from": "write_csv",
+      "kind": "depends",
+      "to": "csvcodec"
+    },
+    {
+      "from": "csv_options",
+      "kind": "extends",
+      "to": "write_csv"
+    },
+    {
+      "from": "csv_options",
+      "kind": "depends",
+      "to": "typeformats"
+    },
+    {
+      "from": "write_jsonl",
+      "kind": "depends",
+      "to": "writer_frame"
+    },
+    {
+      "from": "partition",
+      "kind": "extends",
+      "to": "writer_frame"
+    },
+    {
+      "from": "partition",
+      "kind": "depends",
+      "to": "write_jsonl"
+    },
+    {
+      "from": "merge",
+      "kind": "extends",
+      "to": "writer_frame"
+    },
+    {
+      "from": "merge",
+      "kind": "depends",
+      "to": "csv_options"
+    },
+    {
+      "from": "merge",
+      "kind": "depends",
+      "to": "write_jsonl"
+    },
+    {
+      "from": "G1",
+      "kind": "applies",
+      "to": "values"
+    },
+    {
+      "from": "G1",
+      "kind": "applies",
+      "to": "csvcodec"
+    },
+    {
+      "from": "G1",
+      "kind": "applies",
+      "to": "conditions"
+    },
+    {
+      "from": "G1",
+      "kind": "applies",
+      "to": "join"
+    },
+    {
+      "from": "G1",
+      "kind": "applies",
+      "to": "dedupe"
+    },
+    {
+      "from": "G1",
+      "kind": "applies",
+      "to": "window"
+    },
+    {
+      "from": "G1",
+      "kind": "applies",
+      "to": "compute"
+    },
+    {
+      "from": "G1",
+      "kind": "applies",
+      "to": "scd2"
+    },
+    {
+      "from": "G1",
+      "kind": "applies",
+      "to": "lookup"
+    },
+    {
+      "from": "G1",
+      "kind": "applies",
+      "to": "primary_keys"
+    },
+    {
+      "from": "G1",
+      "kind": "applies",
+      "to": "merge"
+    },
+    {
+      "from": "G1",
+      "kind": "applies",
+      "to": "pivot"
+    },
+    {
+      "from": "G1",
+      "kind": "applies",
+      "to": "convert"
+    },
+    {
+      "from": "G1",
+      "kind": "applies",
+      "to": "check"
+    },
+    {
+      "from": "G2",
+      "kind": "applies",
+      "to": "values"
+    },
+    {
+      "from": "G2",
+      "kind": "applies",
+      "to": "typeformats"
+    },
+    {
+      "from": "G2",
+      "kind": "applies",
+      "to": "read_jsonl"
+    },
+    {
+      "from": "G2",
+      "kind": "applies",
+      "to": "bucket"
+    },
+    {
+      "from": "G2",
+      "kind": "applies",
+      "to": "convert"
+    },
+    {
+      "from": "G2",
+      "kind": "applies",
+      "to": "scd2"
+    },
+    {
+      "from": "G2",
+      "kind": "applies",
+      "to": "partition"
+    },
+    {
+      "from": "G2",
+      "kind": "applies",
+      "to": "incremental"
+    },
+    {
+      "from": "G3",
+      "kind": "applies",
+      "to": "scheduler"
+    },
+    {
+      "from": "G3",
+      "kind": "applies",
+      "to": "glob"
+    },
+    {
+      "from": "G3",
+      "kind": "applies",
+      "to": "join"
+    },
+    {
+      "from": "G3",
+      "kind": "applies",
+      "to": "pivot"
+    },
+    {
+      "from": "G3",
+      "kind": "applies",
+      "to": "window"
+    },
+    {
+      "from": "G3",
+      "kind": "applies",
+      "to": "dedupe"
+    },
+    {
+      "from": "G3",
+      "kind": "applies",
+      "to": "scd2"
+    },
+    {
+      "from": "G3",
+      "kind": "applies",
+      "to": "partition"
+    },
+    {
+      "from": "G3",
+      "kind": "applies",
+      "to": "merge"
+    },
+    {
+      "from": "REPORT",
+      "kind": "applies",
+      "to": "engine"
+    },
+    {
+      "from": "REJECT",
+      "kind": "applies",
+      "to": "engine"
+    },
+    {
+      "from": "REJECT",
+      "kind": "applies",
+      "to": "reader_frame"
+    },
+    {
+      "from": "VALIDATE",
+      "kind": "applies",
+      "to": "validate"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "api",
+      "interface": "freightflow/__init__.py: exports Pipeline, PipelineError, Issue, Reject, StepReport, RunResult, PlanStep, CheckWarning; imports every op module",
+      "kind": "module"
+    },
+    {
+      "id": "model",
+      "interface": "freightflow/model.py: dataclasses Issue(code, step, message), Reject(step, source, line, code, detail), StepReport(step, rows_in, rows_out, rows_used, filtered, rejected), RunResult(outputs, rejects, report, warnings), PlanStep(step, op, inputs, columns), CheckWarning(step, source, line, rule); PipelineError(issues)",
+      "kind": "module"
+    },
+    {
+      "id": "pipeline",
+      "interface": "Pipeline(definition, clock, state=None).validate() -> list[Issue]; .run(inputs: dict[str, str|bytes]) -> RunResult; .explain() -> list[PlanStep]",
+      "kind": "interface"
+    },
+    {
+      "id": "values",
+      "interface": "freightflow/values.py: TypeSpec(name, options); normalize_type(entry) -> TypeSpec; parse_value(text, spec) -> value (ValueError); format_value(value, type_name) -> str|None; sort_key(value, nulls_last=True); values_equal(a, b); parse_literal(lit, type_name) (TypeError); localize_ny(naive) -> UTC datetime",
+      "kind": "module"
+    },
+    {
+      "id": "csvcodec",
+      "interface": "freightflow/csvcodec.py: parse_records(text, delimiter=',') -> list[(line_no, [(text, quoted)])]; write_record(fields, delimiter=',', quoting='minimal', null='') -> str",
+      "kind": "module"
+    },
+    {
+      "id": "conditions",
+      "interface": "freightflow/conditions.py: check_condition(tree, schema) -> list[(code, message)]; compile_condition(tree, schema) -> Callable[[dict], bool]",
+      "kind": "module"
+    },
+    {
+      "id": "registry",
+      "interface": "freightflow/registry.py: OpSpec(name, kind, required, optional, refs, check, execute); register_op(spec); extend_params(op, optional); get_op(name); READER_OPS; OPEN / OpenSchema(known)",
+      "kind": "interface"
+    },
+    {
+      "id": "validate",
+      "interface": "freightflow/validate.py: analyze(definition) -> Analysis(issues, order, schemas, refs); check_new_columns(step_id, names, schema) (added by R16)",
+      "kind": "module"
+    },
+    {
+      "id": "scheduler",
+      "interface": "validate.py: topological execution order (Kahn, list-order tie-break) and CYCLE detection (SCCs, ids in list order, step=None)",
+      "kind": "module"
+    },
+    {
+      "id": "engine",
+      "interface": "freightflow/engine.py: Row(values, source, line); StepContext(step_id, now, inputs, state, counters, reject(), warn(), write_output(), pending_state, fail()); run loop, report building, state commit on success",
+      "kind": "module"
+    },
+    {
+      "id": "reader_frame",
+      "interface": "freightflow/readers.py: Field(text, quoted, json); RawRecord(line, fields, error); FileRecords(source, header, records); resolve_paths(step, ctx); reader_schema(step); run_reader(step, ctx, parse_file, convert); POST_STAGES; READER_OPTIONAL",
+      "kind": "interface"
+    },
+    {
+      "id": "read_csv",
+      "interface": "op read_csv(path, schema, + READER_OPTIONAL)",
+      "kind": "module"
+    },
+    {
+      "id": "ops_core",
+      "interface": "freightflow/ops_core.py: ops select(columns, rename?), filter(where)",
+      "kind": "module"
+    },
+    {
+      "id": "writer_frame",
+      "interface": "freightflow/writers.py: output_columns(step, schema); emit(step, rows, columns, ctx, render, ext); csv_cell(value, type_name, opts); WRITER_OPTIONAL; EMIT_HOOKS",
+      "kind": "interface"
+    },
+    {
+      "id": "write_csv",
+      "interface": "op write_csv(path, columns?, + R18 options, + WRITER_OPTIONAL)",
+      "kind": "module"
+    },
+    {
+      "id": "explain",
+      "interface": "Pipeline.explain() built from validate.analyze(): PlanStep per step in execution order",
+      "kind": "module"
+    },
+    {
+      "id": "typeformats",
+      "interface": "values.normalize_type dict entries: decimal_sep, date type + format, timestamp format; format codes DD MM YYYY HH MM SS",
+      "kind": "module"
+    },
+    {
+      "id": "read_jsonl",
+      "interface": "freightflow/read_jsonl.py: op read_jsonl(path, schema, + READER_OPTIONAL); flatten a.b.c; decimal scale kept",
+      "kind": "module"
+    },
+    {
+      "id": "read_fixed",
+      "interface": "freightflow/read_fixed.py: op read_fixed(path, fields[{name,start,width,type}], + READER_OPTIONAL)",
+      "kind": "module"
+    },
+    {
+      "id": "glob",
+      "interface": "readers.resolve_paths: '*' glob over inputs keys, code-point order, MISSING_INPUT",
+      "kind": "module"
+    },
+    {
+      "id": "schema_evolution",
+      "interface": "reader params defaults, on_extra; EXTRA_COLUMN; replaces MISSING_COLUMN",
+      "kind": "module"
+    },
+    {
+      "id": "primary_keys",
+      "interface": "reader post-stage: key, on_duplicate (first|last|reject); NULL_KEY, DUPLICATE_KEY",
+      "kind": "module"
+    },
+    {
+      "id": "incremental",
+      "interface": "reader post-stage: incremental {column}; watermark in state[step_id]; max_rejects/TOO_MANY_REJECTS",
+      "kind": "module"
+    },
+    {
+      "id": "state_store",
+      "interface": "dict-like state: state[step_id] = watermark text; written only through StepContext.pending_state after a successful run",
+      "kind": "dataflow"
+    },
+    {
+      "id": "compute",
+      "interface": "freightflow/expr.py: check_expr(tree, schema) -> (type, issues); compile_expr(tree, schema); op compute(columns)",
+      "kind": "module"
+    },
+    {
+      "id": "join",
+      "interface": "op join(right, on, how, suffix='_r'); refs ('right',)",
+      "kind": "module"
+    },
+    {
+      "id": "window",
+      "interface": "op window(partition, order, fns{running_sum|rank|dense_rank|lag|row_number})",
+      "kind": "module"
+    },
+    {
+      "id": "dedupe",
+      "interface": "op dedupe(key, keep first|last|{max}|{min})",
+      "kind": "module"
+    },
+    {
+      "id": "pivot",
+      "interface": "op pivot(index, column, value, agg sum|count|first); open schema with known [(index, type)]",
+      "kind": "module"
+    },
+    {
+      "id": "unpivot",
+      "interface": "op unpivot(keep, columns, name_col, value_col)",
+      "kind": "module"
+    },
+    {
+      "id": "bucket",
+      "interface": "op bucket(ts, size 15m|1h|1d|7d) -> bucket_start",
+      "kind": "module"
+    },
+    {
+      "id": "convert",
+      "interface": "op convert(amount, currency, at, rates, target) -> amount_czk; refs ('rates',); NO_RATE",
+      "kind": "module"
+    },
+    {
+      "id": "scd2",
+      "interface": "op scd2(key, tracked, current); refs ('current',); uses clock now",
+      "kind": "module"
+    },
+    {
+      "id": "lookup",
+      "interface": "op lookup(table, column, output, default); refs ('table',)",
+      "kind": "module"
+    },
+    {
+      "id": "split_explode",
+      "interface": "ops split(column, sep, into), explode(column, sep)",
+      "kind": "module"
+    },
+    {
+      "id": "newcol_rule",
+      "interface": "validate.check_new_columns: new column names (split.into, unpivot.name_col/value_col, lookup.output) must not exist -> BAD_STEP",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "check",
+      "interface": "op check(rules[{col, rule, min, max, pattern, level}]); CHECK_* rejects; CheckWarning via ctx.warn",
+      "kind": "module"
+    },
+    {
+      "id": "csv_options",
+      "interface": "writers.CsvOptions(delimiter, quoting, decimal_sep, date_format, null); csv_options(step)",
+      "kind": "module"
+    },
+    {
+      "id": "write_jsonl",
+      "interface": "freightflow/write_jsonl.py: op write_jsonl(path, columns?, nest?); render_jsonl(rows, columns, step)",
+      "kind": "module"
+    },
+    {
+      "id": "partition",
+      "interface": "writers EMIT_HOOK: partition_by -> <dir>/<col>=<value>/part.csv|part.jsonl, __null__ last",
+      "kind": "module"
+    },
+    {
+      "id": "merge",
+      "interface": "writers EMIT_HOOK: mode merge + key over existing output in inputs",
+      "kind": "module"
+    },
+    {
+      "id": "G1",
+      "interface": "Null semantics: empty/unquoted NULL is null; comparisons with null false; null never equals null (join/group keys); arithmetic with null -> null; null written as empty field",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "G2",
+      "interface": "Time: timestamps converted to UTC on read; offset-less local times in America/New_York (ambiguous -> first, non-existent -> BAD_VALUE); all logic in UTC; written YYYY-MM-DDTHH:MM:SSZ",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "G3",
+      "interface": "Deterministic order: pure function of definition, inputs, clock; stable sorts; groups ascending nulls last; joins in left order then right order; no hash-order iteration",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "REPORT",
+      "interface": "StepReport counters rows_in/rows_out/rows_used/filtered/rejected per executed step in execution order",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "REJECT",
+      "interface": "Row-level rejects Reject(step, source, line, code, detail with column name); nothing raises except PipelineError for definition issues / MISSING_INPUT / TOO_MANY_REJECTS",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "VALIDATE",
+      "interface": "Definition issues found by validate() (BAD_STEP, UNKNOWN_COLUMN, BAD_TYPE, UNKNOWN_STEP, DUPLICATE_ID, CYCLE); run/explain raise PipelineError(issues)",
+      "kind": "crosscutting"
+    }
+  ],
+  "subtask_nodes": {
+    "all_1": [
+      "G1",
+      "G2",
+      "G3",
+      "REJECT",
+      "REPORT",
+      "VALIDATE",
+      "api",
+      "bucket",
+      "check",
+      "compute",
+      "conditions",
+      "convert",
+      "csv_options",
+      "csvcodec",
+      "dedupe",
+      "engine",
+      "explain",
+      "glob",
+      "incremental",
+      "join",
+      "lookup",
+      "merge",
+      "model",
+      "newcol_rule",
+      "ops_core",
+      "partition",
+      "pipeline",
+      "pivot",
+      "primary_keys",
+      "read_csv",
+      "read_fixed",
+      "read_jsonl",
+      "reader_frame",
+      "registry",
+      "scd2",
+      "scheduler",
+      "schema_evolution",
+      "split_explode",
+      "state_store",
+      "typeformats",
+      "unpivot",
+      "validate",
+      "values",
+      "window",
+      "write_csv",
+      "write_jsonl",
+      "writer_frame"
+    ]
+  }
+}

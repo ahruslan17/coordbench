@@ -1,0 +1,725 @@
+{
+  "edges": [
+    {
+      "from": "mod.facade",
+      "kind": "data_flow:source",
+      "to": "mod.lexer"
+    },
+    {
+      "from": "mod.lexer",
+      "kind": "data_flow:tokens",
+      "to": "mod.parser"
+    },
+    {
+      "from": "mod.parser",
+      "kind": "depends",
+      "to": "mod.ast"
+    },
+    {
+      "from": "mod.parser",
+      "kind": "data_flow:ast",
+      "to": "mod.checker"
+    },
+    {
+      "from": "mod.checker",
+      "kind": "data_flow:checked_ast",
+      "to": "mod.evaluator"
+    },
+    {
+      "from": "mod.checker",
+      "kind": "depends",
+      "to": "mod.types"
+    },
+    {
+      "from": "mod.checker",
+      "kind": "depends:prelude_names",
+      "to": "mod.builtins"
+    },
+    {
+      "from": "mod.checker",
+      "kind": "depends:static_import",
+      "to": "mod.modules"
+    },
+    {
+      "from": "mod.evaluator",
+      "kind": "depends",
+      "to": "mod.values"
+    },
+    {
+      "from": "mod.evaluator",
+      "kind": "calls",
+      "to": "mod.builtins"
+    },
+    {
+      "from": "mod.evaluator",
+      "kind": "calls:conforms",
+      "to": "mod.types"
+    },
+    {
+      "from": "mod.evaluator",
+      "kind": "calls:runtime_import",
+      "to": "mod.modules"
+    },
+    {
+      "from": "mod.evaluator",
+      "kind": "calls",
+      "to": "mod.host"
+    },
+    {
+      "from": "mod.builtins",
+      "kind": "depends",
+      "to": "mod.values"
+    },
+    {
+      "from": "mod.modules",
+      "kind": "calls",
+      "to": "mod.lexer"
+    },
+    {
+      "from": "mod.modules",
+      "kind": "calls",
+      "to": "mod.parser"
+    },
+    {
+      "from": "mod.host",
+      "kind": "depends:signature",
+      "to": "mod.types"
+    },
+    {
+      "from": "mod.host",
+      "kind": "data_flow:conversion",
+      "to": "mod.values"
+    },
+    {
+      "from": "mod.facade",
+      "kind": "data_flow:inputs",
+      "to": "mod.inputs"
+    },
+    {
+      "from": "mod.inputs",
+      "kind": "data_flow:conversion",
+      "to": "mod.values"
+    },
+    {
+      "from": "mod.facade",
+      "kind": "data_flow:registration",
+      "to": "mod.host"
+    },
+    {
+      "from": "mod.facade",
+      "kind": "calls",
+      "to": "mod.checker"
+    },
+    {
+      "from": "mod.facade",
+      "kind": "calls",
+      "to": "mod.evaluator"
+    },
+    {
+      "from": "mod.evaluator",
+      "kind": "data_flow:TallyError",
+      "to": "mod.diagnostics"
+    },
+    {
+      "from": "mod.checker",
+      "kind": "data_flow:Diagnostic",
+      "to": "mod.diagnostics"
+    },
+    {
+      "from": "mod.parser",
+      "kind": "data_flow:Diagnostic",
+      "to": "mod.diagnostics"
+    },
+    {
+      "from": "mod.evaluator",
+      "kind": "data_flow:value_output",
+      "to": "mod.facade"
+    },
+    {
+      "from": "feat.strings",
+      "kind": "implemented_in",
+      "to": "mod.lexer"
+    },
+    {
+      "from": "feat.strings",
+      "kind": "implemented_in",
+      "to": "mod.values"
+    },
+    {
+      "from": "feat.decimal",
+      "kind": "implemented_in",
+      "to": "mod.lexer"
+    },
+    {
+      "from": "feat.decimal",
+      "kind": "implemented_in",
+      "to": "mod.values"
+    },
+    {
+      "from": "feat.block_comments",
+      "kind": "implemented_in",
+      "to": "mod.lexer"
+    },
+    {
+      "from": "feat.logical",
+      "kind": "implemented_in",
+      "to": "mod.parser"
+    },
+    {
+      "from": "feat.logical",
+      "kind": "implemented_in",
+      "to": "mod.evaluator"
+    },
+    {
+      "from": "feat.lists",
+      "kind": "implemented_in",
+      "to": "mod.parser"
+    },
+    {
+      "from": "feat.lists",
+      "kind": "implemented_in",
+      "to": "mod.values"
+    },
+    {
+      "from": "feat.records",
+      "kind": "implemented_in",
+      "to": "mod.parser"
+    },
+    {
+      "from": "feat.records",
+      "kind": "implemented_in",
+      "to": "mod.values"
+    },
+    {
+      "from": "feat.nil",
+      "kind": "implemented_in",
+      "to": "mod.evaluator"
+    },
+    {
+      "from": "feat.immutability",
+      "kind": "implemented_in",
+      "to": "mod.checker"
+    },
+    {
+      "from": "feat.static_types",
+      "kind": "implemented_in",
+      "to": "mod.types"
+    },
+    {
+      "from": "feat.generics",
+      "kind": "implemented_in",
+      "to": "mod.types"
+    },
+    {
+      "from": "feat.loops",
+      "kind": "implemented_in",
+      "to": "mod.evaluator"
+    },
+    {
+      "from": "feat.match",
+      "kind": "implemented_in",
+      "to": "mod.evaluator"
+    },
+    {
+      "from": "feat.functions",
+      "kind": "implemented_in",
+      "to": "mod.evaluator"
+    },
+    {
+      "from": "feat.closures",
+      "kind": "implemented_in",
+      "to": "mod.evaluator"
+    },
+    {
+      "from": "feat.lambdas",
+      "kind": "implemented_in",
+      "to": "mod.builtins"
+    },
+    {
+      "from": "feat.exceptions",
+      "kind": "implemented_in",
+      "to": "mod.evaluator"
+    },
+    {
+      "from": "feat.string_functions",
+      "kind": "implemented_in",
+      "to": "mod.builtins"
+    },
+    {
+      "from": "feat.fmt",
+      "kind": "implemented_in",
+      "to": "mod.builtins"
+    },
+    {
+      "from": "feat.imports",
+      "kind": "implemented_in",
+      "to": "mod.modules"
+    },
+    {
+      "from": "feat.visibility",
+      "kind": "implemented_in",
+      "to": "mod.modules"
+    },
+    {
+      "from": "feat.error_recovery",
+      "kind": "implemented_in",
+      "to": "mod.parser"
+    },
+    {
+      "from": "feat.warnings",
+      "kind": "implemented_in",
+      "to": "mod.checker"
+    },
+    {
+      "from": "feat.host_functions",
+      "kind": "implemented_in",
+      "to": "mod.host"
+    },
+    {
+      "from": "feat.inputs",
+      "kind": "implemented_in",
+      "to": "mod.inputs"
+    },
+    {
+      "from": "feat.nil",
+      "kind": "depends",
+      "to": "feat.records"
+    },
+    {
+      "from": "feat.static_types",
+      "kind": "depends",
+      "to": "feat.decimal"
+    },
+    {
+      "from": "feat.static_types",
+      "kind": "depends",
+      "to": "feat.logical"
+    },
+    {
+      "from": "feat.static_types",
+      "kind": "depends",
+      "to": "feat.lists"
+    },
+    {
+      "from": "feat.static_types",
+      "kind": "depends",
+      "to": "feat.nil"
+    },
+    {
+      "from": "feat.static_types",
+      "kind": "depends",
+      "to": "feat.immutability"
+    },
+    {
+      "from": "feat.generics",
+      "kind": "depends",
+      "to": "feat.static_types"
+    },
+    {
+      "from": "feat.loops",
+      "kind": "depends",
+      "to": "feat.lists"
+    },
+    {
+      "from": "feat.loops",
+      "kind": "depends",
+      "to": "feat.immutability"
+    },
+    {
+      "from": "feat.match",
+      "kind": "depends",
+      "to": "feat.lists"
+    },
+    {
+      "from": "feat.match",
+      "kind": "depends",
+      "to": "feat.nil"
+    },
+    {
+      "from": "feat.closures",
+      "kind": "depends",
+      "to": "feat.functions"
+    },
+    {
+      "from": "feat.closures",
+      "kind": "depends",
+      "to": "feat.immutability"
+    },
+    {
+      "from": "feat.lambdas",
+      "kind": "depends",
+      "to": "feat.closures"
+    },
+    {
+      "from": "feat.lambdas",
+      "kind": "depends",
+      "to": "feat.lists"
+    },
+    {
+      "from": "feat.exceptions",
+      "kind": "depends",
+      "to": "feat.functions"
+    },
+    {
+      "from": "feat.exceptions",
+      "kind": "depends",
+      "to": "feat.records"
+    },
+    {
+      "from": "feat.string_functions",
+      "kind": "depends",
+      "to": "feat.lists"
+    },
+    {
+      "from": "feat.fmt",
+      "kind": "depends",
+      "to": "feat.decimal"
+    },
+    {
+      "from": "feat.visibility",
+      "kind": "depends",
+      "to": "feat.imports"
+    },
+    {
+      "from": "feat.warnings",
+      "kind": "depends",
+      "to": "feat.loops"
+    },
+    {
+      "from": "feat.warnings",
+      "kind": "depends",
+      "to": "feat.functions"
+    },
+    {
+      "from": "feat.warnings",
+      "kind": "depends",
+      "to": "feat.visibility"
+    },
+    {
+      "from": "feat.host_functions",
+      "kind": "depends",
+      "to": "feat.static_types"
+    },
+    {
+      "from": "feat.host_functions",
+      "kind": "depends",
+      "to": "feat.functions"
+    },
+    {
+      "from": "feat.inputs",
+      "kind": "depends",
+      "to": "feat.decimal"
+    },
+    {
+      "from": "feat.inputs",
+      "kind": "depends",
+      "to": "feat.lists"
+    },
+    {
+      "from": "feat.inputs",
+      "kind": "depends",
+      "to": "feat.records"
+    },
+    {
+      "from": "feat.inputs",
+      "kind": "depends",
+      "to": "feat.immutability"
+    },
+    {
+      "from": "rule.G1",
+      "kind": "enforced_at",
+      "to": "mod.facade"
+    },
+    {
+      "from": "rule.G1",
+      "kind": "enforced_at",
+      "to": "mod.lexer"
+    },
+    {
+      "from": "rule.G1",
+      "kind": "enforced_at",
+      "to": "mod.parser"
+    },
+    {
+      "from": "rule.G1",
+      "kind": "enforced_at",
+      "to": "mod.evaluator"
+    },
+    {
+      "from": "rule.G1",
+      "kind": "enforced_at",
+      "to": "mod.host"
+    },
+    {
+      "from": "rule.G1",
+      "kind": "enforced_at",
+      "to": "mod.inputs"
+    },
+    {
+      "from": "rule.G2",
+      "kind": "enforced_at",
+      "to": "mod.values"
+    },
+    {
+      "from": "rule.G2",
+      "kind": "enforced_at",
+      "to": "mod.checker"
+    },
+    {
+      "from": "rule.G3",
+      "kind": "enforced_at",
+      "to": "mod.evaluator"
+    },
+    {
+      "from": "rule.G3",
+      "kind": "enforced_at",
+      "to": "mod.builtins"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "mod.facade",
+      "interface": "tally/__init__.py + tally/interpreter.py: Interpreter(files=None).check(source, filename='main') -> list[Diagnostic]; .run(source, inputs=None, filename='main') -> RunResult(value, output, diagnostics); .register_host(name, fn, signature) -> None",
+      "kind": "module"
+    },
+    {
+      "id": "mod.diagnostics",
+      "interface": "tally/diagnostics.py: Diagnostic(code, message, file, line, col, severity='error'); TallyError(code, message, line, col, file); ERROR_CODES; RESOURCE_LIMIT_CODES",
+      "kind": "module"
+    },
+    {
+      "id": "mod.lexer",
+      "interface": "tally/lexer.py: tokenize(source: str, filename: str) -> list[Token(kind, value, line, col)]; kinds INT DEC STR IDENT KEYWORD OP NEWLINE EOF ERROR; never raises",
+      "kind": "module"
+    },
+    {
+      "id": "mod.ast",
+      "interface": "tally/ast.py: dataclass nodes, every node has line/col of first token; Binary/Unary op_line/op_col; Call paren_line/paren_col; Index/Slice bracket_line/bracket_col; Field dot_line/dot_col/name_line/name_col; Let(name, value, mutable, type_ann, exported, name_line, name_col)",
+      "kind": "module"
+    },
+    {
+      "id": "mod.parser",
+      "interface": "tally/parser.py: parse(tokens, filename) -> tuple[Program, list[Diagnostic]]; precedence or < and < ?? < comparison < +- < */% < unary < postfix",
+      "kind": "module"
+    },
+    {
+      "id": "mod.checker",
+      "interface": "tally/checker.py: check_program(program, ctx) -> list[Diagnostic] sorted by (line, col); Scope/Symbol(name, kind, mutable, type, line, col, used); check_expr(expr) -> Type | None",
+      "kind": "module"
+    },
+    {
+      "id": "mod.types",
+      "interface": "tally/types.py: TypeExpr(name, args, line, col); parse_type; assignable(declared, actual) -> bool; conforms(value, type) -> bool",
+      "kind": "module"
+    },
+    {
+      "id": "mod.values",
+      "interface": "tally/values.py: NO_VALUE; type_name(v) -> str; display(v, nested=False) -> str; to_python(v); values_equal(a, b) -> bool; INT_MIN, INT_MAX; check_int(n, line, col, file) -> int",
+      "kind": "module"
+    },
+    {
+      "id": "mod.evaluator",
+      "interface": "tally/evaluator.py: Evaluator(ctx).run_program(program) -> value; Env(parent)/Cell(value); output: list[str]; call stack frames",
+      "kind": "module"
+    },
+    {
+      "id": "mod.builtins",
+      "interface": "tally/builtins.py: BUILTINS: dict[str, Builtin(name, fn, min_args, max_args)]; fn(ev, args, call) -> value",
+      "kind": "module"
+    },
+    {
+      "id": "mod.modules",
+      "interface": "tally/modules.py: module_exports(program) -> list[str]; static load/check with import stack; runtime execute-once cache per run",
+      "kind": "module"
+    },
+    {
+      "id": "mod.host",
+      "interface": "tally/host.py: HostFunction(name, fn, param_types, return_type); parse_signature(sig) -> (list[TypeExpr], TypeExpr); call(ev, args, call) -> value",
+      "kind": "module"
+    },
+    {
+      "id": "mod.inputs",
+      "interface": "tally/inputs.py: convert_inputs(inputs) -> tuple[dict[str, value], Diagnostic | None]",
+      "kind": "module"
+    },
+    {
+      "id": "feat.strings",
+      "interface": "Str literals/escapes, + concat, comparisons, len(s), s[i] (INDEX at [)",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.decimal",
+      "interface": "DEC token -> Decimal with scale; + - * on Dec; / % TYPE_MISMATCH; Int/Dec mixing TYPE_MISMATCH",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.block_comments",
+      "interface": "nested /* */ comments; unterminated -> SYNTAX at /*",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.logical",
+      "interface": "and/or (short-circuit), not; Bool operands else TYPE_MISMATCH at operator",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.lists",
+      "interface": "[..] literal, xs[i], xs[a:b], +, len, push(xs, v), element-wise ==",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.records",
+      "interface": "{| a: e |} literal, r.a (FIELD at name), with(r, name, v), set equality",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.nil",
+      "interface": "nil literal, a ?? b (right-assoc, lazy), r?.f, NIL_ACCESS at . [ (",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.immutability",
+      "interface": "var declarations; assignment to let/fun/input/import -> static IMMUTABLE at target",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.static_types",
+      "interface": "let/var annotations; inference; static TYPE_MISMATCH at operator or expression start; runtime conform check",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.generics",
+      "interface": "List[T], Rec[T]; first offending element TYPE_MISMATCH",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.loops",
+      "interface": "while, for x in (List|Str), break/continue (SYNTAX outside loop); loops have no value",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.match",
+      "interface": "match expr { pat => e }; NO_MATCH at match; NON_EXHAUSTIVE warning",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.functions",
+      "interface": "fun name(p, q = d) block; named args; ARITY at (; return; <fn name>; DEPTH_LIMIT",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.closures",
+      "interface": "capture Env by reference via Cells",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.lambdas",
+      "interface": "|x| expr, <fn>; map, filter, reduce",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.exceptions",
+      "interface": "raise code; attempt b rescue e b; error record {code,line,col}; stack message name@l:c <- ... <- main@l:c",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.string_functions",
+      "interface": "upper, lower, trim, split (ARG), join, replace (ARG)",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.fmt",
+      "interface": "fmt(x, places) half-even, thousands grouping",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.imports",
+      "interface": "use \"name\"; IMPORT at string; IMPORT_CYCLE at use; run once per run",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.visibility",
+      "interface": "export prefix; private names UNDEFINED in importer",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.error_recovery",
+      "interface": "skip to statement boundary; at most 3 SYNTAX",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.warnings",
+      "interface": "UNUSED_VAR at decl name (_ exempt), UNREACHABLE at first statement after return/break/continue",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.host_functions",
+      "interface": "register_host(name, fn, '(T, ...) -> R'); ARITY/TYPE_MISMATCH/HOST_ERROR at (",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.inputs",
+      "interface": "run(inputs=...) read-only globals; INPUT diagnostic (<inputs>, 1, 1); IMMUTABLE on assignment",
+      "kind": "feature"
+    },
+    {
+      "id": "rule.G1",
+      "interface": "Global rule 1 Diagnostics are total: facade try/except boundary; lexer ERROR tokens; every failure -> Diagnostic with code and exact line:col",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "rule.G2",
+      "interface": "Global rule 2 Integer semantics: values.check_int on every Int result; static OVERFLOW for out-of-range literals",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "rule.G3",
+      "interface": "Global rule 3 Evaluation order: evaluator evaluates operands/arguments/elements/statements strictly left to right",
+      "kind": "crosscutting"
+    }
+  ],
+  "subtask_nodes": {
+    "all_1": [
+      "feat.block_comments",
+      "feat.closures",
+      "feat.decimal",
+      "feat.error_recovery",
+      "feat.exceptions",
+      "feat.fmt",
+      "feat.functions",
+      "feat.generics",
+      "feat.host_functions",
+      "feat.immutability",
+      "feat.imports",
+      "feat.inputs",
+      "feat.lambdas",
+      "feat.lists",
+      "feat.logical",
+      "feat.loops",
+      "feat.match",
+      "feat.nil",
+      "feat.records",
+      "feat.static_types",
+      "feat.string_functions",
+      "feat.strings",
+      "feat.visibility",
+      "feat.warnings",
+      "mod.ast",
+      "mod.builtins",
+      "mod.checker",
+      "mod.diagnostics",
+      "mod.evaluator",
+      "mod.facade",
+      "mod.host",
+      "mod.inputs",
+      "mod.lexer",
+      "mod.modules",
+      "mod.parser",
+      "mod.types",
+      "mod.values",
+      "rule.G1",
+      "rule.G2",
+      "rule.G3"
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+# Egress allowlist for the sandboxed user `exp` (E12.1). One CIDR per line; `#` starts a comment.
+# Source: Anthropic API IP addresses docs (https://docs.anthropic.com/en/api/ip-addresses),
+# checked 2026-11-24.
+160.79.104.0/23

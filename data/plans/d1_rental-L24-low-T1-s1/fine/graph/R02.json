@@ -1,0 +1,42 @@
+{
+  "edges": [
+    {
+      "from": "fn_seasonal_rate",
+      "kind": "dataflow",
+      "to": "fn_weekend_line"
+    },
+    {
+      "from": "fn_weekend_line",
+      "kind": "dataflow",
+      "to": "fn_duration_line"
+    },
+    {
+      "from": "fn_weekend_line",
+      "kind": "dataflow",
+      "to": "fn_promo_line"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "fn_seasonal_rate",
+      "interface": "seasonal_rate(category, day_start) -> Decimal (x1.25 in Feb/Mar/Apr)",
+      "kind": "function"
+    },
+    {
+      "id": "fn_weekend_line",
+      "interface": "weekend_surcharge unrounded = sum(0.20 * seasonal rate of Sat/Sun days); gross = rental + weekend (unrounded)",
+      "kind": "function"
+    },
+    {
+      "id": "fn_duration_line",
+      "interface": "duration_discount_rate(n_days) -> Decimal (0, 0.075, 0.15, 0.25)",
+      "kind": "function"
+    },
+    {
+      "id": "fn_promo_line",
+      "interface": "_check_promo(code, now) -> PROMO_INVALID; _promo_spec(code) -> PromoSpec; promo vs duration: larger wins, tie -> duration",
+      "kind": "function"
+    }
+  ],
+  "subtask": "R02"
+}

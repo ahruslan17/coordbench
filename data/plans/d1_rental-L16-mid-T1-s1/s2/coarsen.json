@@ -1,0 +1,71 @@
+{
+  "coupling": {
+    "s2_1|s2_2": 6,
+    "s2_1|s2_3": 9,
+    "s2_1|s2_4": 9,
+    "s2_1|s2_5": 6,
+    "s2_1|s2_6": 6,
+    "s2_1|s2_7": 11,
+    "s2_1|s2_8": 4,
+    "s2_2|s2_3": 0,
+    "s2_2|s2_4": 0,
+    "s2_2|s2_5": 4,
+    "s2_2|s2_6": 0,
+    "s2_2|s2_7": 4,
+    "s2_2|s2_8": 0,
+    "s2_3|s2_4": 3,
+    "s2_3|s2_5": 0,
+    "s2_3|s2_6": 0,
+    "s2_3|s2_7": 4,
+    "s2_3|s2_8": 0,
+    "s2_4|s2_5": 0,
+    "s2_4|s2_6": 4,
+    "s2_4|s2_7": 4,
+    "s2_4|s2_8": 4,
+    "s2_5|s2_6": 3,
+    "s2_5|s2_7": 5,
+    "s2_5|s2_8": 0,
+    "s2_6|s2_7": 0,
+    "s2_6|s2_8": 0,
+    "s2_7|s2_8": 0
+  },
+  "fallback": false,
+  "groups": {
+    "s2_1": [
+      "s01-core-seasonal",
+      "s02-deposits"
+    ],
+    "s2_2": [
+      "s03-late-fees",
+      "s07-debt-limit"
+    ],
+    "s2_3": [
+      "s05-limits",
+      "s09-buffer"
+    ],
+    "s2_4": [
+      "s04-cancel-refunds",
+      "s06-tiers"
+    ],
+    "s2_5": [
+      "s10-branches",
+      "s11-branch-return"
+    ],
+    "s2_6": [
+      "s08-reschedule",
+      "s14-invoices"
+    ],
+    "s2_7": [
+      "s12-waitlist",
+      "s13-maintenance"
+    ],
+    "s2_8": [
+      "s15-utilization",
+      "s16-top-members"
+    ]
+  },
+  "k": 8,
+  "level": "s2",
+  "s": 2,
+  "source_sha256": "c761d7006b0fd71e91930084a3392c96f81f689145200bd4d6c94c7cf710febf"
+}

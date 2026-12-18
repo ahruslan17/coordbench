@@ -1,0 +1,37 @@
+{
+ "frozen": true,
+ "levels": [
+  "s1",
+  "s2",
+  "s4",
+  "s8",
+  "all"
+ ],
+ "plan_sha256": "14c99b05f8b9c31be81a157581e17ae262ace3d3f1e8481504330b7761ba0cfb",
+ "status": "frozen",
+ "summary": {
+  "boundaries": 20,
+  "graph": true,
+  "ok": true,
+  "requirements": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "subtasks": 16
+ },
+ "task_id": "d3_etl-L16-low-T1-s1"
+}

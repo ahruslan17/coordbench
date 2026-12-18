@@ -1,0 +1,78 @@
+{
+  "condition": "G0-M1",
+  "context": "F",
+  "level": "G0",
+  "n_fixes": 0,
+  "n_reviews": 0,
+  "plan_duplicate_of": null,
+  "plan_level": null,
+  "plan_sha256": null,
+  "review_mode": "M1",
+  "steps": [
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 939.179,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\trental/__init__.py"
+      ],
+      "index": 1,
+      "kind": "subtask",
+      "message_id": "m_753529fc8fd321cc90b6",
+      "reply_id": "m_ea05fc14637112681c0b",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_8988c2043605de08afac",
+      "tokens": {
+        "cache_read": 810624,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 124699,
+        "output": 15701,
+        "reasoning": 66574
+      },
+      "verdict": null
+    },
+    {
+      "applied": false,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 354.886,
+      "empty_patch": true,
+      "executor_timeout": 1800.0,
+      "files_changed": [],
+      "index": 2,
+      "kind": "integration",
+      "message_id": "m_7c0ca5cbb47d3b310111",
+      "reply_id": "m_d02ad90d6d7f0761e98a",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_6700d33469c97a747ff2",
+      "tokens": {
+        "cache_read": 604775,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 88750,
+        "output": 2006,
+        "reasoning": 40726
+      },
+      "verdict": null
+    }
+  ],
+  "timeout": false
+}

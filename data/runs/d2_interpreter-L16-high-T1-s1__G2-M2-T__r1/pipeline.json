@@ -1,0 +1,498 @@
+{
+  "condition": "G2-M2-T",
+  "context": "T",
+  "level": "G2",
+  "n_fixes": 4,
+  "n_reviews": 4,
+  "plan_duplicate_of": null,
+  "plan_level": "s8",
+  "plan_sha256": "60cfcbf54777bf8e5c95f8290025e023199fa770bb9e692f6126319d5c82e902",
+  "review_mode": "M2",
+  "steps": [
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": false,
+      "defects": [],
+      "duration_s": 1778.23,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\ttally/__init__.py",
+        "A\ttally/ast.py",
+        "A\ttally/builtins.py",
+        "A\ttally/checker.py",
+        "A\ttally/diagnostics.py",
+        "A\ttally/evaluator.py",
+        "A\ttally/inputs.py",
+        "A\ttally/interpreter.py",
+        "A\ttally/lexer.py",
+        "A\ttally/modules.py",
+        "A\ttally/parser.py",
+        "A\ttally/types.py",
+        "A\ttally/values.py"
+      ],
+      "index": 1,
+      "kind": "subtask",
+      "message_id": "m_012da317ceb24b260e24",
+      "reply_id": "m_a46b5f6e5abe61fe710e",
+      "reply_kind": "result",
+      "requirements": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        14,
+        16
+      ],
+      "review_rounds": 2,
+      "round": null,
+      "spec_slice": "spec/s8_1.md",
+      "spec_slice_bytes": 14292,
+      "subtask_id": "s8_1",
+      "thread_id": "t_af37f35551c68e5d9f27",
+      "tokens": {
+        "cache_read": 3969280,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 224877,
+        "output": 44561,
+        "reasoning": 132798
+      },
+      "verdict": null
+    },
+    {
+      "applied": false,
+      "apply_error": null,
+      "approved": null,
+      "defects": [
+        {
+          "file": "tally/types.py",
+          "problem": "binary_result_type compares list/record types with `lt is rt`, so structurally equal types such as List[Int] vs List[Int] are treated as different and `==`/`!=` is statically rejected. `run('[1, 2] == [1, 2]')` gives TYPE_MISMATCH instead of True, and `[] == [1]` is also rejected despite the empty-list type conforming to any list type. Structural/compatible type equality is required.",
+          "requirement": 3
+        },
+        {
+          "file": "tally/evaluator.py",
+          "problem": "current_file is switched only in exec_use for module top-level code, not when calling functions defined in modules. Runtime errors and ASSERT diagnostics inside an exported module function report file='main' while using the module's line/column; the contract requires file='m' for any error inside module m.",
+          "requirement": 1
+        },
+        {
+          "file": "tally/checker.py",
+          "problem": "check_program removes all warnings whenever any error exists (`if any(error): diags = [errors]`). The API requires check to return all static diagnostics and G2 requires errors before warnings at the same position; e.g. `check('let unused = 1\\n1 / 0')` drops the UNUSED_VAR warning.",
+          "requirement": 1
+        },
+        {
+          "file": "tally/inputs.py",
+          "problem": "input_type uses `t is first` when checking list element types, so distinct TList instances that are structurally equal compare unequal. A nested list input `[[1], [2]]` gets TList(None) instead of TList(TList(Int)), violating the list-input static type contract; use structural equality.",
+          "requirement": 5
+        },
+        {
+          "file": "tally/parser.py",
+          "problem": "parse() relies on the facade raising sys.setrecursionlimit; called directly under the default limit, valid source with ~300 nested parentheses hits RecursionError and returns DEPTH_LIMIT at 1:1 instead of parsing (MAX_NESTING is 1000). For over-limit nesting it also reports DEPTH_LIMIT at 1:1 instead of at the offending token.",
+          "requirement": 1
+        }
+      ],
+      "duration_s": 1309.093,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [],
+      "index": 2,
+      "kind": "review",
+      "message_id": "m_fa6f6eb0523f7744a616",
+      "reply_id": "m_76555a6bdfd6bbdb31ef",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 1,
+      "spec_slice": "spec/s8_1.md",
+      "spec_slice_bytes": 14292,
+      "subtask_id": "s8_1",
+      "thread_id": "t_3542afcbbce3ecba834e",
+      "tokens": {
+        "cache_read": 5000192,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 280417,
+        "output": 10563,
+        "reasoning": 155547
+      },
+      "verdict": "changes"
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 136.458,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\ttally/__init__.py",
+        "A\ttally/ast.py",
+        "A\ttally/builtins.py",
+        "A\ttally/checker.py",
+        "A\ttally/diagnostics.py",
+        "A\ttally/evaluator.py",
+        "A\ttally/inputs.py",
+        "A\ttally/interpreter.py",
+        "A\ttally/lexer.py",
+        "A\ttally/modules.py",
+        "A\ttally/parser.py",
+        "A\ttally/types.py",
+        "A\ttally/values.py"
+      ],
+      "index": 3,
+      "kind": "fix",
+      "message_id": "m_c2f05921b2deadb90015",
+      "reply_id": "m_7160013c63a19231f0b4",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 1,
+      "spec_slice": "spec/s8_1.md",
+      "spec_slice_bytes": 14292,
+      "subtask_id": "s8_1",
+      "thread_id": "t_af37f35551c68e5d9f27",
+      "tokens": {
+        "cache_read": 1420416,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 20452,
+        "output": 4386,
+        "reasoning": 11549
+      },
+      "verdict": null
+    },
+    {
+      "applied": false,
+      "apply_error": null,
+      "approved": null,
+      "defects": [
+        {
+          "file": "tally/evaluator.py",
+          "problem": "Runtime annotated let/assignment type checks are skipped inside modules. eval_use re-parses module source at runtime, so the module AST lacks the Checker-populated binding/declared_type attributes, and Evaluator.exec_stmt only consults those attributes instead of node.type_ann. For example, a module exporting `fn f(a) { let x: Int = a\nx }` called with f(\"s\") returns \"s\" with no TYPE_MISMATCH, and List[T] annotations in module functions are likewise unenforced. Requirement 4/5 require every annotated let and assignment to run value_conforms at runtime, with errors reported in the module file.",
+          "requirement": 4
+        },
+        {
+          "file": "tally/checker.py",
+          "problem": "Assignments to immutable inputs/imports report an extra static TYPE_MISMATCH. _infer_stmt(A.Assign) checks the RHS against binding.declared_type for all bindings, including input/import bindings where declared_type is populated for static inference but not from a source annotation. For example, run('x = \"bad\"', inputs={'x': 1}) reports both IMMUTABLE at 1:1 and TYPE_MISMATCH at 1:5, while only IMMUTABLE should be reported; similarly assigning a mismatched value to an imported name produces an extra TYPE_MISMATCH. Requirement 4 restricts assignment type conformance checks to annotated variables.",
+          "requirement": 4
+        }
+      ],
+      "duration_s": 735.233,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [],
+      "index": 4,
+      "kind": "review",
+      "message_id": "m_d65d1d5c6a18a4b43a80",
+      "reply_id": "m_c56404c817911b00fdf5",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 2,
+      "spec_slice": "spec/s8_1.md",
+      "spec_slice_bytes": 14292,
+      "subtask_id": "s8_1",
+      "thread_id": "t_7f66d59f82f1c0b2c462",
+      "tokens": {
+        "cache_read": 5556992,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 287186,
+        "output": 8771,
+        "reasoning": 179539
+      },
+      "verdict": "changes"
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 68.398,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\ttally/__init__.py",
+        "A\ttally/ast.py",
+        "A\ttally/builtins.py",
+        "A\ttally/checker.py",
+        "A\ttally/diagnostics.py",
+        "A\ttally/evaluator.py",
+        "A\ttally/inputs.py",
+        "A\ttally/interpreter.py",
+        "A\ttally/lexer.py",
+        "A\ttally/modules.py",
+        "A\ttally/parser.py",
+        "A\ttally/types.py",
+        "A\ttally/values.py"
+      ],
+      "index": 5,
+      "kind": "fix",
+      "message_id": "m_2949760f20123df7c160",
+      "reply_id": "m_321a0dd442367714d26c",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 2,
+      "spec_slice": "spec/s8_1.md",
+      "spec_slice_bytes": 14292,
+      "subtask_id": "s8_1",
+      "thread_id": "t_af37f35551c68e5d9f27",
+      "tokens": {
+        "cache_read": 995584,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 8504,
+        "output": 2819,
+        "reasoning": 4484
+      },
+      "verdict": null
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": false,
+      "defects": [],
+      "duration_s": 917.852,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\ttally/builtins.py",
+        "M\ttally/checker.py",
+        "M\ttally/evaluator.py",
+        "M\ttally/inputs.py"
+      ],
+      "index": 6,
+      "kind": "subtask",
+      "message_id": "m_d77ba8481d26f3c4aabc",
+      "reply_id": "m_4de1c717da2bab87a5fd",
+      "reply_kind": "result",
+      "requirements": [
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        15
+      ],
+      "review_rounds": 2,
+      "round": null,
+      "spec_slice": "spec/s8_2.md",
+      "spec_slice_bytes": 13398,
+      "subtask_id": "s8_2",
+      "thread_id": "t_125a21ca329763cdb0d5",
+      "tokens": {
+        "cache_read": 2734720,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 162525,
+        "output": 9445,
+        "reasoning": 78830
+      },
+      "verdict": null
+    },
+    {
+      "applied": false,
+      "apply_error": null,
+      "approved": null,
+      "defects": [
+        {
+          "file": "tally/inputs.py",
+          "problem": "Finite decimals with |exponent| > 10000 are rejected with INPUT ('decimal input too large'), but Requirement 15 accepts finite decimal.Decimal inputs with scale preserved; no exponent limit is specified (the 10000 limit applies to strings and lists).",
+          "requirement": 15
+        },
+        {
+          "file": "tally/inputs.py",
+          "problem": "For non-string input keys the message uses repr(key), which for arbitrary objects includes a memory address, violating global rule G2's determinism requirement that nothing depend on memory addresses (and making diagnostics differ across calls).",
+          "requirement": 15
+        },
+        {
+          "file": "tally/checker.py",
+          "problem": "Bindings created by let statements with initializer/type errors are marked suppress_warning, so UNUSED_VAR is omitted (e.g. check('let x = nope') reports only UNDEFINED and check('let x: Int = true') reports only TYPE_MISMATCH). Requirement 13 requires warnings for every successfully parsed file and exempts only underscore-prefixed names, exported declarations, and non-let bindings.",
+          "requirement": 13
+        }
+      ],
+      "duration_s": 1264.855,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [],
+      "index": 7,
+      "kind": "review",
+      "message_id": "m_a61b19e058b1b31d5940",
+      "reply_id": "m_a07a7ebd2d9325386f12",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 1,
+      "spec_slice": "spec/s8_2.md",
+      "spec_slice_bytes": 13398,
+      "subtask_id": "s8_2",
+      "thread_id": "t_2e084ad24a9f3ec25327",
+      "tokens": {
+        "cache_read": 1437440,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 181901,
+        "output": 5680,
+        "reasoning": 94947
+      },
+      "verdict": "changes"
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 44.401,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\ttally/builtins.py",
+        "M\ttally/checker.py",
+        "M\ttally/evaluator.py",
+        "M\ttally/inputs.py"
+      ],
+      "index": 8,
+      "kind": "fix",
+      "message_id": "m_5c8138a8caf2501f1172",
+      "reply_id": "m_a73ce6077ca1c731ef4d",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 1,
+      "spec_slice": "spec/s8_2.md",
+      "spec_slice_bytes": 13398,
+      "subtask_id": "s8_2",
+      "thread_id": "t_125a21ca329763cdb0d5",
+      "tokens": {
+        "cache_read": 820736,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 1798,
+        "output": 1970,
+        "reasoning": 2130
+      },
+      "verdict": null
+    },
+    {
+      "applied": false,
+      "apply_error": null,
+      "approved": null,
+      "defects": [
+        {
+          "file": "tally/inputs.py",
+          "problem": "Finite Decimal inputs with more than 10000 coefficient digits are rejected with INPUT ('decimal input too large'). Requirement 15 accepts any finite decimal.Decimal while preserving scale; the 10000 size limit applies only to strings and lists, so valid finite decimal inputs must not be rejected by a digit-count cap.",
+          "requirement": 15
+        },
+        {
+          "file": "tally/parser.py",
+          "problem": "UNREACHABLE warnings for exported statements ('export let ...' / 'export fn ...') are reported at the 'let'/'fn' token column instead of the statement's first token 'export'. The parser creates Let/FnDecl with line/col from the let/fn keyword after consuming 'export'; Requirement 13 requires the warning at the unreachable statement's first token.",
+          "requirement": 13
+        }
+      ],
+      "duration_s": 908.02,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [],
+      "index": 9,
+      "kind": "review",
+      "message_id": "m_e4fda79e702856f8f355",
+      "reply_id": "m_e4d6d388dc5e70156689",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 2,
+      "spec_slice": "spec/s8_2.md",
+      "spec_slice_bytes": 13398,
+      "subtask_id": "s8_2",
+      "thread_id": "t_bf5405956ca7b8ff82df",
+      "tokens": {
+        "cache_read": 1888128,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 166242,
+        "output": 8258,
+        "reasoning": 73544
+      },
+      "verdict": "changes"
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 20.27,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\ttally/builtins.py",
+        "M\ttally/checker.py",
+        "M\ttally/evaluator.py",
+        "M\ttally/inputs.py",
+        "M\ttally/parser.py"
+      ],
+      "index": 10,
+      "kind": "fix",
+      "message_id": "m_dbd54b39021a72c71878",
+      "reply_id": "m_299804ece811332f493b",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 2,
+      "spec_slice": "spec/s8_2.md",
+      "spec_slice_bytes": 13398,
+      "subtask_id": "s8_2",
+      "thread_id": "t_125a21ca329763cdb0d5",
+      "tokens": {
+        "cache_read": 672256,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 889,
+        "output": 1470,
+        "reasoning": 641
+      },
+      "verdict": null
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 315.243,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\ttally/checker.py",
+        "M\ttally/inputs.py"
+      ],
+      "index": 11,
+      "kind": "integration",
+      "message_id": "m_6a0ea1756068d576f1c4",
+      "reply_id": "m_7f335ef7c21380c149b1",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_8371882a54b048f1baa1",
+      "tokens": {
+        "cache_read": 770048,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 72829,
+        "output": 4266,
+        "reasoning": 15268
+      },
+      "verdict": null
+    }
+  ],
+  "timeout": false
+}

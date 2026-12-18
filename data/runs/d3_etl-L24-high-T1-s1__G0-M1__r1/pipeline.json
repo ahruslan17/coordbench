@@ -1,0 +1,79 @@
+{
+  "condition": "G0-M1",
+  "context": "F",
+  "level": "G0",
+  "n_fixes": 0,
+  "n_reviews": 0,
+  "plan_duplicate_of": null,
+  "plan_level": null,
+  "plan_sha256": null,
+  "review_mode": "M1",
+  "steps": [
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 1339.469,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\tfreightflow/__init__.py",
+        "A\tfreightflow/core.py"
+      ],
+      "index": 1,
+      "kind": "subtask",
+      "message_id": "m_cc7aaa89e2745b4d354d",
+      "reply_id": "m_eea62f202c27927c13ff",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_b70ab8f315a3b9a30465",
+      "tokens": {
+        "cache_read": 2311680,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 37542,
+        "output": 43518,
+        "reasoning": 75001
+      },
+      "verdict": null
+    },
+    {
+      "applied": false,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 26.065,
+      "empty_patch": true,
+      "executor_timeout": 1800.0,
+      "files_changed": [],
+      "index": 2,
+      "kind": "integration",
+      "message_id": "m_0d6ec402c8edce5a046d",
+      "reply_id": "m_0ea21d0a163e2cfe0a56",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_9218a0cba1cbe4829853",
+      "tokens": {
+        "cache_read": 4096,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 31074,
+        "output": 259,
+        "reasoning": 148
+      },
+      "verdict": null
+    }
+  ],
+  "timeout": false
+}

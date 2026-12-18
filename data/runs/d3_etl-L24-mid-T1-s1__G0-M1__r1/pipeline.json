@@ -1,0 +1,79 @@
+{
+  "condition": "G0-M1",
+  "context": "F",
+  "level": "G0",
+  "n_fixes": 0,
+  "n_reviews": 0,
+  "plan_duplicate_of": null,
+  "plan_level": null,
+  "plan_sha256": null,
+  "review_mode": "M1",
+  "steps": [
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 1323.369,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\tsensorium/__init__.py",
+        "A\tsensorium/engine.py"
+      ],
+      "index": 1,
+      "kind": "subtask",
+      "message_id": "m_5947bc13550559535d44",
+      "reply_id": "m_1f7e234cb88c94a11f52",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_2c416b8d588e96e24d97",
+      "tokens": {
+        "cache_read": 1458304,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 148366,
+        "output": 38124,
+        "reasoning": 64122
+      },
+      "verdict": null
+    },
+    {
+      "applied": false,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 18.041,
+      "empty_patch": true,
+      "executor_timeout": 1800.0,
+      "files_changed": [],
+      "index": 2,
+      "kind": "integration",
+      "message_id": "m_a0ca2ce55d81d0dd7aff",
+      "reply_id": "m_79bc3c0a5ad46b7ad61f",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_2bbe7eb1869e79d1e073",
+      "tokens": {
+        "cache_read": 34432,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 14634,
+        "output": 296,
+        "reasoning": 61
+      },
+      "verdict": null
+    }
+  ],
+  "timeout": false
+}

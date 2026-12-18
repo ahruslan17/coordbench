@@ -1,0 +1,22 @@
+{
+  "s01_s02": {"between": ["s01_core_strings", "s02_decimals"], "files": ["contracts/s01_s02.md", "contracts/test_s01_s02.py"], "crosscutting": ["G1", "G2", "G3"]},
+  "s01_s03": {"between": ["s01_core_strings", "s03_logical"], "files": ["contracts/s01_s03.md", "contracts/test_s01_s03.py"], "crosscutting": ["G1", "G3"]},
+  "s01_s04": {"between": ["s01_core_strings", "s04_lists"], "files": ["contracts/s01_s04.md", "contracts/test_s01_s04.py"], "crosscutting": ["G1", "G2", "G3"]},
+  "s01_s05": {"between": ["s01_core_strings", "s05_immutability"], "files": ["contracts/s01_s05.md", "contracts/test_s01_s05.py"], "crosscutting": ["G1", "G2"]},
+  "s02_s06": {"between": ["s02_decimals", "s06_static_types"], "files": ["contracts/s02_s06.md", "contracts/test_s02_s06.py"], "crosscutting": ["G1"]},
+  "s03_s06": {"between": ["s03_logical", "s06_static_types"], "files": ["contracts/s03_s06.md", "contracts/test_s03_s06.py"], "crosscutting": ["G1"]},
+  "s04_s06": {"between": ["s04_lists", "s06_static_types"], "files": ["contracts/s04_s06.md", "contracts/test_s04_s06.py"], "crosscutting": ["G1"]},
+  "s05_s06": {"between": ["s05_immutability", "s06_static_types"], "files": ["contracts/s05_s06.md", "contracts/test_s05_s06.py"], "crosscutting": ["G1", "G2"]},
+  "s06_s07": {"between": ["s06_static_types", "s07_generic_types"], "files": ["contracts/s06_s07.md", "contracts/test_s06_s07.py"], "crosscutting": ["G1", "G2"]},
+  "s06_s08": {"between": ["s06_static_types", "s08_functions"], "files": ["contracts/s06_s08.md", "contracts/test_s06_s08.py"], "crosscutting": ["G1", "G3"]},
+  "s08_s09": {"between": ["s08_functions", "s09_closures"], "files": ["contracts/s08_s09.md", "contracts/test_s08_s09.py"], "crosscutting": ["G1", "G2"]},
+  "s08_s10": {"between": ["s08_functions", "s10_lambdas"], "files": ["contracts/s08_s10.md", "contracts/test_s08_s10.py"], "crosscutting": ["G1", "G3"]},
+  "s04_s11": {"between": ["s04_lists", "s11_string_functions"], "files": ["contracts/s04_s11.md", "contracts/test_s04_s11.py"], "crosscutting": ["G1", "G3"]},
+  "s08_s12": {"between": ["s08_functions", "s12_imports"], "files": ["contracts/s08_s12.md", "contracts/test_s08_s12.py"], "crosscutting": ["G1", "G2", "G3"]},
+  "s12_s13": {"between": ["s12_imports", "s13_visibility"], "files": ["contracts/s12_s13.md", "contracts/test_s12_s13.py"], "crosscutting": ["G1", "G2"]},
+  "s01_s14": {"between": ["s01_core_strings", "s14_error_recovery"], "files": ["contracts/s01_s14.md", "contracts/test_s01_s14.py"], "crosscutting": ["G1", "G2"]},
+  "s10_s15": {"between": ["s10_lambdas", "s15_tracing"], "files": ["contracts/s10_s15.md", "contracts/test_s10_s15.py"], "crosscutting": ["G2", "G3"]},
+  "s02_s16": {"between": ["s02_decimals", "s16_inputs"], "files": ["contracts/s02_s16.md", "contracts/test_s02_s16.py"], "crosscutting": ["G1"]},
+  "s04_s16": {"between": ["s04_lists", "s16_inputs"], "files": ["contracts/s04_s16.md", "contracts/test_s04_s16.py"], "crosscutting": ["G1", "G3"]},
+  "s05_s16": {"between": ["s05_immutability", "s16_inputs"], "files": ["contracts/s05_s16.md", "contracts/test_s05_s16.py"], "crosscutting": ["G1", "G2"]}
+}

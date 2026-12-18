@@ -1,0 +1,28 @@
+{
+  "coupling": {},
+  "fallback": false,
+  "groups": {
+    "all_1": [
+      "s01_core_strings",
+      "s02_decimals",
+      "s03_logical",
+      "s04_lists",
+      "s05_immutability",
+      "s06_static_types",
+      "s07_generic_types",
+      "s08_functions",
+      "s09_closures",
+      "s10_lambdas",
+      "s11_string_functions",
+      "s12_imports",
+      "s13_visibility",
+      "s14_error_recovery",
+      "s15_tracing",
+      "s16_inputs"
+    ]
+  },
+  "k": 1,
+  "level": "all",
+  "s": 16,
+  "source_sha256": "944ad1bc838ad390ff06f3191f658c4b2341e4cb099c21473b513d26f6419c75"
+}

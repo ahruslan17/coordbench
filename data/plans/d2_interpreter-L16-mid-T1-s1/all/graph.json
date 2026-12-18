@@ -1,0 +1,362 @@
+{
+  "edges": [
+    {
+      "from": "facade",
+      "kind": "depends",
+      "to": "parser"
+    },
+    {
+      "from": "facade",
+      "kind": "depends",
+      "to": "checker"
+    },
+    {
+      "from": "facade",
+      "kind": "depends",
+      "to": "evaluator"
+    },
+    {
+      "from": "facade",
+      "kind": "depends",
+      "to": "inputs"
+    },
+    {
+      "from": "facade",
+      "kind": "depends",
+      "to": "diagnostics"
+    },
+    {
+      "from": "parser",
+      "kind": "depends",
+      "to": "lexer"
+    },
+    {
+      "from": "parser",
+      "kind": "depends",
+      "to": "ast"
+    },
+    {
+      "from": "checker",
+      "kind": "depends",
+      "to": "ast"
+    },
+    {
+      "from": "checker",
+      "kind": "depends",
+      "to": "types"
+    },
+    {
+      "from": "checker",
+      "kind": "depends",
+      "to": "builtins"
+    },
+    {
+      "from": "checker",
+      "kind": "depends",
+      "to": "modules"
+    },
+    {
+      "from": "modules",
+      "kind": "depends",
+      "to": "parser"
+    },
+    {
+      "from": "evaluator",
+      "kind": "depends",
+      "to": "values"
+    },
+    {
+      "from": "evaluator",
+      "kind": "depends",
+      "to": "builtins"
+    },
+    {
+      "from": "evaluator",
+      "kind": "depends",
+      "to": "modules"
+    },
+    {
+      "from": "evaluator",
+      "kind": "depends",
+      "to": "types"
+    },
+    {
+      "from": "builtins",
+      "kind": "depends",
+      "to": "values"
+    },
+    {
+      "from": "inputs",
+      "kind": "depends",
+      "to": "values"
+    },
+    {
+      "from": "lexer",
+      "kind": "provides",
+      "to": "if_token_stream"
+    },
+    {
+      "from": "if_token_stream",
+      "kind": "dataflow",
+      "to": "parser"
+    },
+    {
+      "from": "parser",
+      "kind": "provides",
+      "to": "if_ast"
+    },
+    {
+      "from": "if_ast",
+      "kind": "dataflow",
+      "to": "checker"
+    },
+    {
+      "from": "if_ast",
+      "kind": "dataflow",
+      "to": "evaluator"
+    },
+    {
+      "from": "checker",
+      "kind": "provides",
+      "to": "if_scopes"
+    },
+    {
+      "from": "evaluator",
+      "kind": "provides",
+      "to": "if_call_protocol"
+    },
+    {
+      "from": "if_call_protocol",
+      "kind": "dataflow",
+      "to": "builtins"
+    },
+    {
+      "from": "values",
+      "kind": "provides",
+      "to": "if_printed_form"
+    },
+    {
+      "from": "if_printed_form",
+      "kind": "dataflow",
+      "to": "evaluator"
+    },
+    {
+      "from": "df_static",
+      "kind": "dataflow",
+      "to": "facade"
+    },
+    {
+      "from": "df_runtime",
+      "kind": "dataflow",
+      "to": "facade"
+    },
+    {
+      "from": "G1",
+      "kind": "enforces",
+      "to": "facade"
+    },
+    {
+      "from": "G1",
+      "kind": "enforces",
+      "to": "lexer"
+    },
+    {
+      "from": "G1",
+      "kind": "enforces",
+      "to": "parser"
+    },
+    {
+      "from": "G1",
+      "kind": "enforces",
+      "to": "checker"
+    },
+    {
+      "from": "G1",
+      "kind": "enforces",
+      "to": "evaluator"
+    },
+    {
+      "from": "G1",
+      "kind": "enforces",
+      "to": "inputs"
+    },
+    {
+      "from": "G2",
+      "kind": "enforces",
+      "to": "diagnostics"
+    },
+    {
+      "from": "G2",
+      "kind": "enforces",
+      "to": "facade"
+    },
+    {
+      "from": "G2",
+      "kind": "enforces",
+      "to": "modules"
+    },
+    {
+      "from": "G2",
+      "kind": "enforces",
+      "to": "values"
+    },
+    {
+      "from": "G3",
+      "kind": "enforces",
+      "to": "evaluator"
+    },
+    {
+      "from": "G3",
+      "kind": "enforces",
+      "to": "parser"
+    },
+    {
+      "from": "G3",
+      "kind": "enforces",
+      "to": "builtins"
+    },
+    {
+      "from": "G3",
+      "kind": "enforces",
+      "to": "facade"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "facade",
+      "interface": "cellar/__init__.py + cellar/interpreter.py: Interpreter(files=None).check(source, filename='main') -> list[Diagnostic]; Interpreter.run(source, inputs=None, filename='main', trace=False) -> RunResult; _guarded(fn) big-stack worker thread + exception safety net",
+      "kind": "module"
+    },
+    {
+      "id": "diagnostics",
+      "interface": "cellar/diagnostics.py: Diagnostic(code, message, file, line, col, severity='error'); RunResult(value, output, diagnostics, trace); CODES; CellarError(code, message, line, col, file=None); sort_diagnostics(diags)",
+      "kind": "module"
+    },
+    {
+      "id": "lexer",
+      "interface": "cellar/lexer.py: Token(kind, value, line, col); tokenize(source) -> list[Token]; kinds INT DEC STR IDENT KW OP NEWLINE ERROR EOF",
+      "kind": "module"
+    },
+    {
+      "id": "ast",
+      "interface": "cellar/ast.py: dataclass nodes with line/col: Program, Let, Assign, ExprStmt, IntLit, DecLit, StrLit, BoolLit, Name, Unary, Binary, Logical, Call, Index, Slice, ListLit, If, Block, TypeAnn, FunDecl, Param, Return, Lambda, Import",
+      "kind": "module"
+    },
+    {
+      "id": "parser",
+      "interface": "cellar/parser.py: parse(source, filename='main') -> (Program, list[Diagnostic]); self.error(token, msg) single error path; MAX_NESTING=1000 -> static DEPTH_LIMIT",
+      "kind": "module"
+    },
+    {
+      "id": "checker",
+      "interface": "cellar/checker.py: check_program(program, *, filename, files=None, predeclared=None) -> list[Diagnostic]; Symbol(kind, mutable, type, line, col); Checker.declare(name, symbol, line, col); infer(expr)",
+      "kind": "module"
+    },
+    {
+      "id": "types",
+      "interface": "cellar/types.py: 'Int'|'Bool'|'Str'|'Dec'|'Fn'|ListT(elem)|RecT(elem)|None; type_from_ann(ann); is_assignable(declared, actual); type_of_value(v)",
+      "kind": "module"
+    },
+    {
+      "id": "values",
+      "interface": "cellar/values.py: NOVALUE; type_name(v); show(v, nested=False); to_python(v); values_equal(a, b); Function(name, params, body, env, is_lambda)",
+      "kind": "module"
+    },
+    {
+      "id": "builtins",
+      "interface": "cellar/builtins.py: BUILTINS; Builtin(name, min_args, max_args, impl, ret_type); register(...); CallContext.error/call/output/check_size; print len push map filter reduce upper lower trim split join replace",
+      "kind": "module"
+    },
+    {
+      "id": "evaluator",
+      "interface": "cellar/evaluator.py: Cell(value, mutable); Env(parent).declare/lookup; Evaluator(*, files, output, trace).run_program(program, env); call_function(fn, pos, named, line, col); call_value(fn, args, line, col); steps/depth/check_size; modules cache",
+      "kind": "module"
+    },
+    {
+      "id": "modules",
+      "interface": "cellar/modules.py: ModuleSet(files).parse(name); check_module(name, stack) -> ModuleInfo(exports, diagnostics)",
+      "kind": "module"
+    },
+    {
+      "id": "inputs",
+      "interface": "cellar/inputs.py: convert_inputs(inputs) -> (dict[str, value], list[Diagnostic INPUT @ <inputs>:1:1])",
+      "kind": "module"
+    },
+    {
+      "id": "if_token_stream",
+      "interface": "list[Token] with ERROR tokens instead of exceptions; NEWLINE suppressed inside ( ) [ ]",
+      "kind": "interface"
+    },
+    {
+      "id": "if_ast",
+      "interface": "Program AST with positions of first token, operator, '(' and '['",
+      "kind": "interface"
+    },
+    {
+      "id": "if_scopes",
+      "interface": "Scope stack: prelude -> top-level (predeclared inputs, imports) -> blocks/params; Symbol.mutable; Symbol.type",
+      "kind": "interface"
+    },
+    {
+      "id": "if_call_protocol",
+      "interface": "call_function: eval explicit args L->R, bind, ARITY at '(', defaults L->R, depth<=100, ReturnSignal, trace hook",
+      "kind": "interface"
+    },
+    {
+      "id": "if_printed_form",
+      "interface": "show(v, nested): Int decimal, Bool true/false, Str raw/quoted, Dec with scale, List [..], <fn name>/<fn>",
+      "kind": "interface"
+    },
+    {
+      "id": "df_static",
+      "interface": "source -> tokenize -> parse -> check_program -> sorted static diagnostics",
+      "kind": "dataflow"
+    },
+    {
+      "id": "df_runtime",
+      "interface": "inputs -> convert_inputs -> Env -> Evaluator.run_program -> to_python value, output, trace, runtime diagnostic",
+      "kind": "dataflow"
+    },
+    {
+      "id": "G1",
+      "interface": "Diagnostics are total: every problem -> Diagnostic with a code from CODES and exact line:col; check/run never raise; no Python exception text",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "G2",
+      "interface": "Determinism: equal calls -> equal results; diagnostics sorted (line, col, errors before warnings); insertion order; no hashing/time/id",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "G3",
+      "interface": "Resource limits: 10000 steps, 100 nested calls, 100000 elements/code points -> STEP_LIMIT/DEPTH_LIMIT/SIZE_LIMIT; no hang, no RecursionError",
+      "kind": "crosscutting"
+    }
+  ],
+  "subtask_nodes": {
+    "all_1": [
+      "G1",
+      "G2",
+      "G3",
+      "ast",
+      "builtins",
+      "checker",
+      "df_runtime",
+      "df_static",
+      "diagnostics",
+      "evaluator",
+      "facade",
+      "if_ast",
+      "if_call_protocol",
+      "if_printed_form",
+      "if_scopes",
+      "if_token_stream",
+      "inputs",
+      "lexer",
+      "modules",
+      "parser",
+      "types",
+      "values"
+    ]
+  }
+}

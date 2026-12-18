@@ -1,0 +1,61 @@
+{
+  "bwrap_version": "bubblewrap 0.12.0",
+  "claude_code_version": "2.1.325",
+  "condition": "G3-M2-T",
+  "context": "T",
+  "duration_s": 7322.55,
+  "egress": {
+    "deepseek": {
+      "path": "/home/ruslan/personal/article/coordbench/sandbox/deepseek/egress.txt",
+      "sha256": "70bfeb582e99c8b95204a6cfaf193ae6d6055cc960b0acf6b5703278a84d92ea"
+    },
+    "opus": {
+      "path": "/home/ruslan/personal/article/coordbench/sandbox/opus/egress.txt",
+      "sha256": "21693aadb8238058546d12c16812ad186d6a84bc307057f0bf628a1410dcf6bf"
+    }
+  },
+  "ended_at": "2026-12-17T21:18:34Z",
+  "executor_timeout_s": 1800.0,
+  "exit_codes": {
+    "opus": null
+  },
+  "image": {
+    "id": "sha256:b61b41422c57bff9848ada436ffc22b0d0daa4c57af269453d30b690ce0a4ea6",
+    "tag": "coordbench-deepseek:31006e445379",
+    "versions_txt_sha256": "a20957efccd3a628809a9e93e2c26f6add824df0dfc364d8be5eb3a4eaf34acd"
+  },
+  "mode": "pipeline",
+  "n_applied": 7,
+  "n_steps": 15,
+  "plan_duplicate_of": null,
+  "plan_fallback": true,
+  "plan_k": 6,
+  "plan_level": "s4",
+  "plan_s": 4,
+  "plan_sha256": "e5b2bcafefae79affb10a3b6212ea4a486b4765931e21581aa45f394f0413aa1",
+  "rep": 1,
+  "review_mode": "M2",
+  "run_id": "d3_etl-L24-mid-T1-s1__G3-M2-T__r1",
+  "secret_scan": {
+    "key_leak": false,
+    "status": "not_scanned",
+    "token": {
+      "scanned": false
+    }
+  },
+  "started_at": "2026-12-17T19:16:31Z",
+  "state": {
+    "container_id": null,
+    "final": "stopped",
+    "key_leak": false,
+    "timeout": false
+  },
+  "task_id": "d3_etl-L24-mid-T1-s1",
+  "task_meta_sha256": "101629c849c258a4c49e84fcc4b155d69aba3e24ca3bca2283a0716817e2015a",
+  "timeout": false,
+  "timeout_s": 21600.0,
+  "timeouts": {
+    "opus": false,
+    "run": false
+  }
+}

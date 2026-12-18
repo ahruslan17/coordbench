@@ -1,0 +1,309 @@
+{
+  "branch_return__invoices": {
+    "between": [
+      "s2_5",
+      "s2_6"
+    ],
+    "crosscutting": [
+      "G1",
+      "G2"
+    ],
+    "files": [
+      "contracts/branch_return__invoices.md",
+      "contracts/test_branch_return__invoices.py"
+    ],
+    "internal": false
+  },
+  "branch_return__waitlist": {
+    "between": [
+      "s2_5",
+      "s2_7"
+    ],
+    "crosscutting": [
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "files": [
+      "contracts/branch_return__waitlist.md",
+      "contracts/test_branch_return__waitlist.py"
+    ],
+    "internal": false
+  },
+  "branches__branch_return": {
+    "between": [
+      "s2_5",
+      "s2_5"
+    ],
+    "crosscutting": [
+      "G1",
+      "G3"
+    ],
+    "files": [
+      "contracts/branches__branch_return.md",
+      "contracts/test_branches__branch_return.py"
+    ],
+    "internal": true
+  },
+  "buffer__waitlist": {
+    "between": [
+      "s2_3",
+      "s2_7"
+    ],
+    "crosscutting": [
+      "G1",
+      "G3"
+    ],
+    "files": [
+      "contracts/buffer__waitlist.md",
+      "contracts/test_buffer__waitlist.py"
+    ],
+    "internal": false
+  },
+  "cancel_refunds__tiers": {
+    "between": [
+      "s2_4",
+      "s2_4"
+    ],
+    "crosscutting": [
+      "G2",
+      "G3"
+    ],
+    "files": [
+      "contracts/cancel_refunds__tiers.md",
+      "contracts/test_cancel_refunds__tiers.py"
+    ],
+    "internal": true
+  },
+  "core__branches": {
+    "between": [
+      "s2_1",
+      "s2_5"
+    ],
+    "crosscutting": [
+      "G1",
+      "G3"
+    ],
+    "files": [
+      "contracts/core__branches.md",
+      "contracts/test_core__branches.py"
+    ],
+    "internal": false
+  },
+  "core__buffer": {
+    "between": [
+      "s2_1",
+      "s2_3"
+    ],
+    "crosscutting": [
+      "G1",
+      "G3"
+    ],
+    "files": [
+      "contracts/core__buffer.md",
+      "contracts/test_core__buffer.py"
+    ],
+    "internal": false
+  },
+  "core__cancel_refunds": {
+    "between": [
+      "s2_1",
+      "s2_4"
+    ],
+    "crosscutting": [
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "files": [
+      "contracts/core__cancel_refunds.md",
+      "contracts/test_core__cancel_refunds.py"
+    ],
+    "internal": false
+  },
+  "core__deposits": {
+    "between": [
+      "s2_1",
+      "s2_1"
+    ],
+    "crosscutting": [
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "files": [
+      "contracts/core__deposits.md",
+      "contracts/test_core__deposits.py"
+    ],
+    "internal": true
+  },
+  "core__late_fees": {
+    "between": [
+      "s2_1",
+      "s2_2"
+    ],
+    "crosscutting": [
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "files": [
+      "contracts/core__late_fees.md",
+      "contracts/test_core__late_fees.py"
+    ],
+    "internal": false
+  },
+  "core__limits": {
+    "between": [
+      "s2_1",
+      "s2_3"
+    ],
+    "crosscutting": [
+      "G1",
+      "G3"
+    ],
+    "files": [
+      "contracts/core__limits.md",
+      "contracts/test_core__limits.py"
+    ],
+    "internal": false
+  },
+  "core__utilization": {
+    "between": [
+      "s2_1",
+      "s2_8"
+    ],
+    "crosscutting": [
+      "G1"
+    ],
+    "files": [
+      "contracts/core__utilization.md",
+      "contracts/test_core__utilization.py"
+    ],
+    "internal": false
+  },
+  "debt_limit__waitlist": {
+    "between": [
+      "s2_2",
+      "s2_7"
+    ],
+    "crosscutting": [
+      "G1",
+      "G3"
+    ],
+    "files": [
+      "contracts/debt_limit__waitlist.md",
+      "contracts/test_debt_limit__waitlist.py"
+    ],
+    "internal": false
+  },
+  "late_fees__branch_return": {
+    "between": [
+      "s2_2",
+      "s2_5"
+    ],
+    "crosscutting": [
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "files": [
+      "contracts/late_fees__branch_return.md",
+      "contracts/test_late_fees__branch_return.py"
+    ],
+    "internal": false
+  },
+  "late_fees__debt_limit": {
+    "between": [
+      "s2_2",
+      "s2_2"
+    ],
+    "crosscutting": [
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "files": [
+      "contracts/late_fees__debt_limit.md",
+      "contracts/test_late_fees__debt_limit.py"
+    ],
+    "internal": true
+  },
+  "limits__tiers": {
+    "between": [
+      "s2_3",
+      "s2_4"
+    ],
+    "crosscutting": [
+      "G3"
+    ],
+    "files": [
+      "contracts/limits__tiers.md",
+      "contracts/test_limits__tiers.py"
+    ],
+    "internal": false
+  },
+  "tiers__reschedule": {
+    "between": [
+      "s2_4",
+      "s2_6"
+    ],
+    "crosscutting": [
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "files": [
+      "contracts/tiers__reschedule.md",
+      "contracts/test_tiers__reschedule.py"
+    ],
+    "internal": false
+  },
+  "tiers__top_members": {
+    "between": [
+      "s2_4",
+      "s2_8"
+    ],
+    "crosscutting": [
+      "G1",
+      "G2"
+    ],
+    "files": [
+      "contracts/tiers__top_members.md",
+      "contracts/test_tiers__top_members.py"
+    ],
+    "internal": false
+  },
+  "tiers__waitlist": {
+    "between": [
+      "s2_4",
+      "s2_7"
+    ],
+    "crosscutting": [
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "files": [
+      "contracts/tiers__waitlist.md",
+      "contracts/test_tiers__waitlist.py"
+    ],
+    "internal": false
+  },
+  "waitlist__maintenance": {
+    "between": [
+      "s2_7",
+      "s2_7"
+    ],
+    "crosscutting": [
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "files": [
+      "contracts/waitlist__maintenance.md",
+      "contracts/test_waitlist__maintenance.py"
+    ],
+    "internal": true
+  }
+}

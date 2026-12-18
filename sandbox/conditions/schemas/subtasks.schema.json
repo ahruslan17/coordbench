@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "subtasks.json",
+  "description": "Ordered subtask list of a track Б plan. Requirement identifiers are the spec's ### Requirement N: numbers and may be written as int, \"N\", \"Requirement N\" or \"RN\"; plan_tools.validate normalises them to int.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "required": ["id", "title", "text", "requirements", "depends_on"],
+    "properties": {
+      "id": {"type": "string", "minLength": 1},
+      "title": {"type": "string"},
+      "text": {"type": "string", "minLength": 1},
+      "requirements": {
+        "type": "array",
+        "minItems": 1,
+        "items": {"type": ["integer", "string"]}
+      },
+      "depends_on": {
+        "type": "array",
+        "items": {"type": "string"}
+      }
+    },
+    "additionalProperties": true
+  }
+}

@@ -1,0 +1,829 @@
+{
+  "edges": [
+    {
+      "from": "pkg.init",
+      "kind": "imports",
+      "to": "mod.interpreter"
+    },
+    {
+      "from": "pkg.init",
+      "kind": "imports",
+      "to": "mod.diagnostics"
+    },
+    {
+      "from": "mod.lexer",
+      "kind": "imports",
+      "to": "mod.diagnostics"
+    },
+    {
+      "from": "mod.parser",
+      "kind": "imports",
+      "to": "mod.lexer"
+    },
+    {
+      "from": "mod.parser",
+      "kind": "imports",
+      "to": "mod.ast"
+    },
+    {
+      "from": "mod.parser",
+      "kind": "imports",
+      "to": "mod.types"
+    },
+    {
+      "from": "mod.checker",
+      "kind": "imports",
+      "to": "mod.ast"
+    },
+    {
+      "from": "mod.checker",
+      "kind": "imports",
+      "to": "mod.types"
+    },
+    {
+      "from": "mod.checker",
+      "kind": "imports",
+      "to": "mod.values"
+    },
+    {
+      "from": "mod.checker",
+      "kind": "imports",
+      "to": "mod.modules"
+    },
+    {
+      "from": "mod.evaluator",
+      "kind": "imports",
+      "to": "mod.ast"
+    },
+    {
+      "from": "mod.evaluator",
+      "kind": "imports",
+      "to": "mod.values"
+    },
+    {
+      "from": "mod.evaluator",
+      "kind": "imports",
+      "to": "mod.builtins"
+    },
+    {
+      "from": "mod.evaluator",
+      "kind": "imports",
+      "to": "mod.types"
+    },
+    {
+      "from": "mod.evaluator",
+      "kind": "imports",
+      "to": "mod.modules"
+    },
+    {
+      "from": "mod.builtins",
+      "kind": "imports",
+      "to": "mod.values"
+    },
+    {
+      "from": "mod.host",
+      "kind": "imports",
+      "to": "mod.types"
+    },
+    {
+      "from": "mod.host",
+      "kind": "imports",
+      "to": "mod.values"
+    },
+    {
+      "from": "mod.modules",
+      "kind": "imports",
+      "to": "mod.parser"
+    },
+    {
+      "from": "mod.formatter",
+      "kind": "imports",
+      "to": "mod.parser"
+    },
+    {
+      "from": "mod.formatter",
+      "kind": "imports",
+      "to": "mod.lexer"
+    },
+    {
+      "from": "mod.interpreter",
+      "kind": "imports",
+      "to": "mod.parser"
+    },
+    {
+      "from": "mod.interpreter",
+      "kind": "imports",
+      "to": "mod.checker"
+    },
+    {
+      "from": "mod.interpreter",
+      "kind": "imports",
+      "to": "mod.evaluator"
+    },
+    {
+      "from": "mod.interpreter",
+      "kind": "imports",
+      "to": "mod.formatter"
+    },
+    {
+      "from": "mod.interpreter",
+      "kind": "imports",
+      "to": "mod.host"
+    },
+    {
+      "from": "mod.lexer",
+      "kind": "dataflow",
+      "to": "mod.parser"
+    },
+    {
+      "from": "mod.parser",
+      "kind": "dataflow",
+      "to": "mod.checker"
+    },
+    {
+      "from": "mod.parser",
+      "kind": "dataflow",
+      "to": "mod.evaluator"
+    },
+    {
+      "from": "mod.parser",
+      "kind": "dataflow",
+      "to": "mod.formatter"
+    },
+    {
+      "from": "mod.checker",
+      "kind": "dataflow",
+      "to": "mod.interpreter"
+    },
+    {
+      "from": "mod.evaluator",
+      "kind": "dataflow",
+      "to": "mod.interpreter"
+    },
+    {
+      "from": "mod.interpreter",
+      "kind": "exposes",
+      "to": "api.check"
+    },
+    {
+      "from": "mod.interpreter",
+      "kind": "exposes",
+      "to": "api.run"
+    },
+    {
+      "from": "mod.interpreter",
+      "kind": "exposes",
+      "to": "api.format_source"
+    },
+    {
+      "from": "mod.interpreter",
+      "kind": "exposes",
+      "to": "api.register_host"
+    },
+    {
+      "from": "G1",
+      "kind": "constrains",
+      "to": "mod.values"
+    },
+    {
+      "from": "G1",
+      "kind": "constrains",
+      "to": "mod.checker"
+    },
+    {
+      "from": "G1",
+      "kind": "constrains",
+      "to": "mod.builtins"
+    },
+    {
+      "from": "G2",
+      "kind": "constrains",
+      "to": "mod.evaluator"
+    },
+    {
+      "from": "G2",
+      "kind": "constrains",
+      "to": "mod.builtins"
+    },
+    {
+      "from": "G3",
+      "kind": "constrains",
+      "to": "mod.evaluator"
+    },
+    {
+      "from": "G3",
+      "kind": "constrains",
+      "to": "mod.parser"
+    },
+    {
+      "from": "G3",
+      "kind": "constrains",
+      "to": "mod.interpreter"
+    },
+    {
+      "from": "G3",
+      "kind": "constrains",
+      "to": "mod.builtins"
+    },
+    {
+      "from": "C-POS",
+      "kind": "constrains",
+      "to": "mod.ast"
+    },
+    {
+      "from": "C-POS",
+      "kind": "constrains",
+      "to": "mod.diagnostics"
+    },
+    {
+      "from": "C-POS",
+      "kind": "constrains",
+      "to": "mod.checker"
+    },
+    {
+      "from": "C-POS",
+      "kind": "constrains",
+      "to": "mod.evaluator"
+    },
+    {
+      "from": "C-NOVALUE",
+      "kind": "constrains",
+      "to": "mod.evaluator"
+    },
+    {
+      "from": "C-STRICT",
+      "kind": "constrains",
+      "to": "mod.values"
+    },
+    {
+      "from": "C-STRICT",
+      "kind": "constrains",
+      "to": "mod.checker"
+    },
+    {
+      "from": "C-PRINT",
+      "kind": "constrains",
+      "to": "mod.values"
+    },
+    {
+      "from": "C-PIPELINE",
+      "kind": "constrains",
+      "to": "mod.interpreter"
+    },
+    {
+      "from": "feat.r01_strings",
+      "kind": "implemented_in",
+      "to": "mod.lexer"
+    },
+    {
+      "from": "feat.r02_decimals",
+      "kind": "implemented_in",
+      "to": "mod.values"
+    },
+    {
+      "from": "feat.r03_block_comments",
+      "kind": "implemented_in",
+      "to": "mod.lexer"
+    },
+    {
+      "from": "feat.r04_interpolation",
+      "kind": "implemented_in",
+      "to": "mod.lexer"
+    },
+    {
+      "from": "feat.r05_logic",
+      "kind": "implemented_in",
+      "to": "mod.parser"
+    },
+    {
+      "from": "feat.r06_lists",
+      "kind": "implemented_in",
+      "to": "mod.values"
+    },
+    {
+      "from": "feat.r07_records",
+      "kind": "implemented_in",
+      "to": "mod.values"
+    },
+    {
+      "from": "feat.r08_nil",
+      "kind": "implemented_in",
+      "to": "mod.evaluator"
+    },
+    {
+      "from": "feat.r09_static_types",
+      "kind": "implemented_in",
+      "to": "mod.types"
+    },
+    {
+      "from": "feat.r10_generics",
+      "kind": "implemented_in",
+      "to": "mod.types"
+    },
+    {
+      "from": "feat.r11_loops",
+      "kind": "implemented_in",
+      "to": "mod.evaluator"
+    },
+    {
+      "from": "feat.r12_switch",
+      "kind": "implemented_in",
+      "to": "mod.evaluator"
+    },
+    {
+      "from": "feat.r13_functions",
+      "kind": "implemented_in",
+      "to": "mod.evaluator"
+    },
+    {
+      "from": "feat.r14_closures",
+      "kind": "implemented_in",
+      "to": "mod.checker"
+    },
+    {
+      "from": "feat.r15_lambdas",
+      "kind": "implemented_in",
+      "to": "mod.builtins"
+    },
+    {
+      "from": "feat.r16_exceptions",
+      "kind": "implemented_in",
+      "to": "mod.evaluator"
+    },
+    {
+      "from": "feat.r17_immutability",
+      "kind": "implemented_in",
+      "to": "mod.checker"
+    },
+    {
+      "from": "feat.r18_string_fns",
+      "kind": "implemented_in",
+      "to": "mod.builtins"
+    },
+    {
+      "from": "feat.r19_math_fns",
+      "kind": "implemented_in",
+      "to": "mod.builtins"
+    },
+    {
+      "from": "feat.r20_dates",
+      "kind": "implemented_in",
+      "to": "mod.builtins"
+    },
+    {
+      "from": "feat.r21_fmt",
+      "kind": "implemented_in",
+      "to": "mod.builtins"
+    },
+    {
+      "from": "feat.r22_sort",
+      "kind": "implemented_in",
+      "to": "mod.builtins"
+    },
+    {
+      "from": "feat.r23_imports",
+      "kind": "implemented_in",
+      "to": "mod.modules"
+    },
+    {
+      "from": "feat.r24_visibility",
+      "kind": "implemented_in",
+      "to": "mod.modules"
+    },
+    {
+      "from": "feat.r25_formatter",
+      "kind": "implemented_in",
+      "to": "mod.formatter"
+    },
+    {
+      "from": "feat.r26_recovery",
+      "kind": "implemented_in",
+      "to": "mod.parser"
+    },
+    {
+      "from": "feat.r27_warnings",
+      "kind": "implemented_in",
+      "to": "mod.checker"
+    },
+    {
+      "from": "feat.r28_tracing",
+      "kind": "implemented_in",
+      "to": "mod.evaluator"
+    },
+    {
+      "from": "feat.r29_const_fold",
+      "kind": "implemented_in",
+      "to": "mod.checker"
+    },
+    {
+      "from": "feat.r30_host",
+      "kind": "implemented_in",
+      "to": "mod.host"
+    },
+    {
+      "from": "feat.r31_inputs",
+      "kind": "implemented_in",
+      "to": "mod.interpreter"
+    },
+    {
+      "from": "feat.r32_ensure",
+      "kind": "implemented_in",
+      "to": "mod.evaluator"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "pkg.init",
+      "interface": "knob/__init__.py: exports Interpreter, Diagnostic, RunResult",
+      "kind": "module"
+    },
+    {
+      "id": "mod.diagnostics",
+      "interface": "Diagnostic(code,message,file,line,col,severity); RunResult(value,output,diagnostics,trace); KnobError(code,line,col,message) .file .frames; LIMIT_CODES; sort_diagnostics(diags)",
+      "kind": "module"
+    },
+    {
+      "id": "mod.lexer",
+      "interface": "Token(kind,value,line,col,text); tokenize(source, comments=None) -> list[Token]; kinds INT DEC STR DATE IDENT KW OP NEWLINE EOF ERROR COMMENT; STR parts: str | Interp(tokens, dollar_pos)",
+      "kind": "module"
+    },
+    {
+      "id": "mod.ast",
+      "interface": "dataclass nodes with pos=(line,col) and at=(line,col): Program, Let, Assign, ExprStmt, Block, If, IntLit, DecLit, StrLit, BoolLit, NilLit, DateLit, Name, Unary, Binary, Call, Index, Slice, Field, ListLit, RecLit, While, For, Break, Continue, Switch, FunDecl, Return, Lambda, Throw, Try, Import, Ensure",
+      "kind": "module"
+    },
+    {
+      "id": "mod.parser",
+      "interface": "parse(source: str, filename: str) -> tuple[Program | None, list[Diagnostic]]; precedence or < and < ?? < comparison < + - < * / % < unary < postfix; nesting guard 1000 -> DEPTH_LIMIT; up to 3 SYNTAX with recovery",
+      "kind": "module"
+    },
+    {
+      "id": "mod.values",
+      "interface": "Int=int, Bool=bool, Str=str, Dec=Decimal, List=tuple, Rec=dict, Nil=None, Date=date, Fn=FnValue; NO_VALUE; INT_MIN/INT_MAX/MAX_SIZE; type_name, show(v,nested), to_python, from_python, check_int, check_size, int_div, int_mod, equal, compare",
+      "kind": "module"
+    },
+    {
+      "id": "mod.types",
+      "interface": "StaticType(name,args); UNKNOWN; parse_type; matches(declared, inferred); runtime_matches(declared, value)",
+      "kind": "module"
+    },
+    {
+      "id": "mod.checker",
+      "interface": "Checker(ctx, filename).check(program, predeclared: dict[str, Symbol]) -> list[Diagnostic]; Symbol(name, kind, mutable, pos, type, used, exported)",
+      "kind": "module"
+    },
+    {
+      "id": "mod.evaluator",
+      "interface": "Env(parent).declare/lookup/assign; Cell(value,mutable); Evaluator(ctx, output, trace, filename).run_program/eval/exec_block/call_value/tick; frames; Function(FnValue)",
+      "kind": "module"
+    },
+    {
+      "id": "mod.builtins",
+      "interface": "Builtin(FnValue)(name, fn(ev,args,call_node), min_args, max_args); @builtin(name,min,max); BUILTINS dict",
+      "kind": "module"
+    },
+    {
+      "id": "mod.modules",
+      "interface": "module loader: load/check module once per check/run, import chain, IMPORT / IMPORT_CYCLE, export filtering, runtime module cache",
+      "kind": "module"
+    },
+    {
+      "id": "mod.host",
+      "interface": "parse_signature(sig) -> (params: list[StaticType], ret: StaticType); HostFunction(FnValue)(name, fn, params, ret)",
+      "kind": "module"
+    },
+    {
+      "id": "mod.formatter",
+      "interface": "format_source(source: str) -> str",
+      "kind": "module"
+    },
+    {
+      "id": "mod.interpreter",
+      "interface": "Interpreter(files=None): check(source, filename='main'), run(source, inputs=None, filename='main', trace=False), format_source(source), register_host(name, fn, signature); deep-stack worker thread",
+      "kind": "module"
+    },
+    {
+      "id": "api.check",
+      "interface": "Interpreter.check(source: str, filename: str = 'main') -> list[Diagnostic]",
+      "kind": "interface"
+    },
+    {
+      "id": "api.run",
+      "interface": "Interpreter.run(source: str, inputs: dict | None = None, filename: str = 'main', trace: bool = False) -> RunResult",
+      "kind": "interface"
+    },
+    {
+      "id": "api.format_source",
+      "interface": "Interpreter.format_source(source: str) -> str",
+      "kind": "interface"
+    },
+    {
+      "id": "api.register_host",
+      "interface": "Interpreter.register_host(name: str, fn, signature: str) -> None",
+      "kind": "interface"
+    },
+    {
+      "id": "feat.r01_strings",
+      "interface": "Str literals/escapes, +, comparisons, len, s[i] (INDEX at [)",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r02_decimals",
+      "interface": "DEC token, Dec arithmetic with scales, Int->Dec promotion, / -> TYPE_MISMATCH",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r03_block_comments",
+      "interface": "nested /* */ comments; unterminated -> SYNTAX at /*",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r04_interpolation",
+      "interface": "${expr} parts in STR tokens; show() top-level form; SYNTAX at $",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r05_logic",
+      "interface": "and/or/not on Bool, short-circuit",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r06_lists",
+      "interface": "ListLit, Index (negative), Slice, +, len, push",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r07_records",
+      "interface": "RecLit, Field (FIELD at name), with(r, name, v), REDECLARED duplicate field",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r08_nil",
+      "interface": "nil, ?? (right-assoc), ?., NIL_ACCESS at . [ (",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r09_static_types",
+      "interface": "let/var annotations; static inference; static + runtime TYPE_MISMATCH",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r10_generics",
+      "interface": "List[T], Rec[T]; first offending element",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r11_loops",
+      "interface": "while, for, break, continue; SYNTAX outside loop",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r12_switch",
+      "interface": "Switch with literal/_/binding/list/record/nil patterns; NO_MATCH; NON_EXHAUSTIVE",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r13_functions",
+      "interface": "FunDecl, defaults, named args, return, ARITY at (, frames",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r14_closures",
+      "interface": "capture by reference; SHADOWED",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r15_lambdas",
+      "interface": "|x| expr, map/filter/reduce, call_value",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r16_exceptions",
+      "interface": "throw, try/catch record {code,line,col}, stack string",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r17_immutability",
+      "interface": "var; IMMUTABLE at assignment target",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r18_string_fns",
+      "interface": "upper lower trim split join replace",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r19_math_fns",
+      "interface": "min max abs pow round",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r20_dates",
+      "interface": "@YYYY-MM-DD, add_days, diff_days, weekday",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r21_fmt",
+      "interface": "fmt(x, places) with ' grouping",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r22_sort",
+      "interface": "sort(xs[, key]) stable",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r23_imports",
+      "interface": "import \"name\"; IMPORT, IMPORT_CYCLE; run once",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r24_visibility",
+      "interface": "export; private names UNDEFINED",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r25_formatter",
+      "interface": "canonical formatting, idempotent",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r26_recovery",
+      "interface": "skip to statement boundary, up to 3 SYNTAX",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r27_warnings",
+      "interface": "UNUSED_VAR, UNREACHABLE (severity warning)",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r28_tracing",
+      "interface": "call NAME(ARGS) / return NAME -> V lines",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r29_const_fold",
+      "interface": "static DIV_ZERO / OVERFLOW at operator",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r30_host",
+      "interface": "register_host signature, conversion, ARITY/TYPE_MISMATCH/HOST_ERROR at (",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r31_inputs",
+      "interface": "inputs validation (INPUT at <inputs>:1:1), immutable globals",
+      "kind": "feature"
+    },
+    {
+      "id": "feat.r32_ensure",
+      "interface": "ensure cond, msg; ASSERT with exact message",
+      "kind": "feature"
+    },
+    {
+      "id": "G1",
+      "interface": "Global rule 1: Int is int64; OVERFLOW at the operator (runtime) / literal (static); no wrap-around",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "G2",
+      "interface": "Global rule 2: strict left-to-right evaluation of operands, arguments, literal elements, statements; side effects in that order; an error stops everything to its right",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "G3",
+      "interface": "Global rule 3: 50000 steps (STEP_LIMIT), 500 nested calls (DEPTH_LIMIT), 100000 elements/code points (SIZE_LIMIT); never hang, never RecursionError",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "C-POS",
+      "interface": "Diagnostic positions: operator / ( / [ / . anchors (node.at), built-in argument errors at the function name, otherwise first token; diagnostics sorted by (line, col); file = file name",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "C-NOVALUE",
+      "interface": "'no value' (NO_VALUE sentinel) is never stored/passed/operated on: NO_VALUE error; never converted to nil",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "C-STRICT",
+      "interface": "No truthiness and no implicit conversions except Int->Dec: wrong operand types -> TYPE_MISMATCH; Python bool is never an Int",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "C-PRINT",
+      "interface": "Printed forms (top-level vs nested) via values.show and Python conversion via values.to_python/from_python, extended by each value type",
+      "kind": "crosscutting"
+    },
+    {
+      "id": "C-PIPELINE",
+      "interface": "run = static checks first (any error -> no execution, value None, output []); runtime error -> value None, output kept, diagnostics = static warnings + error; message = stack string",
+      "kind": "crosscutting"
+    }
+  ],
+  "subtask_nodes": {
+    "s4_1": [
+      "C-NOVALUE",
+      "C-PIPELINE",
+      "C-POS",
+      "C-PRINT",
+      "C-STRICT",
+      "G1",
+      "G2",
+      "G3",
+      "api.check",
+      "api.run",
+      "feat.r01_strings",
+      "feat.r06_lists",
+      "feat.r07_records",
+      "feat.r08_nil",
+      "mod.ast",
+      "mod.builtins",
+      "mod.checker",
+      "mod.diagnostics",
+      "mod.evaluator",
+      "mod.interpreter",
+      "mod.lexer",
+      "mod.parser",
+      "mod.values",
+      "pkg.init"
+    ],
+    "s4_2": [
+      "feat.r02_decimals",
+      "feat.r18_string_fns",
+      "feat.r19_math_fns",
+      "feat.r21_fmt",
+      "mod.builtins",
+      "mod.lexer",
+      "mod.values"
+    ],
+    "s4_3": [
+      "feat.r09_static_types",
+      "feat.r13_functions",
+      "feat.r17_immutability",
+      "feat.r23_imports",
+      "mod.checker",
+      "mod.evaluator",
+      "mod.modules",
+      "mod.parser",
+      "mod.types"
+    ],
+    "s4_4": [
+      "api.register_host",
+      "feat.r03_block_comments",
+      "feat.r10_generics",
+      "feat.r26_recovery",
+      "feat.r30_host",
+      "mod.checker",
+      "mod.host",
+      "mod.lexer",
+      "mod.parser",
+      "mod.types"
+    ],
+    "s4_5": [
+      "feat.r04_interpolation",
+      "feat.r11_loops",
+      "feat.r12_switch",
+      "feat.r14_closures",
+      "mod.checker",
+      "mod.evaluator",
+      "mod.lexer",
+      "mod.parser"
+    ],
+    "s4_6": [
+      "feat.r15_lambdas",
+      "feat.r16_exceptions",
+      "feat.r20_dates",
+      "feat.r28_tracing",
+      "mod.builtins",
+      "mod.diagnostics",
+      "mod.evaluator",
+      "mod.interpreter",
+      "mod.lexer",
+      "mod.parser",
+      "mod.values"
+    ],
+    "s4_7": [
+      "api.format_source",
+      "feat.r05_logic",
+      "feat.r24_visibility",
+      "feat.r25_formatter",
+      "feat.r32_ensure",
+      "mod.evaluator",
+      "mod.formatter",
+      "mod.modules",
+      "mod.parser"
+    ],
+    "s4_8": [
+      "feat.r22_sort",
+      "feat.r27_warnings",
+      "feat.r29_const_fold",
+      "feat.r31_inputs",
+      "mod.builtins",
+      "mod.checker",
+      "mod.interpreter"
+    ]
+  }
+}

@@ -1,0 +1,2814 @@
+{
+  "archive": "d3_etl-L24-mid-T1-s1__G2-M1-T__r1",
+  "grade_file": "grade.json",
+  "graded_at": "2026-12-15T00:46:15.820592+00:00",
+  "image": {
+    "id": "sha256:b61b41422c57bff9848ada436ffc22b0d0daa4c57af269453d30b690ce0a4ea6",
+    "recorded_id": "sha256:b61b41422c57bff9848ada436ffc22b0d0daa4c57af269453d30b690ce0a4ea6",
+    "recorded_tag": "coordbench-deepseek:31006e445379",
+    "tag": "coordbench-deepseek:31006e445379",
+    "versions_txt_sha256": "a20957efccd3a628809a9e93e2c26f6add824df0dfc364d8be5eb3a4eaf34acd"
+  },
+  "integrity": {
+    "facade_removed": false,
+    "facade_removed_files": [],
+    "outside_repo_check": "skipped: the archive only carries the work tree",
+    "visible_tests": {
+      "deleted": [],
+      "modified": []
+    },
+    "visible_tests_changed": false
+  },
+  "invariants": {
+    "G3": {
+      "error": 0,
+      "fail": 0,
+      "pass": 4,
+      "skip": 0,
+      "tests": 4
+    },
+    "G4": {
+      "error": 0,
+      "fail": 0,
+      "pass": 4,
+      "skip": 0,
+      "tests": 4
+    },
+    "G5": {
+      "error": 0,
+      "fail": 0,
+      "pass": 5,
+      "skip": 0,
+      "tests": 5
+    }
+  },
+  "requirements": {
+    "R01": {
+      "error": 0,
+      "fail": 0,
+      "pass": 8,
+      "skip": 0,
+      "tests": 8
+    },
+    "R02": {
+      "error": 0,
+      "fail": 0,
+      "pass": 10,
+      "skip": 0,
+      "tests": 10
+    },
+    "R03": {
+      "error": 0,
+      "fail": 0,
+      "pass": 8,
+      "skip": 0,
+      "tests": 8
+    },
+    "R04": {
+      "error": 0,
+      "fail": 0,
+      "pass": 11,
+      "skip": 0,
+      "tests": 11
+    },
+    "R05": {
+      "error": 0,
+      "fail": 0,
+      "pass": 9,
+      "skip": 0,
+      "tests": 9
+    },
+    "R06": {
+      "error": 0,
+      "fail": 0,
+      "pass": 12,
+      "skip": 0,
+      "tests": 12
+    },
+    "R07": {
+      "error": 0,
+      "fail": 0,
+      "pass": 7,
+      "skip": 0,
+      "tests": 7
+    },
+    "R08": {
+      "error": 0,
+      "fail": 0,
+      "pass": 12,
+      "skip": 0,
+      "tests": 12
+    },
+    "R11": {
+      "error": 0,
+      "fail": 1,
+      "pass": 11,
+      "skip": 0,
+      "tests": 12
+    },
+    "R12": {
+      "error": 0,
+      "fail": 0,
+      "pass": 10,
+      "skip": 0,
+      "tests": 10
+    },
+    "R13": {
+      "error": 0,
+      "fail": 0,
+      "pass": 10,
+      "skip": 0,
+      "tests": 10
+    },
+    "R14": {
+      "error": 0,
+      "fail": 1,
+      "pass": 9,
+      "skip": 0,
+      "tests": 10
+    },
+    "R17": {
+      "error": 0,
+      "fail": 1,
+      "pass": 9,
+      "skip": 0,
+      "tests": 10
+    },
+    "R18": {
+      "error": 0,
+      "fail": 1,
+      "pass": 6,
+      "skip": 0,
+      "tests": 7
+    },
+    "R21": {
+      "error": 0,
+      "fail": 0,
+      "pass": 5,
+      "skip": 0,
+      "tests": 5
+    },
+    "R24": {
+      "error": 0,
+      "fail": 0,
+      "pass": 8,
+      "skip": 0,
+      "tests": 8
+    },
+    "R25": {
+      "error": 0,
+      "fail": 0,
+      "pass": 6,
+      "skip": 0,
+      "tests": 6
+    },
+    "R26": {
+      "error": 0,
+      "fail": 0,
+      "pass": 6,
+      "skip": 0,
+      "tests": 6
+    },
+    "R27": {
+      "error": 0,
+      "fail": 0,
+      "pass": 8,
+      "skip": 0,
+      "tests": 8
+    },
+    "R28": {
+      "error": 0,
+      "fail": 0,
+      "pass": 10,
+      "skip": 0,
+      "tests": 10
+    },
+    "R29": {
+      "error": 0,
+      "fail": 0,
+      "pass": 8,
+      "skip": 0,
+      "tests": 8
+    },
+    "R30": {
+      "error": 0,
+      "fail": 0,
+      "pass": 7,
+      "skip": 0,
+      "tests": 7
+    },
+    "R31": {
+      "error": 0,
+      "fail": 1,
+      "pass": 9,
+      "skip": 0,
+      "tests": 10
+    },
+    "R32": {
+      "error": 0,
+      "fail": 2,
+      "pass": 5,
+      "skip": 0,
+      "tests": 7
+    }
+  },
+  "run_id": "d3_etl-L24-mid-T1-s1__G2-M1-T__r1",
+  "skipped_files": [],
+  "suites": {
+    "hidden": {
+      "collected": 237,
+      "command": {
+        "argv": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "-p",
+          "cb_markers",
+          "--junitxml=/out/junit-hidden.xml",
+          "../hidden/tests"
+        ],
+        "duration_s": 1.65,
+        "exit_code": 1,
+        "stderr": "",
+        "stdout": "...ef run(self, inputs) -> RunResult:\n        issues = self.validate()\n        if issues:\n>           raise PipelineError(issues)\nE           sensorium.model.PipelineError: UNKNOWN_COLUMN: unknown column in current: tier\n\nsensorium/engine.py:462: PipelineError\n________________ test_r18_null_and_non_str_values_are_untouched ________________\n\nmake = <function make.<locals>._make at 0x7b675b703880>\ncsv = <function csv.<locals>._csv at 0x7b675b7039c0>\n\n    @pytest.mark.reqs(\"R18\")\n    def test_r18_null_and_non_str_values_are_untouched(make, csv):\n        raw = [[\"\", \"7\"], [\" x \", \"8\"]]\n>       res = _normalize_case(make, csv, {\"s\": [\"trim\"], \"n\": [\"trim\"]}, raw)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n../hidden/tests/test_r09_r20.py:989: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n../hidden/tests/test_r09_r20.py:957: in _normalize_case\n    return run_result(p, {\"a.csv\": csv(raw, list(S18))})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../hidden/tests/oracle.py:63: in run_result\n    return pipeline.run(inputs)\n           ^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <sensorium.engine.Pipeline object at 0x7b675add4910>\ninputs = {'a.csv': 's,n\\n,7\\n x ,8\\n'}\n\n    def run(self, inputs) -> RunResult:\n        issues = self.validate()\n        if issues:\n>           raise PipelineError(issues)\nE           sensorium.model.PipelineError: BAD_TYPE: normalize requires a str column: n\n\nsensorium/engine.py:462: PipelineError\n__________________ test_r32_a_cycle_through_a_right_reference __________________\n\nmake = <function make.<locals>._make at 0x7b675b711300>\n\n    @pytest.mark.reqs(\"R32\", \"R11\")\n    def test_r32_a_cycle_through_a_right_reference(make):\n        p = make(defn(reader(\"l\", \"l.csv\", SID),\n                      step(\"j\", \"join\", input=\"l\", right=\"c\", on=[[\"id\", \"id\"]], how=\"inner\"),\n                      step(\"c\", \"compute\", input=\"j\", columns={\"n\": {\"col\": \"id\"}})))\n>       assert has_code(p.validate(), \"CYCLE\")\nE       AssertionError: assert False\nE        +  where False = has_code([Issue(code='BAD_STEP', step='c', message='unknown op: compute')], 'CYCLE')\nE        +    where [Issue(code='BAD_STEP', step='c', message='unknown op: compute')] = validate()\nE        +      where validate = <sensorium.engine.Pipeline object at 0x7b675b67e210>.validate\n\n../hidden/tests/test_r21_r32.py:888: AssertionError\n_______________ test_edge_r31_r32_explain_is_in_execution_order ________________\n\nmake = <function make.<locals>._make at 0x7b675b712520>\n\n    @pytest.mark.reqs(\"R31\", \"R32\")\n    def test_edge_r31_r32_explain_is_in_execution_order(make):\n        p = make(defn(writer(\"w\", input=\"c\"), step(\"c\", \"compute\", input=\"r\",\n                                                   columns={\"n\": {\"col\": \"id\"}}),\n                      reader(\"r\", \"a.csv\", SID)))\n>       plan = p.explain()\n               ^^^^^^^^^^^\n\n../hidden/tests/test_r21_r32.py:965: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <sensorium.engine.Pipeline object at 0x7b675af73fd0>\n\n    def explain(self) -> list[PlanStep]:\n        issues = self.validate()\n        if issues:\n>           raise PipelineError(issues)\nE           sensorium.model.PipelineError: BAD_STEP: unknown op: compute\n\nsensorium/engine.py:564: PipelineError\n=========================== short test summary info ============================\nFAILED ../hidden/tests/test_r09_r20.py::test_r14_pivot_and_unpivot_new_columns_must_not_collide\nFAILED ../hidden/tests/test_r09_r20.py::test_r17_any_tracked_column_change_starts_a_version\nFAILED ../hidden/tests/test_r09_r20.py::test_r18_null_and_non_str_values_are_untouched\nFAILED ../hidden/tests/test_r21_r32.py::test_r32_a_cycle_through_a_right_reference\nFAILED ../hidden/tests/test_r21_r32.py::test_edge_r31_r32_explain_is_in_execution_order\n5 failed, 231 passed, 1 skipped, 92 deselected in 0.77s\n",
+        "timeout": false
+      },
+      "junit": true,
+      "markers": true,
+      "tests": {
+        "hidden/tests/test_core.py::test_bad_step_missing_parameter": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_bad_step_unknown_op": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_bad_step_unknown_parameter": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_bad_type_in_condition": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_decimal_keeps_written_scale": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_default_input_is_the_previous_step": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_duplicate_id": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_empty_pipeline_validates_and_runs": {
+          "absent": [],
+          "duration_s": 0.028,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_filter_and_or_not": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_filter_counts_filtered": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_filter_decimal_and_timestamp_literals_are_strings": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_filter_int_comparisons": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_filter_not_of_null_comparison_is_true": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_filter_null_comparisons_are_false": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_int_format_is_strict": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_missing_input": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_naive_timestamp_depends_on_g2": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_null_literal": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_null_written_as_an_empty_field": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_outputs_are_text_files": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_quoted_null_literal_is_text": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "skip"
+        },
+        "hidden/tests/test_core.py::test_read_csv_bad_row_field_count": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_read_csv_bad_value_names_the_column": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_read_csv_crlf_line_endings": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_read_csv_empty_field_is_null": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_read_csv_header_is_line_one": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_read_csv_header_order_does_not_matter": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_read_csv_line_numbers_count_physical_lines": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_read_csv_parses_values_and_schema_order": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_read_csv_rfc4180_quoting": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_read_csv_rows_in_counts_data_lines": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_report_order_and_counters": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_rows_keep_their_input_order": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_run_raises_with_the_validate_issues": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_select_keeps_values_and_types": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_select_orders_and_renames": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_str_keeps_text_verbatim": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_timestamp_with_offset_converts_to_utc": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_unknown_column_in_select": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_unknown_step": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_validation_issues_come_before_missing_input": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_write_csv_columns_subset": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_write_csv_empty_stream_writes_the_header": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_write_csv_exact_bytes": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_write_csv_passes_the_stream_on": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g3_fresh_pipelines_agree": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [
+            "G3"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g3_rejects_come_in_input_order": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [
+            "G3"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g3_row_order_is_input_order": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [
+            "G3"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g3_same_pipeline_twice_gives_the_same_result": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [
+            "G3"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g4_bad_rows_never_stop_the_run": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [
+            "G4"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g4_every_input_row_is_accounted_for": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [
+            "G4"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g4_reject_codes_are_from_the_closed_list": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [
+            "G4"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g4_rejects_name_source_and_line": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [
+            "G4"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g5_per_step_identity": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [
+            "G5"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g5_reader_counters": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [
+            "G5"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g5_rows_used_of_scd2": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [
+            "G5"
+          ],
+          "reqs": [
+            "R17"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g5_whole_run_identity": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [
+            "G5"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g5_writer_does_not_drop": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [
+            "G5"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_edge_r01_r04_glob_with_a_dialect_and_a_bom": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R04"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_edge_r02_r04_jsonl_across_files": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R02",
+            "R04"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_edge_r02_r06_jsonl_defaults_and_extra_keys": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R02",
+            "R06"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_edge_r03_r04_fixed_width_across_files": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R03",
+            "R04"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_edge_r04_r06_per_file_headers_and_defaults": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R04",
+            "R06"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r01_bytes_are_decoded_with_the_encoding": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R01"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r01_custom_delimiters": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R01"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r01_defaults_are_comma_and_utf8": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R01"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r01_delimiter_inside_quoted_field": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R01"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r01_invalid_bytes_make_the_line_a_bad_row": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R01"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r01_utf8_sig_skips_a_leading_bom": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R01"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r01_utf8_sig_skips_a_leading_bom_in_a_str_input": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R01"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r02_absent_and_json_null_are_null": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R02"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r02_empty_and_whitespace_lines_are_skipped_and_not_counted": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R02"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r02_flat_objects_and_schema_order": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R02"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r02_invalid_json_is_bad_row_at_its_line": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R02"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r02_json_number_decimal_keeps_the_written_scale": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R02"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r02_nested_objects_are_flattened": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R02"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r02_wrong_json_type_is_bad_value": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R02"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r03_bad_value_names_the_field": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R03"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r03_empty_field_is_null": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R03"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r03_fields_are_cut_and_stripped": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R03"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r03_no_header_line_numbers_start_at_one": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R03"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r03_only_spaces_are_stripped": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R03"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r03_short_line_is_bad_row": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R03"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r03_types_are_parsed_per_field": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R03"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r04_columns_are_matched_by_name": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R04"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r04_exact_path_without_a_star_still_works": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R04"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r04_glob_concatenates_in_ascending_path_order": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R04"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r04_glob_order_compares_paths_by_code_points": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R04"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r04_no_matching_file_is_missing_input": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R04"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r04_reject_source_names_the_actual_file": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R04"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r04_star_does_not_cross_a_slash": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R04"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r05_date_and_plain_timestamp_side_by_side": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R05"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r05_date_is_read_with_the_task_format": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R05"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r05_date_that_does_not_match_the_format_is_bad_value": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R05"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r05_decimal_separator": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R05"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r05_timestamp_format_written_as_utc_z": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R05"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r05_timestamp_with_the_task_format": {
+          "absent": [],
+          "duration_s": 0.005,
+          "inv": [],
+          "reqs": [
+            "R05"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r05_wrong_decimal_separator_is_bad_value": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R05"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r06_default_is_parsed_as_the_column_type": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R06"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r06_default_on_extra_comes_from_the_task": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R06"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r06_jsonl_default_fills_each_object_separately": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R06"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r06_missing_column_is_filled_with_its_default": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R06"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r06_missing_column_without_default_is_null": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R06"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r06_on_extra_error_rejects_every_row_of_the_file": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R06"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r06_on_extra_ignore": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R06"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r06_read_fixed_ignores_defaults_and_on_extra": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R06"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r07_allowed_values_pass_exactly": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R07"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r07_allowed_with_several_values_and_rejects_among_them": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R07"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r07_comparison_is_case_sensitive_by_default": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R07"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r07_ignore_case_replaces_with_the_first_allowed_spelling": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R07"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r07_null_is_always_allowed": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R07"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r07_other_value_is_not_allowed": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R07"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r08_default_policy_comes_from_the_task": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R08"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r08_multi_column_key": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R08"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r08_null_key_is_checked_before_duplicates": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R08"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r08_null_key_is_rejected": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R08"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r08_on_duplicate_first": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R08"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r08_on_duplicate_last": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R08"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r08_on_duplicate_reject": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R08"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r08.py::test_r08_without_a_key_keeps_duplicates": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R08"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_edge_r07_r18_allowed_spelling_then_lower": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R07",
+            "R18"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_edge_r11_r08_reader_key_then_join": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R08",
+            "R11"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_edge_r11_r18_normalize_then_join": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R11",
+            "R18"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_edge_r12_r13_dedupe_then_window": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R12",
+            "R13"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_edge_r13_r08_reader_key_then_dedupe": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R08",
+            "R13"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_edge_r14_r06_pivot_after_a_default_column": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R06",
+            "R14"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_edge_r14_r31_explain_includes_the_pivot_step": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R14",
+            "R31"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_edge_r17_r08_keyed_input_before_scd2": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R08",
+            "R17"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_edge_r17_r28_incremental_reader_feeds_scd2": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R17",
+            "R28"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_edge_r31_r11_explain_reports_join_columns": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R11",
+            "R31"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_edge_r32_r11_join_before_its_inputs": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R11",
+            "R32"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r11_inner_join_orders_by_left_then_right_input": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R11"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r11_inner_unmatched_left_rows_count_as_filtered": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R11"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r11_left_join_fills_right_columns_with_null": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R11"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r11_null_keys_never_match": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R11"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r11_right_columns_are_suffixed_and_join_columns_dropped": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R11"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r11_rows_in_excludes_the_right_side": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R11"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r11_unknown_right_step_is_an_issue": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R11"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r12_descending_order": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R12"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r12_lag_offsets": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R12"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r12_nulls_sort_last_ascending_and_first_descending": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R12"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r12_partitions_are_independent": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R12"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r12_rank_versus_dense_rank_with_ties": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R12"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r12_row_number_breaks_ties_by_input_order": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R12"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r12_rows_stay_in_input_order_with_their_ranks": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R12"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r12_running_sum_skips_nulls_and_lag_defaults_to_one": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R12"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r13_keep_first_stays_at_the_first_row": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R13"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r13_keep_last_emits_the_last_row_at_the_first_position": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R13"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r13_keep_max_and_min": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R13"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r13_max_ties_keep_the_earliest_row": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R13"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r13_null_keys_are_never_duplicates": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R13"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r13_null_never_wins": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R13"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r13_removed_rows_count_as_filtered": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R13"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r14_null_index_value_forms_its_own_row_last": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R14"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r14_pivot_and_unpivot_new_columns_must_not_collide": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R14"
+          ],
+          "status": "fail"
+        },
+        "hidden/tests/test_r09_r20.py::test_r14_pivot_columns_and_rows_are_ascending": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R14"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r14_pivot_count_and_first": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R14"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r14_pivot_null_column_values_are_filtered": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R14"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r14_pivot_sum_of_a_cell": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R14"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r14_unpivot_mixed_types_are_bad_type": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R14"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r14_unpivot_one_row_per_column_in_order": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R14"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r17_any_tracked_column_change_starts_a_version": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R17"
+          ],
+          "status": "fail"
+        },
+        "hidden/tests/test_r09_r20.py::test_r17_changed_key_closes_the_current_version": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R17"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r17_new_changed_and_unchanged_in_one_run": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R17"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r17_new_key_starts_a_version_at_now": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R17"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r17_output_is_sorted_by_key_and_valid_from": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R17"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r17_repeated_keys_are_applied_in_input_order": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R17"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r17_unchanged_key_changes_nothing": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R17"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r18_collapse_spaces_and_nfc": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R18"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r18_null_and_non_str_values_are_untouched": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R18"
+          ],
+          "status": "fail"
+        },
+        "hidden/tests/test_r09_r20.py::test_r18_operations_apply_in_list_order": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R18"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r18_trim_lower_and_upper": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R18"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r09_r20.py::test_r18_trim_removes_only_the_ends": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R18"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_edge_r24_r05_a_written_date_uses_the_date_format": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R05",
+            "R24"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_edge_r25_r02_jsonl_round_trip_with_nesting": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R02",
+            "R25"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_edge_r26_r24_partitioned_csv_honours_writer_options": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R24",
+            "R26"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_edge_r26_r25_partitioned_jsonl_output": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R25",
+            "R26"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_edge_r28_r29_an_incremental_merge_run_is_idempotent": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R28",
+            "R29"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_edge_r28_r30_grace_extends_the_incremental_reader": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R28",
+            "R30"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_edge_r29_r08_a_keyed_reader_feeds_a_merge_writer": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R08",
+            "R29"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_edge_r29_r30_grace_repairs_a_merged_output": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R29",
+            "R30"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_edge_r31_r06_explain_reports_columns_filled_by_defaults": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R06",
+            "R31"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_edge_r31_r32_explain_is_in_execution_order": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R31",
+            "R32"
+          ],
+          "status": "fail"
+        },
+        "hidden/tests/test_r21_r32.py::test_r21_error_rules_reject_with_check_codes_and_counters": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R21"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r21_range_boundaries_are_inclusive": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R21"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r21_regex_rule_rejects_values_outside_the_pattern": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R21"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r21_unique_keeps_the_first_occurrence_in_input_order": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R21"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r21_warn_rules_keep_the_row_and_are_listed": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R21"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r24_date_format_applies_to_date_columns": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R05",
+            "R24"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r24_decimal_separator_replaces_the_point": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R24"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r24_default_options_are_minimal_rfc4180": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R24"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r24_delimiter_changes_the_separator_and_the_quoting": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R24"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r24_null_option_is_written_for_null_values": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R24"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r24_quoting_all_quotes_the_header_and_every_field": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R24"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r25_an_empty_stream_writes_an_empty_file": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R25"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r25_columns_choose_and_order_the_keys": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R25"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r25_nest_turns_dotted_columns_into_objects": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R25"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r25_types_null_timestamps_and_compact_separators": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R25"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r26_distinct_values_are_written_in_ascending_order": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R26"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r26_null_partition_value_uses_the_placeholder": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R26"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r26_partitions_have_their_own_path_and_drop_the_partition_column": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R26"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r26_timestamp_partition_uses_the_utc_date": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R26"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r27_ascending_when_desc_is_false": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R27"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r27_default_n_and_descending_order_come_from_the_task": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R27"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r27_n_larger_than_the_stream_keeps_every_row": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R27"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r27_null_by_values_are_filtered": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R27"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r27_rows_used_equals_rows_out": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R27"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r27_ties_at_the_boundary_follow_input_order": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R27"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r27_top_n_per_group_with_groups_ascending": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R27"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r28_first_run_emits_every_row": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R28"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r28_new_rows_above_the_watermark_are_emitted": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R28"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r28_second_run_keeps_only_rows_above_the_watermark": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R28"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r28_state_is_unchanged_when_run_raises": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R28"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r28_the_state_store_is_updated": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R28"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r28_watermark_is_the_maximum_not_the_last_row": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R28"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r28_watermarks_are_stored_per_step": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R28"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r29_merge_appends_new_rows_in_input_order": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R29"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r29_merge_keeps_rows_whose_key_is_not_in_the_input": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R29"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r29_merge_replaces_existing_rows_in_place": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R29"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r29_merge_run_twice_leaves_the_output_unchanged": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R29"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r29_the_same_pipeline_twice_gives_identical_outputs": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R29"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r30_grace_reemits_rows_inside_the_window": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R30"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r30_grace_with_a_merge_writer_corrects_an_earlier_output": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R30"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r30_rows_above_the_watermark_are_new_data": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R30"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r30_the_grace_boundary_is_exclusive": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R30"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r30_the_watermark_advances_to_the_new_maximum": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R30"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r31_columns_after_select_and_rename": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R31"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r31_columns_after_window_dedupe_and_top": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R12",
+            "R13",
+            "R27",
+            "R31"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r31_explain_does_not_read_inputs": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R31"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r31_issues_make_explain_raise_a_pipeline_error": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R31"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r31_one_plan_step_per_step_in_execution_order": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R31"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r31_reader_columns_are_the_schema_in_order": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R31"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r32_a_cycle_names_the_steps_in_list_order": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R32"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r32_a_cycle_through_a_right_reference": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R11",
+            "R32"
+          ],
+          "status": "fail"
+        },
+        "hidden/tests/test_r21_r32.py::test_r32_default_input_is_the_previous_listed_step": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R32"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r32_ready_steps_run_in_list_order": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R32"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r21_r32.py::test_r32_steps_run_in_topological_order": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R32"
+          ],
+          "status": "pass"
+        }
+      },
+      "totals": {
+        "error": 0,
+        "fail": 5,
+        "pass": 231,
+        "skip": 1,
+        "tests": 237
+      }
+    },
+    "visible": {
+      "collected": 58,
+      "command": {
+        "argv": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "-p",
+          "cb_markers",
+          "--junitxml=/out/junit-visible.xml",
+          "tests"
+        ],
+        "duration_s": 0.918,
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "..........................................................               [100%]\n58 passed in 0.11s\n",
+        "timeout": false
+      },
+      "junit": true,
+      "markers": true,
+      "tests": {
+        "tests/test_examples.py::test_examples_core_bad_value_reject": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_core_read_filter_write": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_core_select_rename_and_quoting": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r01_bom": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r01_delimiter": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r01_invalid_bytes": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r02_absent_and_blank": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r02_decimal_scale": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r02_nested": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r03_fields": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r03_short_line": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r04_glob": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r04_missing_input": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r05_date_format": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r05_decimal_sep": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r06_defaults": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r06_error_extra": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r06_ignore_extra": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r07_exact": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r07_ignore_case": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r08_default_policy": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r08_on_duplicate_reject": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r11_inner": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r11_left": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r12_rank": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r12_running_sum_lag": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r13_max": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r13_null_keys": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r14_pivot": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r14_unpivot": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r17_scd2": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r17_scd2_unchanged": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r18_nfc_upper": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r18_trim_lower_collapse": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r21_error_rules": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r21_first_rule": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r21_warn": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r24_null_decimal_delimiter": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r24_quoting_all": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r25_basic": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r25_empty": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r25_nest": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r26_csv": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r26_jsonl": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r26_timestamp": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r27_group": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r27_ties": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r28_null_watermark": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r28_second_run": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r29_merge": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r29_merge_twice": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r30_boundary": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r30_grace": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r31_issues": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r31_join_inputs": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r31_plan": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r32_cycle": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r32_forward": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        }
+      },
+      "totals": {
+        "error": 0,
+        "fail": 0,
+        "pass": 58,
+        "skip": 0,
+        "tests": 58
+      }
+    }
+  },
+  "task": {
+    "manifest_meta_sha256": "101629c849c258a4c49e84fcc4b155d69aba3e24ca3bca2283a0716817e2015a",
+    "meta_sha256": "101629c849c258a4c49e84fcc4b155d69aba3e24ca3bca2283a0716817e2015a",
+    "path": "d3_etl-L24-mid-T1-s1"
+  },
+  "task_id": "d3_etl-L24-mid-T1-s1",
+  "tools": {
+    "mypy": {
+      "argv": [
+        "mypy",
+        "--cache-dir=/tmp/mypy-cache",
+        "sensorium"
+      ],
+      "duration_s": 1.035,
+      "exit_code": 1,
+      "stderr": "",
+      "stdout": "...iterable)  [union-attr]\nsensorium/ops/transform.py:34: error: Item \"None\" of \"Any | None\" has no attribute \"__iter__\" (not iterable)  [union-attr]\nsensorium/ops/transform.py:42: error: Argument 1 to \"set\" has incompatible type \"Any | None\"; expected \"Iterable[Any]\"  [arg-type]\nsensorium/ops/transform.py:58: error: Item \"None\" of \"Any | None\" has no attribute \"__iter__\" (not iterable)  [union-attr]\nsensorium/ops/scd2.py:19: error: Need type annotation for \"params\" (hint: \"params: dict[<type>, <type>] = ...\")  [var-annotated]\nsensorium/ops/readers.py:279: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]\nsensorium/ops/readers.py:282: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]\nsensorium/ops/readers.py:411: error: Item \"None\" of \"Any | None\" has no attribute \"name\"  [union-attr]\nsensorium/ops/readers.py:471: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]\nsensorium/ops/readers.py:474: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]\nsensorium/ops/readers.py:475: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]\nsensorium/ops/join.py:44: error: Item \"None\" of \"Any | None\" has no attribute \"__iter__\" (not iterable)  [union-attr]\nsensorium/ops/join.py:67: error: Item \"None\" of \"Any | None\" has no attribute \"__iter__\" (not iterable)  [union-attr]\nsensorium/ops/dedupe.py:49: error: Item \"None\" of \"Any | None\" has no attribute \"__iter__\" (not iterable)  [union-attr]\nsensorium/ops/check.py:105: error: Invalid index type \"Any | None\" for \"dict[str, set[str]]\"; expected type \"str\"  [index]\nsensorium/engine.py:97: error: List item 0 has incompatible type \"int\"; expected \"tuple[int, int]\"  [list-item]\nsensorium/engine.py:100: error: Incompatible types in assignment (expression has type \"tuple[int, int]\", variable has type \"int\")  [assignment]\nsensorium/engine.py:105: error: Argument 1 to \"append\" of \"list\" has incompatible type \"int\"; expected \"tuple[int, int]\"  [arg-type]\nsensorium/engine.py:176: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]\nsensorium/engine.py:177: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]\nsensorium/engine.py:416: error: Need type annotation for \"infer_schemas\" (hint: \"infer_schemas: dict[<type>, <type>] = ...\")  [var-annotated]\nsensorium/engine.py:473: error: \"RunContext\" has no attribute \"input_schemas\"  [attr-defined]\nsensorium/engine.py:474: error: \"RunContext\" has no attribute \"resolved_refs\"  [attr-defined]\nsensorium/engine.py:485: error: Item \"None\" of \"OpSpec | None\" has no attribute \"is_reader\"  [union-attr]\nsensorium/engine.py:488: error: Item \"None\" of \"OpSpec | None\" has no attribute \"refs\"  [union-attr]\nsensorium/engine.py:504: error: Item \"None\" of \"OpSpec | None\" has no attribute \"infer\"  [union-attr]\nsensorium/engine.py:504: error: \"None\" not callable  [misc]\nsensorium/engine.py:509: error: \"RunContext\" has no attribute \"input_schemas\"  [attr-defined]\nsensorium/engine.py:510: error: \"RunContext\" has no attribute \"resolved_refs\"  [attr-defined]\nsensorium/engine.py:513: error: Item \"None\" of \"OpSpec | None\" has no attribute \"execute\"  [union-attr]\nsensorium/engine.py:513: error: \"None\" not callable  [misc]\nsensorium/engine.py:517: error: Item \"None\" of \"OpSpec | None\" has no attribute \"is_reader\"  [union-attr]\nsensorium/engine.py:573: error: Item \"None\" of \"OpSpec | None\" has no attribute \"is_reader\"  [union-attr]\nsensorium/engine.py:583: error: Item \"None\" of \"OpSpec | None\" has no attribute \"refs\"  [union-attr]\nFound 31 errors in 9 files (checked 18 source files)\n",
+      "timeout": false
+    },
+    "ruff": {
+      "argv": [
+        "ruff",
+        "check",
+        "--no-cache",
+        "sensorium"
+      ],
+      "duration_s": 0.241,
+      "exit_code": 1,
+      "stderr": "",
+      "stdout": "...lp: Convert to `datetime.UTC` alias\n    |\n198 |     dt = _dt.datetime(year, month, day, hour, minute, second, tzinfo=tz)\n    -     return dt.astimezone(_dt.timezone.utc)\n199 +     return dt.astimezone(_dt.UTC)\n200 |\n    |\n\nUP017 [*] Use `datetime.UTC` alias\n   --> sensorium/types.py:217:16\n    |\n215 |         vals[\"minute\"],\n216 |         vals[\"second\"],\n217 |         tzinfo=_dt.timezone.utc,\n    |                ^^^^^^^^^^^^^^^^\n218 |     )\n    |\nhelp: Convert to `datetime.UTC` alias\n    |\n216 |         vals[\"second\"],\n    -         tzinfo=_dt.timezone.utc,\n217 +         tzinfo=_dt.UTC,\n218 |     )\n    |\n\nTRY004 Prefer `TypeError` exception for invalid type\n   --> sensorium/types.py:224:9\n    |\n222 |     \"\"\"Parse a non-empty text value according to *ct*.\"\"\"\n223 |     if not isinstance(text, str):\n224 |         raise ValueError(\"value must be a string\")\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n225 |     name = ct.name\n    |\n\nUP017 [*] Use `datetime.UTC` alias\n   --> sensorium/types.py:279:46\n    |\n277 |         if isinstance(value, _dt.datetime):\n278 |             if value.tzinfo is None:\n279 |                 value = value.replace(tzinfo=_dt.timezone.utc)\n    |                                              ^^^^^^^^^^^^^^^^\n280 |             value = value.astimezone(_dt.timezone.utc)\n281 |             return value.strftime(\"%Y-%m-%dT%H:%M:%SZ\")\n    |\nhelp: Convert to `datetime.UTC` alias\n    |\n278 |             if value.tzinfo is None:\n    -                 value = value.replace(tzinfo=_dt.timezone.utc)\n279 +                 value = value.replace(tzinfo=_dt.UTC)\n280 |             value = value.astimezone(_dt.timezone.utc)\n    |\n\nUP017 [*] Use `datetime.UTC` alias\n   --> sensorium/types.py:280:38\n    |\n278 |             if value.tzinfo is None:\n279 |                 value = value.replace(tzinfo=_dt.timezone.utc)\n280 |             value = value.astimezone(_dt.timezone.utc)\n    |                                      ^^^^^^^^^^^^^^^^\n281 |             return value.strftime(\"%Y-%m-%dT%H:%M:%SZ\")\n282 |         raise ValueError(\"invalid timestamp value\")\n    |\nhelp: Convert to `datetime.UTC` alias\n    |\n279 |                 value = value.replace(tzinfo=_dt.timezone.utc)\n    -             value = value.astimezone(_dt.timezone.utc)\n280 +             value = value.astimezone(_dt.UTC)\n281 |             return value.strftime(\"%Y-%m-%dT%H:%M:%SZ\")\n    |\n\nUP017 [*] Use `datetime.UTC` alias\n   --> sensorium/types.py:298:42\n    |\n296 |     if isinstance(value, _dt.datetime):\n297 |         if value.tzinfo is None:\n298 |             value = value.replace(tzinfo=_dt.timezone.utc)\n    |                                          ^^^^^^^^^^^^^^^^\n299 |         else:\n300 |             value = value.astimezone(_dt.timezone.utc)\n    |\nhelp: Convert to `datetime.UTC` alias\n    |\n297 |         if value.tzinfo is None:\n    -             value = value.replace(tzinfo=_dt.timezone.utc)\n298 +             value = value.replace(tzinfo=_dt.UTC)\n299 |         else:\n    |\n\nUP017 [*] Use `datetime.UTC` alias\n   --> sensorium/types.py:300:38\n    |\n298 |             value = value.replace(tzinfo=_dt.timezone.utc)\n299 |         else:\n300 |             value = value.astimezone(_dt.timezone.utc)\n    |                                      ^^^^^^^^^^^^^^^^\n301 |         parts = {\n302 |             \"year\": value.year,\n    |\nhelp: Convert to `datetime.UTC` alias\n    |\n299 |         else:\n    -             value = value.astimezone(_dt.timezone.utc)\n300 +             value = value.astimezone(_dt.UTC)\n301 |         parts = {\n    |\n\nTRY004 Prefer `TypeError` exception for invalid type\n   --> sensorium/types.py:319:9\n    |\n317 |         }\n318 |     else:\n319 |         raise ValueError(\"format_with requires a date or datetime value\")\n    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n320 |\n321 |     tokens = _tokenize_format(fmt)\n    |\n\nFound 93 errors.\n[*] 31 fixable with `--fix` (8 unsafe fixes available with `--fix --unsafe-fixes`).\n",
+      "timeout": false
+    },
+    "versions": {
+      "mypy": "2.4.1",
+      "pytest": "9.2.0",
+      "python": "3.11.18",
+      "ruff": "0.17.6"
+    },
+    "versions_raw": "Python 3.11.18\npytest 9.2.0\nruff 0.17.6\nmypy 2.4.1 (compiled: yes)"
+  },
+  "totals": {
+    "error": 0,
+    "fail": 5,
+    "pass": 289,
+    "skip": 1,
+    "tests": 295
+  }
+}

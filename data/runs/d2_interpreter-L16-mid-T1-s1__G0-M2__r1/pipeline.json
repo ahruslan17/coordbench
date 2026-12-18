@@ -1,0 +1,209 @@
+{
+  "condition": "G0-M2",
+  "context": "F",
+  "level": "G0",
+  "n_fixes": 1,
+  "n_reviews": 2,
+  "plan_duplicate_of": null,
+  "plan_level": null,
+  "plan_sha256": null,
+  "review_mode": "M2",
+  "steps": [
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": true,
+      "defects": [],
+      "duration_s": 1802.016,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\tcellar/__init__.py",
+        "A\tcellar/analyzer.py",
+        "A\tcellar/diagnostics.py",
+        "A\tcellar/lexer.py",
+        "A\tcellar/parser.py",
+        "A\tcellar/runtime.py"
+      ],
+      "index": 1,
+      "kind": "subtask",
+      "message_id": "m_2270993fcf645ee36fa1",
+      "reply_id": "m_f97dd11c577fde6399bc",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 2,
+      "round": null,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_e696084bd138caf361c9",
+      "tokens": {
+        "cache_read": 2519168,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 83169,
+        "output": 34610,
+        "reasoning": 80003
+      },
+      "verdict": null
+    },
+    {
+      "applied": false,
+      "apply_error": null,
+      "approved": null,
+      "defects": [
+        {
+          "file": "cellar/runtime.py",
+          "problem": "Type annotations are only checked statically. When the initializer/assigned expression type cannot be inferred statically, the spec requires it to still be checked at run time, but LetStmt/AssignStmt ignore annotations entirely in the runtime. For example `fun f() { \"a\" }; let y: Int = f(); y` runs and returns \"a\" with no TYPE_MISMATCH diagnostic.",
+          "requirement": 5
+        },
+        {
+          "file": "cellar/runtime.py",
+          "problem": "Global determinism rule: returning a function/lambda as the result value produces a fresh FnValue object with identity-based equality, so the same run across fresh Interpreter objects yields unequal RunResult.value (e.g. `Interpreter().run('|x| x') == Interpreter().run('|x| x')` is False). Results must be identical across runs.",
+          "requirement": 2
+        },
+        {
+          "file": "cellar/runtime.py",
+          "problem": "Global resource limits: input strings and lists are never checked against the 100000-element/code-point limit. For example `run('len(xs)', inputs={'xs': [0]*100001})` succeeds with 100001 instead of stopping with SIZE_LIMIT.",
+          "requirement": 3
+        },
+        {
+          "file": "cellar/runtime.py",
+          "problem": "Runtime error position rule: builtin argument errors (TYPE_MISMATCH/ARG) are reported at the call's `(` instead of the first token of the failing expression when the rule does not state a position. For example `split(\"abc\", \"\")` reports ARG at column 6 instead of column 1, and `upper(1)` reports at column 6 instead of column 1.",
+          "requirement": 16
+        },
+        {
+          "file": "cellar/runtime.py",
+          "problem": "Tracing records call arguments using all bound parameter values including defaults (e.g. `fun f(a, b = 2) { a + b }; f(1)` traces `call f(1, 2)` rather than the call's arguments `call f(1)`), and the call line is emitted only after defaults are evaluated, so a call whose default errors produces no call line at all despite the requirement that an errored call has no return line.",
+          "requirement": 15
+        }
+      ],
+      "duration_s": 1838.33,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [],
+      "index": 2,
+      "kind": "review",
+      "message_id": "m_50f04949cb39f6f4f0a3",
+      "reply_id": "m_f675afb57fec14f95875",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 1,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_77947da4276df4754e2c",
+      "tokens": {
+        "cache_read": 182656,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 100,
+        "output": 563,
+        "reasoning": 689
+      },
+      "verdict": "changes"
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 403.897,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\tcellar/__init__.py",
+        "A\tcellar/analyzer.py",
+        "A\tcellar/diagnostics.py",
+        "A\tcellar/lexer.py",
+        "A\tcellar/parser.py",
+        "A\tcellar/runtime.py"
+      ],
+      "index": 3,
+      "kind": "fix",
+      "message_id": "m_e8b85a57c42583f943ff",
+      "reply_id": "m_7092a289b6ec4302a60c",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 1,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_e696084bd138caf361c9",
+      "tokens": {
+        "cache_read": 2371584,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 11411,
+        "output": 5724,
+        "reasoning": 15152
+      },
+      "verdict": null
+    },
+    {
+      "applied": false,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 1813.694,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [],
+      "index": 4,
+      "kind": "review",
+      "message_id": "m_6ea95eeaeb42a17e47e1",
+      "reply_id": "m_8a240eeb983320ebdaed",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 2,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_c82ebe03f16c05840db9",
+      "tokens": {
+        "cache_read": 170624,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 2982,
+        "output": 20,
+        "reasoning": 77
+      },
+      "verdict": "approve"
+    },
+    {
+      "applied": false,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 28.228,
+      "empty_patch": true,
+      "executor_timeout": 1800.0,
+      "files_changed": [],
+      "index": 5,
+      "kind": "integration",
+      "message_id": "m_2858ae6a4af1a4f1c5ab",
+      "reply_id": "m_030cc39259e85ea5fbdf",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_62d68fbda25e97375ee7",
+      "tokens": {
+        "cache_read": 31232,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 14294,
+        "output": 250,
+        "reasoning": 81
+      },
+      "verdict": null
+    }
+  ],
+  "timeout": false
+}

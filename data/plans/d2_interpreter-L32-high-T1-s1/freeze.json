@@ -1,0 +1,53 @@
+{
+ "frozen": true,
+ "levels": [
+  "s1",
+  "s2",
+  "s4",
+  "s8",
+  "all"
+ ],
+ "plan_sha256": "87759d8b025aff3b7c9bb041ba7422aba44325c64b546db918f851b42485dde6",
+ "status": "frozen",
+ "summary": {
+  "boundaries": 55,
+  "graph": true,
+  "ok": true,
+  "requirements": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "subtasks": 32
+ },
+ "task_id": "d2_interpreter-L32-high-T1-s1"
+}

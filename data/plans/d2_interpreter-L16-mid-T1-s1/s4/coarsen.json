@@ -1,0 +1,41 @@
+{
+  "coupling": {
+    "s4_1|s4_2": 133,
+    "s4_1|s4_3": 233,
+    "s4_1|s4_4": 143,
+    "s4_2|s4_3": 109,
+    "s4_2|s4_4": 61,
+    "s4_3|s4_4": 130
+  },
+  "fallback": false,
+  "groups": {
+    "s4_1": [
+      "s01_core_strings",
+      "s02_decimals",
+      "s03_logical",
+      "s04_lists"
+    ],
+    "s4_2": [
+      "s05_immutability",
+      "s06_static_types",
+      "s11_string_functions",
+      "s14_error_recovery"
+    ],
+    "s4_3": [
+      "s08_functions",
+      "s10_lambdas",
+      "s12_imports",
+      "s13_visibility"
+    ],
+    "s4_4": [
+      "s07_generic_types",
+      "s09_closures",
+      "s15_tracing",
+      "s16_inputs"
+    ]
+  },
+  "k": 4,
+  "level": "s4",
+  "s": 4,
+  "source_sha256": "944ad1bc838ad390ff06f3191f658c4b2341e4cb099c21473b513d26f6419c75"
+}

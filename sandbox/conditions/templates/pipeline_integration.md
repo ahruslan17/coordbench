@@ -1,0 +1,1 @@
+The specification in spec.md has been implemented by several developers. Run the tests in tests/. If some of them fail, fix the code so that they pass, without changing the tests. If all of them pass, change nothing. Commit your work. Finish with a short report.

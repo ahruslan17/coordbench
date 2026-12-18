@@ -1,0 +1,233 @@
+{
+  "condition": "G0-M2",
+  "context": "F",
+  "level": "G0",
+  "n_fixes": 2,
+  "n_reviews": 2,
+  "plan_duplicate_of": null,
+  "plan_level": null,
+  "plan_sha256": null,
+  "review_mode": "M2",
+  "steps": [
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": false,
+      "defects": [],
+      "duration_s": 1503.574,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\tsensorium/__init__.py"
+      ],
+      "index": 1,
+      "kind": "subtask",
+      "message_id": "m_728845a07cab98e37510",
+      "reply_id": "m_2a89dae0a3d570c8002b",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 2,
+      "round": null,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_64e301a8fccf5e6a4343",
+      "tokens": {
+        "cache_read": 1378560,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 145709,
+        "output": 59949,
+        "reasoning": 58298
+      },
+      "verdict": null
+    },
+    {
+      "applied": false,
+      "apply_error": null,
+      "approved": null,
+      "defects": [
+        {
+          "file": "sensorium/__init__.py",
+          "problem": "Merging partitioned `write_jsonl` output is not idempotent when the writer `key` includes the partition column. `_parse_existing_jsonl` is called with `out_cols` that omit the partition column and, unlike `_parse_existing_csv`, no fill value is restored for it. Existing rows therefore get a null partition key and never match incoming rows, so each run appends duplicate rows instead of replacing them in place, violating requirements 18 and 21.",
+          "requirement": 21
+        },
+        {
+          "file": "sensorium/__init__.py",
+          "problem": "A non-string `input` reference (e.g. `None` or `123`) is silently ignored by `_step_refs`, which falls back to the previous step instead of reporting `UNKNOWN_STEP`/`BAD_STEP`. The specification requires every step reference to name a valid step and invalid references to produce an issue.",
+          "requirement": 24
+        },
+        {
+          "file": "sensorium/__init__.py",
+          "problem": "Definitions with an unhashable `op` value (e.g. `[]`) make `_analyze_pipeline` raise `TypeError` during the `op not in _STEP_PARAMS` check. `validate()` catches this and returns a `BAD_STEP` issue, but `run()` and `explain()` propagate the raw `TypeError` instead of raising `PipelineError` with the validation issues, violating the public API contract.",
+          "requirement": 23
+        }
+      ],
+      "duration_s": 1439.23,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [],
+      "index": 2,
+      "kind": "review",
+      "message_id": "m_f3a3ca0ce02adb2935d6",
+      "reply_id": "m_c9b25aa06eb985766a99",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 1,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_0846e83fe48729d587eb",
+      "tokens": {
+        "cache_read": 174336,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 1848,
+        "output": 380,
+        "reasoning": 501
+      },
+      "verdict": "changes"
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 90.386,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\tsensorium/__init__.py"
+      ],
+      "index": 3,
+      "kind": "fix",
+      "message_id": "m_0955a2a91d73babae2d0",
+      "reply_id": "m_65486574947a77121303",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 1,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_64e301a8fccf5e6a4343",
+      "tokens": {
+        "cache_read": 910720,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 12645,
+        "output": 3303,
+        "reasoning": 3355
+      },
+      "verdict": null
+    },
+    {
+      "applied": false,
+      "apply_error": null,
+      "approved": null,
+      "defects": [
+        {
+          "file": "sensorium/__init__.py",
+          "problem": "Partitioned merge is not idempotent when partition_by is a timestamp column and key includes the partition column. Existing rows in a date partition are filled with the first row's full timestamp as their key value rather than their own timestamp (the partition column is omitted from the file), so rows with other timestamps on the same UTC date never match incoming rows and are appended again on every run, violating requirements 18 and 21.",
+          "requirement": 21
+        },
+        {
+          "file": "sensorium/__init__.py",
+          "problem": "In _window_step, running_sum performs arithmetic outside per-row exception handling. With a date/timestamp column, `total + v` raises TypeError, which escapes to Pipeline.run's generic step catch and replaces the whole step output with an empty stream and an all-zero StepReport instead of rejecting the offending row. This silently loses rows and violates global rules 2 and 3 (no silent loss and reconciliation).",
+          "requirement": 10
+        }
+      ],
+      "duration_s": 972.916,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [],
+      "index": 4,
+      "kind": "review",
+      "message_id": "m_85d30145b47ea0bcbc38",
+      "reply_id": "m_0615dbf22da10c85e1ee",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 2,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_6c04c4c4783b7cf215aa",
+      "tokens": {
+        "cache_read": 3142784,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 182220,
+        "output": 10908,
+        "reasoning": 83940
+      },
+      "verdict": "changes"
+    },
+    {
+      "applied": true,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 122.732,
+      "empty_patch": false,
+      "executor_timeout": 1800.0,
+      "files_changed": [
+        "M\tsensorium/__init__.py"
+      ],
+      "index": 5,
+      "kind": "fix",
+      "message_id": "m_bbe9e4767397f0951369",
+      "reply_id": "m_40b0d4c0d77a0f871a4d",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": 2,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_64e301a8fccf5e6a4343",
+      "tokens": {
+        "cache_read": 986624,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 11829,
+        "output": 2863,
+        "reasoning": 4724
+      },
+      "verdict": null
+    },
+    {
+      "applied": false,
+      "apply_error": null,
+      "approved": null,
+      "defects": [],
+      "duration_s": 28.194,
+      "empty_patch": true,
+      "executor_timeout": 1800.0,
+      "files_changed": [],
+      "index": 6,
+      "kind": "integration",
+      "message_id": "m_6235dfc6e8c047f9cfad",
+      "reply_id": "m_0903c8a7c7e00d0cbda9",
+      "reply_kind": "result",
+      "requirements": [],
+      "review_rounds": 0,
+      "round": null,
+      "spec_slice": null,
+      "spec_slice_bytes": null,
+      "subtask_id": null,
+      "thread_id": "t_f41952e2edc5e55a407d",
+      "tokens": {
+        "cache_read": 113536,
+        "cache_write": 0,
+        "cost": 0.0,
+        "input": 44302,
+        "output": 543,
+        "reasoning": 41
+      },
+      "verdict": null
+    }
+  ],
+  "timeout": false
+}

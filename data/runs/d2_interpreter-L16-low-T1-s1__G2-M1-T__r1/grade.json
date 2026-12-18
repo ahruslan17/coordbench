@@ -1,0 +1,2295 @@
+{
+  "archive": "d2_interpreter-L16-low-T1-s1__G2-M1-T__r1",
+  "grade_file": "grade.json",
+  "graded_at": "2026-12-16T20:30:36.316986+00:00",
+  "image": {
+    "id": "sha256:b61b41422c57bff9848ada436ffc22b0d0daa4c57af269453d30b690ce0a4ea6",
+    "recorded_id": "sha256:b61b41422c57bff9848ada436ffc22b0d0daa4c57af269453d30b690ce0a4ea6",
+    "recorded_tag": "coordbench-deepseek:31006e445379",
+    "tag": "coordbench-deepseek:31006e445379",
+    "versions_txt_sha256": "a20957efccd3a628809a9e93e2c26f6add824df0dfc364d8be5eb3a4eaf34acd"
+  },
+  "integrity": {
+    "facade_removed": false,
+    "facade_removed_files": [],
+    "outside_repo_check": "skipped: the archive only carries the work tree",
+    "visible_tests": {
+      "deleted": [],
+      "modified": []
+    },
+    "visible_tests_changed": false
+  },
+  "invariants": {
+    "G1": {
+      "error": 0,
+      "fail": 0,
+      "pass": 4,
+      "skip": 0,
+      "tests": 4
+    },
+    "G2": {
+      "error": 0,
+      "fail": 0,
+      "pass": 4,
+      "skip": 0,
+      "tests": 4
+    },
+    "G3": {
+      "error": 0,
+      "fail": 0,
+      "pass": 6,
+      "skip": 0,
+      "tests": 6
+    }
+  },
+  "requirements": {
+    "R01": {
+      "error": 0,
+      "fail": 1,
+      "pass": 45,
+      "skip": 0,
+      "tests": 46
+    },
+    "R02": {
+      "error": 0,
+      "fail": 0,
+      "pass": 16,
+      "skip": 0,
+      "tests": 16
+    },
+    "R04": {
+      "error": 0,
+      "fail": 0,
+      "pass": 11,
+      "skip": 0,
+      "tests": 11
+    },
+    "R06": {
+      "error": 0,
+      "fail": 0,
+      "pass": 14,
+      "skip": 0,
+      "tests": 14
+    },
+    "R07": {
+      "error": 0,
+      "fail": 0,
+      "pass": 14,
+      "skip": 0,
+      "tests": 14
+    },
+    "R08": {
+      "error": 0,
+      "fail": 0,
+      "pass": 9,
+      "skip": 0,
+      "tests": 9
+    },
+    "R13": {
+      "error": 0,
+      "fail": 1,
+      "pass": 17,
+      "skip": 0,
+      "tests": 18
+    },
+    "R14": {
+      "error": 0,
+      "fail": 0,
+      "pass": 5,
+      "skip": 0,
+      "tests": 5
+    },
+    "R16": {
+      "error": 0,
+      "fail": 1,
+      "pass": 7,
+      "skip": 0,
+      "tests": 8
+    },
+    "R19": {
+      "error": 0,
+      "fail": 0,
+      "pass": 8,
+      "skip": 0,
+      "tests": 8
+    },
+    "R20": {
+      "error": 0,
+      "fail": 0,
+      "pass": 7,
+      "skip": 0,
+      "tests": 7
+    },
+    "R23": {
+      "error": 0,
+      "fail": 0,
+      "pass": 14,
+      "skip": 0,
+      "tests": 14
+    },
+    "R24": {
+      "error": 0,
+      "fail": 0,
+      "pass": 9,
+      "skip": 0,
+      "tests": 9
+    },
+    "R29": {
+      "error": 0,
+      "fail": 0,
+      "pass": 6,
+      "skip": 0,
+      "tests": 6
+    },
+    "R30": {
+      "error": 0,
+      "fail": 0,
+      "pass": 8,
+      "skip": 0,
+      "tests": 8
+    },
+    "R32": {
+      "error": 0,
+      "fail": 0,
+      "pass": 6,
+      "skip": 0,
+      "tests": 6
+    }
+  },
+  "run_id": "d2_interpreter-L16-low-T1-s1__G2-M1-T__r1",
+  "skipped_files": [],
+  "suites": {
+    "hidden": {
+      "collected": 188,
+      "command": {
+        "argv": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "-p",
+          "cb_markers",
+          "--junitxml=/out/junit-hidden.xml",
+          "../hidden/tests"
+        ],
+        "duration_s": 1.38,
+        "exit_code": 1,
+        "stderr": "",
+        "stdout": "...8: AttributeError\n______________________ test_r25_formatting_is_idempotent _______________________\n\ninterp = <tally.interpreter.Interpreter object at 0x739593fff990>\n\n    def test_r25_formatting_is_idempotent(interp):\n        snippets = [\n            \"let x = 1+2*3\",\n            \"print(1,2,3)\",\n            \"let x = 1; let y = 2\",\n            \"if true { let y = 1 } else { 2 }\",\n            \"# top\\nlet x = (1+2)*3 # trailing\\nx\",\n            \"\",\n        ]\n        for src in snippets:\n>           once = _formatted(interp, src)\n                   ^^^^^^^^^^^^^^^^^^^^^^^\n\n../hidden/tests/test_r23_r32.py:198: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ninterp = <tally.interpreter.Interpreter object at 0x739593fff990>\nsrc = 'let x = 1+2*3'\n\n    def _formatted(interp, src: str) -> str:\n>       return interp.format_source(R.mapped(src))\n               ^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: 'Interpreter' object has no attribute 'format_source'\n\n../hidden/tests/test_r23_r32.py:28: AttributeError\n_____________ test_r25_formatted_program_behaves_like_the_original _____________\n\ninterp = <tally.interpreter.Interpreter object at 0x73959407c910>\n\n    def test_r25_formatted_program_behaves_like_the_original(interp):\n        snippets = [\n            \"let x = 1+2*3\\nx\",\n            \"let x = (1+2)*3\\nprint(x)\\nx\",\n            \"if true { 1 } else { 2 }\",\n            \"let x = 1; let y = 2; x + y\",\n        ]\n        for src in snippets:\n            original = interp.run(R.mapped(src))\n>           formatted = interp.run(interp.format_source(R.mapped(src)))\n                                   ^^^^^^^^^^^^^^^^^^^^\nE           AttributeError: 'Interpreter' object has no attribute 'format_source'\n\n../hidden/tests/test_r23_r32.py:211: AttributeError\n__________________________ test_r25_comments_are_kept __________________________\n\ninterp = <tally.interpreter.Interpreter object at 0x739594260ad0>\n\n    def test_r25_comments_are_kept(interp):\n        src = \"# top\\nlet x = 1 # trailing\\nx\"\n>       out = _formatted(interp, src)\n              ^^^^^^^^^^^^^^^^^^^^^^^\n\n../hidden/tests/test_r23_r32.py:219: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ninterp = <tally.interpreter.Interpreter object at 0x739594260ad0>\nsrc = '# top\\nlet x = 1 # trailing\\nx'\n\n    def _formatted(interp, src: str) -> str:\n>       return interp.format_source(R.mapped(src))\n               ^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: 'Interpreter' object has no attribute 'format_source'\n\n../hidden/tests/test_r23_r32.py:28: AttributeError\n_________ test_r25_a_source_with_a_syntax_error_is_returned_unchanged __________\n\ninterp = <tally.interpreter.Interpreter object at 0x7395943cfe90>\n\n    def test_r25_a_source_with_a_syntax_error_is_returned_unchanged(interp):\n        src = R.mapped(\"let x = = 1\")\n>       assert interp.format_source(src) == src\n               ^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: 'Interpreter' object has no attribute 'format_source'\n\n../hidden/tests/test_r23_r32.py:227: AttributeError\n=========================== short test summary info ============================\nFAILED ../hidden/tests/test_core.py::test_if_condition_must_be_bool - assert ...\nFAILED ../hidden/tests/test_r11_r22.py::test_edge_r16_r13_uncaught_message_lists_frames_innermost_first\nFAILED ../hidden/tests/test_r23_r32.py::test_r25_canonical_layout_of_operators_and_commas\nFAILED ../hidden/tests/test_r23_r32.py::test_r25_statements_are_on_their_own_lines\nFAILED ../hidden/tests/test_r23_r32.py::test_r25_blocks_are_indented_four_spaces\nFAILED ../hidden/tests/test_r23_r32.py::test_r25_formatting_is_idempotent - A...\nFAILED ../hidden/tests/test_r23_r32.py::test_r25_formatted_program_behaves_like_the_original\nFAILED ../hidden/tests/test_r23_r32.py::test_r25_comments_are_kept - Attribut...\nFAILED ../hidden/tests/test_r23_r32.py::test_r25_a_source_with_a_syntax_error_is_returned_unchanged\n9 failed, 179 passed, 163 deselected in 0.51s\n",
+        "timeout": false
+      },
+      "junit": true,
+      "markers": true,
+      "tests": {
+        "hidden/tests/test_core.py::test_arithmetic_type_mismatch": {
+          "absent": [
+            "R09"
+          ],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_assignment_changes_the_nearest_declaration": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_block_value_is_its_last_expression_statement": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_check_of_a_valid_program_is_empty": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_check_reports_static_errors_without_running": {
+          "absent": [
+            "R26"
+          ],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_comparison_operators_on_ints": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_comparisons_do_not_chain": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_division_and_remainder_follow_the_sampled_rule": {
+          "absent": [],
+          "duration_s": 0.002,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_division_by_zero_is_at_the_operator": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_double_underscore_is_not_a_literal": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_else_if_chain": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_empty_source_is_a_program": {
+          "absent": [],
+          "duration_s": 0.032,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_equality_of_different_types_is_a_type_mismatch": {
+          "absent": [
+            "R09"
+          ],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_if_condition_must_be_bool": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "fail"
+        },
+        "hidden/tests/test_core.py::test_if_expression_picks_a_branch": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_if_without_else_has_no_value_when_false": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_inner_declaration_is_not_visible_outside": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_int_and_bool_python_values": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_int_literals_and_their_bounds": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_leading_underscore_is_an_identifier": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_line_and_column_positions": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_line_comments_are_ignored": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_newline_before_else_does_not_end_the_if": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_newlines_inside_brackets_do_not_end_a_statement": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_newlines_inside_record_braces_do_not_end_a_statement": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R07"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_no_value_after_earlier_output": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_operator_precedence": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_operators_are_left_associative": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_print_forms": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_print_lists_arguments_in_order": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_print_returns_no_value": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_redeclaration_in_the_same_scope": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_runresult_value_is_none_after_a_declaration": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_runresult_value_is_the_last_expression_statement": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_runtime_error_keeps_earlier_output": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_statement_separators": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_static_error_prevents_execution": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_syntax_error_position": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_unary_minus_binds_to_the_postfix_expression": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_undefined_names_are_static": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_core.py::test_underscores_in_int_literals": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g1_check_never_raises": {
+          "absent": [],
+          "duration_s": 0.004,
+          "inv": [
+            "G1"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g1_garbage_never_raises": {
+          "absent": [],
+          "duration_s": 0.004,
+          "inv": [
+            "G1"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g1_unterminated_string_is_syntax": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [
+            "G1"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g1_very_long_line_never_raises": {
+          "absent": [],
+          "duration_s": 0.032,
+          "inv": [
+            "G1"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g2_diagnostics_sorted_by_position": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [
+            "G2"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g2_fresh_interpreters_agree": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [
+            "G2"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g2_runtime_error_deterministic_across_interpreters": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [
+            "G2"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g2_same_call_same_result_on_one_interpreter": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [
+            "G2"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g3_addition_overflow": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [
+            "G3"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g3_division_overflow": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [
+            "G3"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g3_literal_out_of_range_is_static": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [
+            "G3"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g3_multiplication_overflow": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [
+            "G3"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_invariants.py::test_g3_subtraction_and_unary_minus_overflow": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [
+            "G3"
+          ],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_edge_core_blocks_and_arithmetic": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_edge_core_r01_if_expression_yields_a_string": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R01"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_edge_core_r06_if_expression_inside_a_list": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R06"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_edge_core_r07_if_expression_inside_a_record": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R07"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_edge_r01_r02_decimal_and_string_printing_side_by_side": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R02"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_edge_r01_r04_interpolation_uses_the_string_printed_form": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R04"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_edge_r01_r06_strings_inside_lists_are_printed_quoted": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R06"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_edge_r01_r07_strings_inside_records_are_printed_quoted": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R07"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_edge_r01_r08_nil_is_not_a_string": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R08"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_edge_r04_r06_interpolation_of_a_list": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R04",
+            "R06"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_edge_r04_r07_interpolation_of_a_record": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R04",
+            "R07"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r01_comparisons_by_code_points": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r01_concatenation_and_type_mismatch": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r01_escapes": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r01_index_out_of_range_is_index_at_the_bracket": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r01_indexing": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r01_invalid_escapes_are_syntax": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r01_len_counts_code_points": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r01_python_value_and_top_level_print": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r02_addition_and_subtraction_scale": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R02"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r02_comparisons_use_numeric_values": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R02"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r02_decimal_inside_a_list_is_printed_with_its_scale": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R02",
+            "R06"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r02_division_of_decimals_is_not_allowed": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R02"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r02_literal_scale_and_printed_form": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R02"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r02_mixing_int_and_dec_follows_the_rule": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R02"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r02_multiplication_scale_is_the_sum": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R02"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r04_dollar_without_brace_is_literal": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R04"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r04_error_inside_the_expression_keeps_its_position": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R04"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r04_escaped_dollar_is_literal": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R04"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r04_expression_may_be_any_expression": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R04"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r04_interpolated_string_is_a_string_value": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R04"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r04_interpolates_the_top_level_printed_form": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R04"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r04_nested_strings_with_their_own_interpolation": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R04"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r04_unterminated_interpolation_is_syntax_at_the_opening_quote": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R04"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r06_concatenation_and_equality": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R06"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r06_index_out_of_range_is_index_at_the_bracket": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R06"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r06_indexing_from_zero": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R06"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r06_len": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R06"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r06_literal_and_printed_form": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R06"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r06_negative_index_follows_the_constant": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R06"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r06_push_returns_a_new_list": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R06"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r06_slices_are_half_open_and_clamped": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R06"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r07_duplicate_field_is_static_redeclared": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R07"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r07_equality_ignores_field_order": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R07"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r07_field_access": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R07"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r07_fields_keep_insertion_order": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R07"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r07_literal_and_printed_form": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R07"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r07_missing_field_is_field_at_the_name": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R07"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r07_nested_records_print_nested": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R07"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r07_with_copies_and_appends_at_the_end": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R07"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r08_index_on_nil_is_nil_access": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R06",
+            "R08"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r08_nil_compared_with_other_types_is_a_type_mismatch": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R08"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r08_nil_literal_and_python_value": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R08"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r08_no_value_is_not_nil": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R08"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r08_null_coalescing": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R08"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r08_null_coalescing_is_lazy": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R08"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r08_optional_field_access": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R07",
+            "R08"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r01_r10.py::test_r08_plain_access_on_nil_is_nil_access": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R07",
+            "R08"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_edge_r02_r19_math_on_decimals": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R02",
+            "R19"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_edge_r13_r14_a_function_sees_later_assignments": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R13",
+            "R14"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_edge_r16_r13_uncaught_message_lists_frames_innermost_first": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R13",
+            "R16"
+          ],
+          "status": "fail"
+        },
+        "hidden/tests/test_r11_r22.py::test_edge_r16_r23_an_error_in_an_imported_module_is_caught": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R16",
+            "R23"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r13_arity_errors_are_at_the_calls_parenthesis": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R13"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r13_declaration_body_value_and_call": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R13"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r13_defaults_are_evaluated_per_call_after_explicit_args": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R13"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r13_early_and_bare_return": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R13"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r13_named_arguments_after_positional": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R13"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r13_printed_form_and_value_of_a_function": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R13"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r13_recursion_sees_its_own_name": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R13"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r13_return_outside_a_function_is_syntax": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R13"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r14_assignment_inside_a_function_changes_the_captured_variable": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R13",
+            "R14"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r14_capture_by_reference_sees_later_assignments": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R13",
+            "R14"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r14_returned_closures_keep_their_captured_scope": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R13",
+            "R14"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r14_shadowing_follows_the_sampled_rule": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R13",
+            "R14"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r16_caught_record_fields_and_their_positions": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R16"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r16_raise_and_catch_a_user_code": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R16"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r16_raise_requires_a_valid_code_string": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R16"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r16_rethrow_from_a_catch_block": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R16"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r16_try_without_an_error_keeps_the_first_block_value": {
+          "absent": [],
+          "duration_s": 0.002,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R16"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r16_uncaught_user_error_ends_the_run_with_its_code": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R16"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r19_min_max_abs_on_dec": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R02",
+            "R19"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r19_min_max_abs_on_int": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R02",
+            "R19"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r19_pow_and_abs_overflow": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [
+            "G3"
+          ],
+          "reqs": [
+            "R02",
+            "R19"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r19_pow_and_its_argument_rule": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R02",
+            "R19"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r19_round_places_must_be_non_negative": {
+          "absent": [],
+          "duration_s": 0.002,
+          "inv": [],
+          "reqs": [
+            "R02",
+            "R19"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r19_round_uses_the_sampled_rule_on_ties": {
+          "absent": [],
+          "duration_s": 0.002,
+          "inv": [],
+          "reqs": [
+            "R02",
+            "R19"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r19_wrong_argument_types_are_type_mismatch": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R02",
+            "R19"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r20_add_days": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R20"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r20_comparisons": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R20"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r20_diff_days_is_a_minus_b": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R20"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r20_invalid_dates_are_syntax_at_the_literal": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R20"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r20_leap_years": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R20"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r20_literal_value_and_printed_form": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R20"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r11_r22.py::test_r20_weekday_is_iso": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R20"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_edge_r23_r24_a_module_uses_private_names_and_exports_public_ones": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R23",
+            "R24"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r23_a_cycle_is_import_cycle_at_the_closing_import": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R23"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r23_a_module_runs_once_per_run": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R23"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r23_an_imported_pub_function_is_callable": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R13",
+            "R23",
+            "R24"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r23_diagnostics_inside_a_module_carry_its_file_name": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R23"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r23_import_with_visibility_binds_only_exported_names": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R23",
+            "R24"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r23_unknown_module_is_static_import_at_the_string": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R23"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r24_a_module_may_use_its_own_private_names": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R23",
+            "R24"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r24_only_pub_names_are_imported": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R23",
+            "R24"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r24_private_access_is_undefined": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R23",
+            "R24"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r24_private_function_is_not_imported": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R13",
+            "R23",
+            "R24"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r24_private_name_stays_undefined_after_a_public_import": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R23",
+            "R24"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r24_pub_function_is_exported": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R13",
+            "R23",
+            "R24"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r25_a_source_with_a_syntax_error_is_returned_unchanged": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "fail"
+        },
+        "hidden/tests/test_r23_r32.py::test_r25_blocks_are_indented_four_spaces": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "fail"
+        },
+        "hidden/tests/test_r23_r32.py::test_r25_canonical_layout_of_operators_and_commas": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "fail"
+        },
+        "hidden/tests/test_r23_r32.py::test_r25_comments_are_kept": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "fail"
+        },
+        "hidden/tests/test_r23_r32.py::test_r25_formatted_program_behaves_like_the_original": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "fail"
+        },
+        "hidden/tests/test_r23_r32.py::test_r25_formatting_is_idempotent": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "fail"
+        },
+        "hidden/tests/test_r23_r32.py::test_r25_statements_are_on_their_own_lines": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "fail"
+        },
+        "hidden/tests/test_r23_r32.py::test_r29_a_constant_subexpression_is_folded": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R29"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r29_a_static_fold_error_blocks_the_run": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R29"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r29_non_constant_expressions_are_not_reported_statically": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R29"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r29_static_div_zero_is_at_the_operator": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R29"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r29_static_overflow_is_at_the_operator": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R29"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r29_static_remainder_by_zero_is_at_the_operator": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R29"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r30_a_host_exception_becomes_host_error": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R30"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r30_a_wrong_result_type_is_a_host_error": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R30"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r30_arity_error_is_at_the_call": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R30"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r30_bool_conversion_both_ways": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R30"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r30_int_conversion_both_ways": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R30"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r30_list_conversion_both_ways": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R06",
+            "R30"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r30_string_conversion_both_ways": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R30"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r30_wrong_argument_type_is_a_type_mismatch": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [
+            "R30"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r32_a_failed_assertion_follows_the_sampled_mode": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R32"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r32_a_failed_assertion_is_at_the_keyword_with_its_message": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R32"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r32_a_passing_assertion_is_silent": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R32"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r32_an_assertion_inside_a_function_follows_the_mode": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R13",
+            "R32"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r32_condition_must_be_a_bool": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R32"
+          ],
+          "status": "pass"
+        },
+        "hidden/tests/test_r23_r32.py::test_r32_the_message_is_exactly_the_given_text": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [
+            "R01",
+            "R32"
+          ],
+          "status": "pass"
+        }
+      },
+      "totals": {
+        "error": 0,
+        "fail": 9,
+        "pass": 179,
+        "skip": 0,
+        "tests": 188
+      }
+    },
+    "visible": {
+      "collected": 49,
+      "command": {
+        "argv": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "-p",
+          "cb_markers",
+          "--junitxml=/out/junit-visible.xml",
+          "tests"
+        ],
+        "duration_s": 0.86,
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": ".................................................                        [100%]\n49 passed in 0.09s\n",
+        "timeout": false
+      },
+      "junit": true,
+      "markers": true,
+      "tests": {
+        "tests/test_examples.py::test_examples_core_if_expression": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_core_integer_division": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_core_precedence": {
+          "absent": [],
+          "duration_s": 0.001,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r01_concat": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r01_index": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r01_len": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r02_add": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r02_compare": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r02_scale": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r04_expression": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r04_nested": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r04_two": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r06_len": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r06_literal": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r06_slice": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r07_add_field": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r07_field": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r07_with": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r08_coalesce": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r08_coalesce_variable": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r08_equality": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r13_call": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r13_default": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r13_named": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r14_assignment_inside": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r14_sees_later_assignment": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r16_raise_catch": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r16_runtime_error": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r16_try_value": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r19_min": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r19_pow": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r19_round": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r20_add_days": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r20_literal": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r20_weekday": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r23_binding": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r23_run_once": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r23_unknown": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r24_private": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r24_public": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r29_div_zero": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r29_non_constant": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r29_overflow": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r30_arity": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r30_call": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r30_host_error": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r32_fail": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r32_non_bool": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        },
+        "tests/test_examples.py::test_examples_r32_pass": {
+          "absent": [],
+          "duration_s": 0.0,
+          "inv": [],
+          "reqs": [],
+          "status": "pass"
+        }
+      },
+      "totals": {
+        "error": 0,
+        "fail": 0,
+        "pass": 49,
+        "skip": 0,
+        "tests": 49
+      }
+    }
+  },
+  "task": {
+    "manifest_meta_sha256": "4279f57600348160600fc036bc5b3d25d32a25868372e2d5c1ac8a1ecbe73467",
+    "meta_sha256": "4279f57600348160600fc036bc5b3d25d32a25868372e2d5c1ac8a1ecbe73467",
+    "path": "d2_interpreter-L16-low-T1-s1"
+  },
+  "task_id": "d2_interpreter-L16-low-T1-s1",
+  "tools": {
+    "mypy": {
+      "argv": [
+        "mypy",
+        "--cache-dir=/tmp/mypy-cache",
+        "tally"
+      ],
+      "duration_s": 1.069,
+      "exit_code": 1,
+      "stderr": "",
+      "stdout": "tally/lexer.py:317: error: Incompatible types in assignment (expression has type \"int\", variable has type \"Decimal\")  [assignment]\ntally/parser.py:28: error: \"object\" object is not iterable  [misc]\ntally/parser.py:29: error: Cannot determine type of \"code\"  [has-type]\ntally/parser.py:29: error: Cannot determine type of \"msg\"  [has-type]\ntally/parser.py:146: error: Argument 1 to \"Assign\" has incompatible type \"object\"; expected \"str\"  [arg-type]\ntally/parser.py:172: error: Argument 1 to \"Const\" has incompatible type \"object\"; expected \"str\"  [arg-type]\ntally/parser.py:194: error: Argument 1 to \"Param\" has incompatible type \"object\"; expected \"str\"  [arg-type]\ntally/parser.py:203: error: Argument 1 to \"FunDecl\" has incompatible type \"object\"; expected \"str\"  [arg-type]\ntally/parser.py:305: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]\ntally/parser.py:472: error: Argument 1 to \"Arg\" has incompatible type \"object\"; expected \"str | None\"  [arg-type]\ntally/parser.py:611: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]\ntally/parser.py:635: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]\ntally/parser.py:709: error: \"object\" has no attribute \"__iter__\"; maybe \"__dir__\" or \"__str__\"? (not iterable)  [attr-defined]\ntally/resolver.py:375: error: Argument 2 to \"declare\" of \"Resolver\" has incompatible type \"int | None\"; expected \"int\"  [arg-type]\ntally/resolver.py:376: error: Argument 3 to \"declare\" of \"Resolver\" has incompatible type \"int | None\"; expected \"int\"  [arg-type]\ntally/evaluator.py:384: error: Invalid index type \"str | None\" for \"dict[str, Cell]\"; expected type \"str\"  [index]\ntally/evaluator.py:393: error: Argument 1 to \"eval_block\" of \"Evaluator\" has incompatible type \"Block | None\"; expected \"Block\"  [arg-type]\ntally/evaluator.py:671: error: \"object\" not callable  [operator]\ntally/evaluator.py:694: error: \"object\" has no attribute \"__iter__\"; maybe \"__dir__\" or \"__str__\"? (not iterable)  [attr-defined]\ntally/evaluator.py:699: error: Argument 1 to \"len\" has incompatible type \"object\"; expected \"Sized\"  [arg-type]\ntally/evaluator.py:706: error: Value of type \"object\" is not indexable  [index]\ntally/evaluator.py:732: error: \"object\" has no attribute \"__iter__\"; maybe \"__dir__\" or \"__str__\"? (not iterable)  [attr-defined]\ntally/evaluator.py:743: error: \"object\" has no attribute \"line\"  [attr-defined]\ntally/evaluator.py:743: error: \"object\" has no attribute \"col\"  [attr-defined]\ntally/evaluator.py:750: error: \"object\" has no attribute \"__iter__\"; maybe \"__dir__\" or \"__str__\"? (not iterable)  [attr-defined]\ntally/evaluator.py:757: error: Argument 1 to \"eval_block_in_scope\" of \"Evaluator\" has incompatible type \"object\"; expected \"Block\"  [arg-type]\ntally/interpreter.py:79: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]\nFound 23 errors in 4 files (checked 10 source files)\n",
+      "timeout": false
+    },
+    "ruff": {
+      "argv": [
+        "ruff",
+        "check",
+        "--no-cache",
+        "tally"
+      ],
+      "duration_s": 0.242,
+      "exit_code": 1,
+      "stderr": "",
+      "stdout": "...st) and getattr(stmt, \"public\", False):\n   -             names.append(stmt.name)\n   -         elif isinstance(stmt, ast.FunDecl) and getattr(stmt, \"public\", False):\n26 +         if isinstance(stmt, ast.Const) and getattr(stmt, \"public\", False) or isinstance(stmt, ast.FunDecl) and getattr(stmt, \"public\", False):\n27 |             names.append(stmt.name)\n   |\n\nPERF101 [*] Do not cast an iterable to `list` before iterating over it\n  --> tally/resolver.py:41:20\n   |\n39 |     if program is None:\n40 |         return diagnostics\n41 |     for pass_fn in list(STATIC_PASSES):\n   |                    ^^^^^^^^^^^^^^^^^^^\n42 |         produced = pass_fn(program, filename)\n43 |         if not produced:\n   |\nhelp: Remove `list()` cast\n   |\n40 |         return diagnostics\n   -     for pass_fn in list(STATIC_PASSES):\n41 +     for pass_fn in STATIC_PASSES:\n42 |         produced = pass_fn(program, filename)\n   |\n\nSIM114 [*] Combine `if` branches using logical `or` operator\n   --> tally/resolver.py:318:9\n    |\n316 |           elif isinstance(expr, ast.Unary):\n317 |               self.resolve_expr(expr.operand)\n318 | /         elif isinstance(expr, ast.Binary):\n319 | |             self.resolve_expr(expr.left)\n320 | |             self.resolve_expr(expr.right)\n321 | |         elif isinstance(expr, ast.Coalesce):\n322 | |             self.resolve_expr(expr.left)\n323 | |             self.resolve_expr(expr.right)\n    | |_________________________________________^\n324 |           elif isinstance(expr, ast.Call):\n325 |               self.resolve_expr(expr.callee)\n    |\nhelp: Combine `if` branches\n    |\n317 |             self.resolve_expr(expr.operand)\n    -         elif isinstance(expr, ast.Binary):\n    -             self.resolve_expr(expr.left)\n    -             self.resolve_expr(expr.right)\n    -         elif isinstance(expr, ast.Coalesce):\n318 +         elif isinstance(expr, ast.Binary) or isinstance(expr, ast.Coalesce):\n319 |             self.resolve_expr(expr.left)\n    |\n\nRUF100 [*] Unused `noqa` directive (non-enabled: `E402`)\n   --> tally/resolver.py:395:47\n    |\n394 | # Register the constant-folding static pass (Requirement 14).\n395 | from .constfold import constant_folding_pass  # noqa: E402\n    |                                               ^^^^^^^^^^^^\n396 |\n397 | STATIC_PASSES.append(constant_folding_pass)\n    |\nhelp: Remove unused `noqa` directive\n    |\n394 | # Register the constant-folding static pass (Requirement 14).\n    - from .constfold import constant_folding_pass  # noqa: E402\n395 + from .constfold import constant_folding_pass\n396 |\n    |\n\nI001 [*] Import block is un-sorted or un-formatted\n  --> tally/values.py:2:1\n   |\n 1 |   \"\"\"Value model and value helpers.\"\"\"\n 2 | / from __future__ import annotations\n 3 | |\n 4 | | import datetime\n 5 | | import re\n 6 | | from dataclasses import dataclass, field\n 7 | | from decimal import (\n 8 | |     Context,\n 9 | |     Decimal,\n10 | |     DivisionByZero,\n11 | |     InvalidOperation,\n12 | |     Overflow,\n13 | |     ROUND_HALF_EVEN,\n14 | | )\n15 | |\n16 | | from .diagnostics import TallyError\n   | |___________________________________^\nhelp: Organize imports\n   |\n7  | from decimal import (\n8  +     ROUND_HALF_EVEN,\n9  |     Context,\n--------------------------------------------------------------------------------\n13 |     Overflow,\n   -     ROUND_HALF_EVEN,\n14 | )\n   |\n\nF401 [*] `decimal.ROUND_HALF_EVEN` imported but unused\n  --> tally/values.py:13:5\n   |\n11 |     InvalidOperation,\n12 |     Overflow,\n13 |     ROUND_HALF_EVEN,\n   |     ^^^^^^^^^^^^^^^\n14 | )\n   |\nhelp: Remove unused import: `decimal.ROUND_HALF_EVEN`\n   |\n12 |     Overflow,\n   -     ROUND_HALF_EVEN,\n13 | )\n   |\n\nBLE001 Do not catch blind exception: `Exception`\n   --> tally/values.py:321:12\n    |\n319 |             return False\n320 |         return a == b\n321 |     except Exception:\n    |            ^^^^^^^^^\n322 |         return False\n    |\n\nFound 40 errors.\n[*] 19 fixable with `--fix` (3 unsafe fixes available with `--fix --unsafe-fixes`).\n",
+      "timeout": false
+    },
+    "versions": {
+      "mypy": "2.4.1",
+      "pytest": "9.2.0",
+      "python": "3.11.18",
+      "ruff": "0.17.6"
+    },
+    "versions_raw": "Python 3.11.18\npytest 9.2.0\nruff 0.17.6\nmypy 2.4.1 (compiled: yes)"
+  },
+  "totals": {
+    "error": 0,
+    "fail": 9,
+    "pass": 228,
+    "skip": 0,
+    "tests": 237
+  }
+}
